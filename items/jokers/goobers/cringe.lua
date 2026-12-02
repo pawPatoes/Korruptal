@@ -34,7 +34,7 @@ SMODS.Joker{
     },
     loc_vars = function (self, info_queue, card)
         local extra = card.ability.extra -- just found out i can do this i will not go back to do it ..
-        if G and G.jokers and G.jokers.cards then -- every else cuz too long time
+        if Krp.recursive(G, {"jokers", "cards"}) then -- every else cuz too long time
             extra.gain = extra.initial_gain
             for _, v in ipairs(G.jokers.cards) do
                 if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then

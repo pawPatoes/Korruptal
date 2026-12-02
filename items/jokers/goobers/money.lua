@@ -29,7 +29,7 @@ SMODS.Joker{
     },
     check_for_unlock = function (self, args)
         if G.STAGE ~= G.STAGES.RUN then return false end
-        if G and G.jokers then
+        if Krp.recursive(G, {"jokers"}) then
             local count = { count = 0}
             for _, _ in ipairs(SMODS.find_card("j_to_the_moon", true)) do
                 Krp.add(count, "count", 1, "+")
@@ -80,13 +80,15 @@ Card.apply_to_run = function(self, card)
     end
 end
 local old_add_round_eval_row = add_round_eval_row
+---@diagnostic disable-next-line: lowercase-global
 add_round_eval_row = function(config)
     local goobers = SMODS.find_card("j_krp_gbr_rich", false)
     local total_raise = { raise = 0 }
     for _, v in ipairs(goobers) do 
         Krp.add(total_raise, "raise", v.ability.extra.raise, "+")
     end
-    if config and config.name == "interest" and G.GAME.dollars >= (G.GAME.interest_cap - total_raise.raise) + 5 then
+    local ok, val = Krp.recursive(config, {"name"})
+    if ok and val == "interest" and G.GAME.dollars >= (G.GAME.interest_cap - total_raise.raise) + 5 then
         if #goobers > 0 then
             config.card = {
                 juice_up = function(_, a, b)
