@@ -63,17 +63,19 @@ mod.config_tab = function()
     }}
 end
 ---@param operator "+"|"*"
----@return number
+---@return boolean
+---@diagnostic disable
 Krp.local_add = function(key, amount, operator)
     if not operator then operator = "+" sendWarnMessage("No operator passed into Krp.local_add, defaulting to \"+\"") end
     if operator ~= "+" and operator ~= "*" then return error("Attempted to preform non-existant operation") end
-    local key2 =  (operator == "+") and (key + amount) or (operator == "*") and (key * amount)
+    local key2 = (operator == "+") and (key + amount) or (operator == "*") and (key * amount)
     return key2
 end
+---@diagnostic enable
 ---@param operator "+"|"*"
 ---@param ref_table table
 ---@param amount number
----@return number
+---@return boolean
 Krp.add = function(ref_table, key, amount, operator)
     local key2 = Krp.local_add(ref_table[key], amount, operator)
     ref_table[key] = key2
@@ -110,9 +112,10 @@ Krp.recursive = function(ref_table, refs)
     for _, v in ipairs(refs) do
         if type(refs_cur) == "table" and refs_cur[v] ~= nil then
             refs_cur = refs_cur[v]
-            ---@diagnostic disable-next-line: cast-local-type
+            ---@diagnostic disable-next-line
             count = Krp.local_add(count, 1, "+")
         else
+            ---@diagnostic disable-next-line
             return nil, count
         end
     end
