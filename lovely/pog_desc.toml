@@ -1,0 +1,17 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+dump_lua = true
+
+[vars]
+key = "\"j_krp_gbr_pog\""
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = "if _c.rarity and _c.rarity == 4 and specific_vars and not specific_vars.not_hidden then"
+position = "at"
+payload = '''
+if _c.rarity and _c.rarity == 4 and specific_vars and not specific_vars.not_hidden and _c.key ~= {{lovely:key}} then
+'''
+match_indent = true

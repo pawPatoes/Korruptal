@@ -1,0 +1,105 @@
+SMODS.Joker{
+    key = "gbr_frown",
+    atlas = "krp_jokers",
+    pos = {x=1,y=0},
+    soul_pos = {x=6,y=0},
+    rarity = "krp_goober",
+    cost = 5,
+    loc_txt = {
+        name = "Frowning {C:krp_purple}Goober",
+        text = {
+            {
+                "{C:krp_purple}Goober{} Gains {X:chips,C:white}X#1#{} chips when a {C:green,E:1}probability{} fails.",
+                "Successive failing {C:green,E:1}probabilities{} increase gain amount by {X:chips,C:white}X#2#{}.",
+                "Succeeding a {C:green,E:1}probability{} {C:chips}Divides{} {X:chips,C:white}Xchips{} by #4#.",
+                "{C:inactive}(Currently {X:chips,C:white}X#3#{C:inactive} chips and {X:chips,C:white}X#1#{C:inactive} gain)"
+            },
+            {
+                "{C:inactive}(First probability roll will increase",
+                "{C:inactive}as the streak gets upgraded first)"
+            },
+        },
+    },
+    perishable_compat = false,
+    config = {
+        extra = {
+            gain = 0,
+            gain_gain = 0.02,
+            chips = 1,
+            divide = 2,
+            streak = 0,
+        },
+    },
+    get_weight = function (self, weight, args)
+        return 0.3
+    end,
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                card.ability.extra.gain,
+                card.ability.extra.gain_gain,
+                card.ability.extra.chips,
+                card.ability.extra.divide,
+            }
+        }
+    end,
+    calculate = function (self, card, context)
+        if context.pseudorandom_result and context.result == false and not context.blueprint then
+            Krp_add(card.ability.extra, "streak", 1, "+")
+            Krp_round(card.ability.extra, "gain", 2)
+            Krp_round(card.ability.extra, "chips", 2)
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "gain",
+                scalar_value = "gain_gain",
+                scaling_message = {
+                    message = "Upgrade, streak = " .. card.ability.extra.streak,
+                    delay = 0.7,
+                    colour = G.C.GREEN,
+                }
+            })
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "gain",
+                no_message = true,
+                goober_scale = true
+            })
+            Krp_round(card.ability.extra, "gain", 2)
+            Krp_round(card.ability.extra, "chips", 2)
+        end
+        if context.pseudorandom_result and context.result == true and not context.blueprint then
+            Krp_add(card.ability.extra, "streak", 0, "*")
+            Krp_round(card.ability.extra, "chips", 2)
+            if card.ability.extra.gain ~= 0 then
+                SMODS.reset_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "gain",
+                    reset_value = 0,
+                    reset_message = {
+                        message = "Bust!",
+                        colour = G.C.RED,
+                    }
+                })
+            end
+            Krp_round(card.ability.extra, "chips", 2)
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chips",
+                scalar_value = "divide",
+                no_message = true,
+                operation = function (ref_table, ref_value, value, change)
+                    ref_table[ref_value] = math.max(1, value / change)
+                end
+            })
+            Krp_round(card.ability.extra, "chips", 2)
+        end
+        if context.joker_main then
+            if card.ability.extra.chips ~= 1 then
+                return {
+                    xchips = card.ability.extra.chips
+                }
+            end
+        end
+    end,
+}

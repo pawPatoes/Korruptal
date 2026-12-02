@@ -1,0 +1,17 @@
+{
+  "id": "korruptal",
+  "name": "Korruptal",
+  "display_name": "Korruptal",
+  "author": [ "pawPatoes" ],
+  "description": "Adds bullshit to balatro, name taken from streamer with the same name.",
+  "prefix": "krp",
+  "version": "1.0.0",
+  "priority": 0,
+  "main_file": "main.lua",
+  "badge_colour": "7B2CBF",
+  "badge_text_colour": "FFFFFF",
+  "dependencies": [
+    "Steamodded (>=26.1002.0)",
+    "Amulet"
+  ]
+}

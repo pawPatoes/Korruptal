@@ -1,0 +1,74 @@
+SMODS.Joker{
+    key = "gbr_o7",
+    atlas = "krp_jokers",
+    pos = {x=1,y=0},
+    soul_pos = {x=4,y=0},
+    rarity = "krp_goober",
+    cost = 6,
+    loc_txt = {
+        name = "o7 {C:krp_purple}Goober",
+        text = {
+            {
+                "{C:krp_purple}Goober{} Gains {X:chips,C:white}X#1#{} chips per",
+                "discarded {C:attention}Playing Card{},",
+                "Resets at end of round.",
+                "{C:inactive}(Currently {X:chips,C:white}X#2#{C:inactive} chips)"
+            },
+            {
+                "{C:inactive,s:0.8,E:1}o7s.."
+            },
+        },
+    },
+    perishable_compat = false,
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                card.ability.extra.gain,
+                card.ability.extra.xchips
+            }
+        }
+    end,
+    get_weight = function (self, weight, args)
+        return 0.05
+    end,
+    config = {
+        extra = {
+            gain = 0.1,
+            xchips = 1,
+        },
+    },
+    calculate = function(self, card, context)
+        if context.discard and not context.blueprint then
+            Krp_round(card.ability.extra, "xchips", 1)
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "xchips",
+                scalar_value = "gain",
+                scaling_message = {
+                    delay = 0.2,
+                    colour = G.C.CHIPS,
+                },
+                goober_scale = true
+            })
+            Krp_round(card.ability.extra, "xchips", 1)
+        end
+        if context.joker_main then
+            if card.ability.extra.xchips ~= 1 then
+                return {
+                    xchips = card.ability.extra.xchips,
+                    colour = G.C.CHIPS
+                }
+            end
+        end
+        if context.end_of_round and context.main_eval and not context.blueprint then
+            SMODS.reset_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "xchips",
+                reset_value = 1,
+                reset_message = {
+                    colour = G.C.CHIPS,
+                }
+            })
+        end
+    end,
+}

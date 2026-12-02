@@ -1,0 +1,194 @@
+local mod = SMODS.current_mod
+local mod_path = SMODS.current_mod.path
+
+-- Purple gradient for mod badge frfr
+SMODS.Gradient({
+    key = "purple",
+    colours = {
+        HEX("5A189A"),
+        HEX("7B2CBF"),
+        HEX("9D4EDD"),
+        HEX("7B2CBF"),
+    },
+    cycle = 4,
+    interpolation = "trig",
+})
+SMODS.current_mod.calculate = function(self, context)
+    if context.final_scoring_step and G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect.center.key == "b_plasma" then
+        check_for_unlock({
+            type = "pre_plasma",
+            chips = hand_chips,
+            mult = mult
+        })
+    end
+end
+SMODS.Gradient({
+    key = "alt_purple",
+    colours = {
+        HEX("7B2CBF"),
+        HEX("C77DFF"),
+        HEX("E0AAFF"),
+        HEX("C77DFF"),
+    },
+    cycle = 4,
+    interpolation = "trig",
+})
+mod.badge_colour = SMODS.Gradients.krp_purple
+G.C.krp_purple = SMODS.Gradients.krp_purple
+Krp = Krp or {}
+---@diagnostic disable-next-line: need-check-nil
+Krp.config = mod.config
+mod.credits_tab = function()
+    return {n = G.UIT.ROOT, config = {}, nodes = {
+        {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
+            {n = G.UIT.T, config = {text = "Pixelated Summation Font - Fairfaxbold.ttf by Rebecca Bettencourt", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}}
+        }} -- not copied from smods docs frfr
+    }}
+end
+mod.config_tab = function()
+    return {n = G.UIT.ROOT, config = {align = "cm", padding = 0.05, r = 0.1, colour = G.C.BLACK}, nodes = {
+        {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
+            create_toggle({
+                label = "Non-Newtonian Queued Messages",
+                ref_table = Krp.config,
+                ref_value = "non_newtonian_queue_messages",
+                info = {
+                    "ON: Score popups wait until after the hand, when score updates.",
+                    "OFF: Score popups + SFX play immediately, score updates after."
+                } -- deeeeff not copied
+            })
+        }}
+    }}
+end
+Krp_add = function(ref_table, key, amount, operator)
+    if operator ~= "+" and operator ~= "*" then return error("Attempted to preform non-existant operator") end
+    local key2 =  (operator == "+") and (ref_table[key] + amount) or (operator == "*") and (ref_table[key] * amount)
+    ref_table[key] = key2
+    return key2
+end
+Krp_round = function(ref_table, key, decimal)
+    local multiplier = 10 ^ decimal
+    ref_table[key] = math.floor(ref_table[key] * multiplier + 0.5) / multiplier
+    return ref_table[key]
+end
+Krp_check_room = function(item, warn_card, amount_needed)
+    local cardfilled, cardlimit = #G[item .. "s"].cards + (G.GAME[item .. "_buffer"] or 0), G[item .. "s"].config.card_limit
+    local amount = cardlimit - cardfilled
+    local room = cardlimit > cardfilled
+    if amount < (amount_needed or 1 ) then
+        if warn_card then alert_no_space(warn_card, G[item .. "s"]) end
+        return false, amount
+    end
+    return room, amount
+end
+-- Make 2x
+local function ensure_2x_assets(sub_dir)
+    sub_dir = sub_dir or ""
+    local src_dir = mod_path .. "assets/1x" .. sub_dir
+    local dst_dir = mod_path .. "assets/2x" .. sub_dir
+    local dir_info = NFS.getInfo(src_dir)
+    if not dir_info or dir_info.type ~= "directory" then
+        return
+    end
+
+    if not NFS.getInfo(dst_dir) then
+        NFS.createDirectory(dst_dir)
+    end
+
+    for _, file in ipairs(NFS.getDirectoryItems(src_dir)) do
+        local src_path = src_dir .. "/" .. file
+        local dst_path = dst_dir .. "/" .. file
+        local src_info = NFS.getInfo(src_path)
+        if src_info and src_info.type == "directory" then
+            ensure_2x_assets(sub_dir .. "/" .. file)
+        elseif src_info and string.match(file, "%.png$") then
+            local dst_info = NFS.getInfo(dst_path)
+            local needs_gen = not dst_info or (src_info.modtime and dst_info.modtime and src_info.modtime > dst_info.modtime)
+            if needs_gen then
+                local raw = NFS.read(src_path)
+                if raw then
+                    local file_data = love.filesystem.newFileData(raw, file)
+                    local src_img = love.image.newImageData(file_data)
+                    local w, h = src_img:getWidth(), src_img:getHeight()
+                    local dst_img = love.image.newImageData(w * 2, h * 2)
+                    for y = 0, h - 1 do
+                        for x = 0, w - 1 do
+                            local r, g, b, a = src_img:getPixel(x, y)
+                            local dx, dy = x * 2, y * 2
+                            dst_img:setPixel(dx, dy, r, g, b, a)
+                            dst_img:setPixel(dx + 1, dy, r, g, b, a)
+                            dst_img:setPixel(dx, dy + 1, r, g, b, a)
+                            dst_img:setPixel(dx + 1, dy + 1, r, g, b, a)
+                        end
+                    end
+                    local encoded = dst_img:encode("png")
+                    NFS.write(dst_path, encoded:getString())
+                end
+            end
+        end
+    end
+end
+
+ensure_2x_assets()
+
+-- Atlases
+SMODS.Atlas({
+    key = "modicon",
+    path = "icon.png",
+    px = 32,
+    py = 32,
+})
+SMODS.Atlas({
+    key = "krp_jokers",
+    path = "jokers.png",
+    px = 71,
+    py = 95,
+})
+SMODS.Atlas({
+    key = "krp_backs",
+    path = "backs.png",
+    px = 71,
+    py = 95,
+})
+SMODS.Atlas({
+    key = "krp_consumeables",
+    path = "consumeables.png",
+    px = 71,
+    py = 95,
+})
+SMODS.Font({
+    key = "math",
+    path = "FairfaxBold.ttf",
+    render_scale = 200,
+    TEXT_HEIGHT_SCALE = 0.83,
+    TEXT_OFFSET = {x = 0, y = 0},
+    FONTSCALE = 0.1,
+    squish = 1,
+    DESCSCALE = 1,
+})
+-- The loader :fire:
+local function load_items(dir)
+    local full_dir = mod_path .. dir
+    local dir_info = NFS.getInfo(full_dir)
+    if not dir_info or dir_info.type ~= "directory" then
+        return
+    end
+    local files = NFS.getDirectoryItems(full_dir)
+    table.sort(files)
+    for _, file in ipairs(files) do
+        local rel_path = dir .. "/" .. file
+        local info = NFS.getInfo(mod_path .. rel_path)
+        if info and info.type == "directory" then
+            load_items(rel_path)
+        elseif string.match(file, "%.lua$") then
+            local f, err = SMODS.load_file(rel_path)
+            if err then
+                error(err)
+            elseif f then
+                f()
+            end
+        end
+    end
+end
+
+load_items("items")

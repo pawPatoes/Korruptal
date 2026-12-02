@@ -1,0 +1,100 @@
+SMODS.Joker{
+    key = "gbr_cringe",
+    atlas = "krp_jokers",
+    pos = {x=1,y=0},
+    soul_pos = {x=2,y=1},
+    rarity = "krp_goober",
+    discovered = false,
+    unlocked = true,
+    cost = 10,
+    get_weight = function (self, weight, args)
+        return 0.05
+    end,
+    loc_txt = {
+        name = "Cringing {C:krp_purple}Goober{}",
+        text = {
+            {
+                "{C:krp_purple}Goober{} gains {X:emult,C:white}^#1#{} Mult when",
+                "Another {C:krp_purple}Goober{} {C:attention}Scales{}.",
+                "{C:inactive,s:0.8}(Decreases gain amount by {X:emult,C:white,s:0.8}^#3#{C:inactive,s:0.8} for each goober owned)",
+                "{C:inactive}(Currently {X:emult,C:white}^#2#{C:inactive} Mult)"
+            },
+            {
+                "{C:inactive,s:0.8}\"Those goobers leveling up, its so cringe!\" - {C:krp_purple,s:0.8}Cringing Goober", 
+            },
+        },
+    },
+    config = {
+        extra = {
+            gain = 0.033,
+            emult = 1,
+            gain_loss = 0.003,
+            initial_gain = 0.033,
+        },
+    },
+    loc_vars = function (self, info_queue, card)
+        local extra = card.ability.extra -- just found out i can do this i will not go back to do it ..
+        if G and G.jokers and G.jokers.cards then -- every else cuz too long time
+            extra.gain = extra.initial_gain
+            for _, v in ipairs(G.jokers.cards) do
+                if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
+                    extra.gain = Krp_add(extra, "gain", (extra.gain_loss * -1), "+")
+                    extra.gain = math.max(0, extra.gain)
+                    Krp_round(extra, "gain", 4)
+                end
+            end
+        end
+        return {
+            vars = {
+                tostring(extra.gain),
+                tostring(extra.emult),
+                tostring(extra.gain_loss)
+            }
+        }
+    end,
+    set_ability = function (self, card, initial, delay_sprites)
+        if initial then
+            card.ability.extra.gain = card.ability.extra.initial_gain
+        end
+    end,
+    calculate = function (self, card, context)
+        local extra = card.ability.extra
+        extra.gain = extra.initial_gain
+        for _, v in ipairs(G.jokers.cards) do
+            if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
+                extra.gain = Krp_add(extra, "gain", (extra.gain_loss * -1), "+")
+                extra.gain = math.max(0, extra.gain)
+            end
+        end
+        if context.goober_scale and context.card.config.center.key ~= self.key and not context.blueprint and extra.gain ~= 0 then
+            return {
+            func = function()
+                    SMODS.scale_card(card, {
+                        ref_table = extra,
+                        ref_value = "emult",
+                        scalar_value = "gain",
+                        scaling_message = {
+                            message = "^" .. extra.emult + extra.gain,
+                            colour = G.C.emult
+                        },
+                        goober_scale = true
+                    })
+                    Krp_round(extra, "emult", 4)
+                    Krp_round(extra, "gain", 4)
+                    Krp_round(extra, "gain_loss", 4)
+                end
+            }
+        end
+        if context.joker_main then
+            if extra.emult ~= 1 then
+                return {
+                    message = "^" .. extra.emult,
+                    emult = extra.emult,
+                    remove_default_message = true,
+                    colour = G.C.emult,
+                    sound = "talisman_emult"
+                }
+            end
+        end
+    end,
+}
