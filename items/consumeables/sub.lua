@@ -6,7 +6,7 @@ SMODS.Consumable{
     unlocked = true,
     pos = {x=0,y=0},
     loc_txt = {
-        name = "{C:purple}Gifted Sub",
+        name = "{C:krp_alt_purple}Gifted Subscription",
         text = {
             {
                 "Create a random {C:krp_purple}Goober{}.",

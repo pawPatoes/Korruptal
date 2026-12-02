@@ -35,7 +35,9 @@ SMODS.Gradient({
 })
 mod.badge_colour = SMODS.Gradients.krp_purple
 G.C.krp_purple = SMODS.Gradients.krp_purple
-Krp = Krp or {}
+Krp = Krp or {
+    rental_rate = 5.99
+}
 ---@diagnostic disable-next-line: need-check-nil
 Krp.config = mod.config
 mod.credits_tab = function()
@@ -153,7 +155,7 @@ SMODS.Atlas({
 SMODS.Atlas({
     key = "krp_consumeables",
     path = "consumeables.png",
-    px = 71,
+    px = 65,
     py = 95,
 })
 SMODS.Font({
