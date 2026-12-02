@@ -42,7 +42,7 @@ SMODS.Back{
     end,
     calculate = function (self, back, context)
         if context.ante_change and context.ante_end then
-            if Krp_check_room("joker", G.deck.cards[1], 1) then
+            if Krp.check_room("joker", G.deck.cards[1], 1) then
                 G.E_MANAGER:add_event(Event({
                 func = function()
                     SMODS.add_card{

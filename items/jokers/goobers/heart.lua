@@ -39,7 +39,7 @@ SMODS.Joker{
                 local type = context.consumeable.config.center.set
                 G.E_MANAGER:add_event(Event({
                 func = function()
-                    is_room = Krp_check_room("consumeable")
+                    is_room = Krp.check_room("consumeable")
                     return true
                 end
                 }))
@@ -50,10 +50,10 @@ SMODS.Joker{
                         colour = G.C.FILTER
                     }
                 end
-                Krp_add(G.GAME, "consumeable_buffer", 1, "+")
+                Krp.add(G.GAME, "consumeable_buffer", 1, "+")
                 G.E_MANAGER:add_event(Event{
                     func = function()
-                    Krp_add(G.GAME, "consumeable_buffer", -1, "+")
+                    Krp.add(G.GAME, "consumeable_buffer", -1, "+")
                     SMODS.add_card{
                         set = type,
                         area = G.consumeables,

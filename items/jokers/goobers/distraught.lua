@@ -60,9 +60,9 @@ SMODS.Joker{
             local target = { target = 0}
             for k, v in pairs(G.GAME.hands) do
                 if k ~= context.scoring_name then
-                    Krp_add(target, "target", 1, "+")
+                    Krp.add(target, "target", 1, "+")
                     if G.GAME.hands[context.scoring_name].level <= v.level then
-                        Krp_add(count, "count", 1, "+")
+                        Krp.add(count, "count", 1, "+")
                     end
                 end
             end
@@ -73,7 +73,7 @@ SMODS.Joker{
                     scalar_value = "gain",
                     goober_scale = true
                 })
-                Krp_round(card.ability.extra, "xscore", 1)
+                Krp.round(card.ability.extra, "xscore", 1)
             else
                 if not context.blueprint then
                     SMODS.reset_card(card, {

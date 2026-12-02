@@ -45,9 +45,9 @@ SMODS.Joker{
     end,
     calculate = function (self, card, context)
         if context.pseudorandom_result and context.result == false and not context.blueprint then
-            Krp_add(card.ability.extra, "streak", 1, "+")
-            Krp_round(card.ability.extra, "gain", 2)
-            Krp_round(card.ability.extra, "chips", 2)
+            Krp.add(card.ability.extra, "streak", 1, "+")
+            Krp.round(card.ability.extra, "gain", 2)
+            Krp.round(card.ability.extra, "chips", 2)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "gain",
@@ -65,12 +65,12 @@ SMODS.Joker{
                 no_message = true,
                 goober_scale = true
             })
-            Krp_round(card.ability.extra, "gain", 2)
-            Krp_round(card.ability.extra, "chips", 2)
+            Krp.round(card.ability.extra, "gain", 2)
+            Krp.round(card.ability.extra, "chips", 2)
         end
         if context.pseudorandom_result and context.result == true and not context.blueprint then
-            Krp_add(card.ability.extra, "streak", 0, "*")
-            Krp_round(card.ability.extra, "chips", 2)
+            Krp.add(card.ability.extra, "streak", 0, "*")
+            Krp.round(card.ability.extra, "chips", 2)
             if card.ability.extra.gain ~= 0 then
                 SMODS.reset_card(card, {
                     ref_table = card.ability.extra,
@@ -82,7 +82,7 @@ SMODS.Joker{
                     }
                 })
             end
-            Krp_round(card.ability.extra, "chips", 2)
+            Krp.round(card.ability.extra, "chips", 2)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "chips",
@@ -92,7 +92,7 @@ SMODS.Joker{
                     ref_table[ref_value] = math.max(1, value / change)
                 end
             })
-            Krp_round(card.ability.extra, "chips", 2)
+            Krp.round(card.ability.extra, "chips", 2)
         end
         if context.joker_main then
             if card.ability.extra.chips ~= 1 then

@@ -38,9 +38,9 @@ SMODS.Joker{
             extra.gain = extra.initial_gain
             for _, v in ipairs(G.jokers.cards) do
                 if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
-                    extra.gain = Krp_add(extra, "gain", (extra.gain_loss * -1), "+")
+                    extra.gain = Krp.add(extra, "gain", (extra.gain_loss * -1), "+")
                     extra.gain = math.max(0, extra.gain)
-                    Krp_round(extra, "gain", 4)
+                    Krp.round(extra, "gain", 4)
                 end
             end
         end
@@ -62,7 +62,7 @@ SMODS.Joker{
         extra.gain = extra.initial_gain
         for _, v in ipairs(G.jokers.cards) do
             if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
-                extra.gain = Krp_add(extra, "gain", (extra.gain_loss * -1), "+")
+                extra.gain = Krp.add(extra, "gain", (extra.gain_loss * -1), "+")
                 extra.gain = math.max(0, extra.gain)
             end
         end
@@ -79,9 +79,9 @@ SMODS.Joker{
                         },
                         goober_scale = true
                     })
-                    Krp_round(extra, "emult", 4)
-                    Krp_round(extra, "gain", 4)
-                    Krp_round(extra, "gain_loss", 4)
+                    Krp.round(extra, "emult", 4)
+                    Krp.round(extra, "gain", 4)
+                    Krp.round(extra, "gain_loss", 4)
                 end
             }
         end

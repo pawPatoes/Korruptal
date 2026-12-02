@@ -25,7 +25,7 @@ SMODS.Consumable{
         }
     end,
     can_use = function(self, card)
-        if G.GAME.dollars + G.GAME.dollar_buffer >= (Krp.rental_rate or 5.99) and Krp_check_room("joker") then
+        if G.GAME.dollars + G.GAME.dollar_buffer >= (Krp.rental_rate or 5.99) and Krp.check_room("joker") then
             return true
         else
             return false

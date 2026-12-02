@@ -1,0 +1,28 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = "if card.area == G.jokers or card.area == G.consumeables then"
+position = "at"
+payload = '''
+if (card.area == G.jokers or card.area == G.consumeables) and card.config.center.key ~= "c_krp_sub_pay" then
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = '''
+if (card.area == G.jokers or card.area == G.consumeables) and card.config.center.key ~= "c_krp_sub_pay" then
+    y_off = 0.05*card.T.h
+'''
+position = "after"
+payload = '''
+elseif card.config and card.config.center and card.config.center.key and card.config.center.key == "c_krp_sub_pay" then
+y_off = -0.05*G.CARD_H 
+card_aligned = 'tm'
+'''
+match_indent = true

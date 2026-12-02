@@ -62,18 +62,23 @@ mod.config_tab = function()
         }}
     }}
 end
-Krp_add = function(ref_table, key, amount, operator)
-    if operator ~= "+" and operator ~= "*" then return error("Attempted to preform non-existant operator") end
-    local key2 =  (operator == "+") and (ref_table[key] + amount) or (operator == "*") and (ref_table[key] * amount)
+Krp.local_add = function(key, amount, operator)
+    if not operator then operator = "+" sendWarnMessage("No operator passed into Krp.local_add, defaulting to \"+\"") end
+    if operator ~= "+" and operator ~= "*" then return error("Attempted to preform non-existant operation") end
+    local key2 =  (operator == "+") and (key + amount) or (operator == "*") and (key * amount)
+    return key2
+end
+Krp.add = function(ref_table, key, amount, operator)
+    local key2 = Krp.local_add(ref_table[key], amount, operator)
     ref_table[key] = key2
     return key2
 end
-Krp_round = function(ref_table, key, decimal)
+Krp.round = function(ref_table, key, decimal)
     local multiplier = 10 ^ decimal
     ref_table[key] = math.floor(ref_table[key] * multiplier + 0.5) / multiplier
     return ref_table[key]
 end
-Krp_check_room = function(item, warn_card, amount_needed)
+Krp.check_room = function(item, warn_card, amount_needed)
     local cardfilled, cardlimit = #G[item .. "s"].cards + (G.GAME[item .. "_buffer"] or 0), G[item .. "s"].config.card_limit
     local amount = cardlimit - cardfilled
     local room = cardlimit > cardfilled
@@ -82,6 +87,20 @@ Krp_check_room = function(item, warn_card, amount_needed)
         return false, amount
     end
     return room, amount
+end
+Krp.recursive = function(ref_table, refs)
+    if type(refs) ~= "table" then error("Attempted to preform recursive on non-table") return false end
+    local refs_cur = ref_table
+    local count = 0
+    for _, v in ipairs(refs) do
+        if  type(refs_cur) == "table" and refs_cur[v] ~= nil then
+            refs_cur = refs_cur[v]
+            count = Krp.local_add(count, 1, "+")
+        else
+            return false, count
+        end
+    end
+    return true
 end
 -- Make 2x
 local function ensure_2x_assets(sub_dir)

@@ -131,7 +131,7 @@ SMODS.Joker{
             SMODS.set_scoring_calculation("add")
         end
         if context.after then
-            Krp_round(card.ability.extra, "mult", 1)
+            Krp.round(card.ability.extra, "mult", 1)
             if to_big(SMODS.calculate_round_score()) >= to_big(G.GAME.blind.chips) * 2 then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
@@ -140,7 +140,7 @@ SMODS.Joker{
                     goober_scale = true
                 })
             end
-            Krp_round(card.ability.extra, "mult", 1)
+            Krp.round(card.ability.extra, "mult", 1)
         end
         if context.final_scoring_step then
             local chips = SMODS.Scoring_Parameters.chips.current

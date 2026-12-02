@@ -32,7 +32,7 @@ SMODS.Joker{
         if G and G.jokers then
             local count = { count = 0}
             for _, _ in ipairs(SMODS.find_card("j_to_the_moon", true)) do
-                Krp_add(count, "count", 1, "+")
+                Krp.add(count, "count", 1, "+")
             end
             if count.count >= 2 then
                 return true
@@ -55,10 +55,10 @@ SMODS.Joker{
         }
     end,
     add_to_deck = function (self, card, from_debuff)
-        Krp_add(G.GAME, "interest_cap", card.ability.extra.raise, "+")
+        Krp.add(G.GAME, "interest_cap", card.ability.extra.raise, "+")
     end,
     remove_from_deck = function (self, card, from_debuff)
-        Krp_add(G.GAME, "interest_cap", (card.ability.extra.raise * -1), "+")
+        Krp.add(G.GAME, "interest_cap", (card.ability.extra.raise * -1), "+")
     end,
 }
 local apply_or_smth_idk_what_to_name_this_sob = Card.apply_to_run
@@ -70,7 +70,7 @@ Card.apply_to_run = function(self, card)
             if v.area == G.jokers then -- incase a mod does some BULLSHIT and moves it/removes it
                 G.E_MANAGER:add_event(Event({
                     func = function()
-                        Krp_add(G.GAME, "interest_cap", v.ability.extra.raise or 25, "+")
+                        Krp.add(G.GAME, "interest_cap", v.ability.extra.raise or 25, "+")
                     return true
                     end
                 }))
@@ -84,7 +84,7 @@ add_round_eval_row = function(config)
     local goobers = SMODS.find_card("j_krp_gbr_rich", false)
     local total_raise = { raise = 0 }
     for _, v in ipairs(goobers) do 
-        Krp_add(total_raise, "raise", v.ability.extra.raise, "+")
+        Krp.add(total_raise, "raise", v.ability.extra.raise, "+")
     end
     if config and config.name == "interest" and G.GAME.dollars >= (G.GAME.interest_cap - total_raise.raise) + 5 then
         if #goobers > 0 then

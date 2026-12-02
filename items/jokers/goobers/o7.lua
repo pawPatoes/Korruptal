@@ -39,7 +39,7 @@ SMODS.Joker{
     },
     calculate = function(self, card, context)
         if context.discard and not context.blueprint then
-            Krp_round(card.ability.extra, "xchips", 1)
+            Krp.round(card.ability.extra, "xchips", 1)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "xchips",
@@ -50,7 +50,7 @@ SMODS.Joker{
                 },
                 goober_scale = true
             })
-            Krp_round(card.ability.extra, "xchips", 1)
+            Krp.round(card.ability.extra, "xchips", 1)
         end
         if context.joker_main then
             if card.ability.extra.xchips ~= 1 then

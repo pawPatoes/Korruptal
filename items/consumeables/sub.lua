@@ -18,7 +18,7 @@ SMODS.Consumable{
         },
     },
     can_use = function (self, card)
-        if Krp_check_room("joker") then
+        if Krp.check_room("joker") then
             return true
         else
             return false
