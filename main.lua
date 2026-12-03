@@ -60,6 +60,11 @@ mod.config_tab = function()
         }}
     }}
 end
+Krp.goober = {
+    triple = false,
+    goober = {},
+    og = {}
+}
 ---@param operator "+"|"*"
 ---@return boolean
 ---@diagnostic disable
@@ -194,6 +199,12 @@ SMODS.Atlas({
     px = 65,
     py = 95,
 })
+SMODS.Atlas{
+    key = "krp_vouchers",
+    path = "vouchers.png",
+    px = 65,
+    py = 95,
+}
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",

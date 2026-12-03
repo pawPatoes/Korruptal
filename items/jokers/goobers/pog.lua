@@ -18,6 +18,9 @@ SMODS.Joker{
                 "{C:inactive}Bro what the hell is \"{f:krp_math}∑{C:inactive}\" - Roffle Probably",
                 "{C:attention}If you are playing on plasma deck this joker cannot appear. (Bugs)"
             },
+            {
+                "{C:inactive,s:0.8}(Does not count as a {C:krp_purplems,0.8}Goober{C:inactive,s:0.8})"
+            },
         },
         unlock = {
             "On {C:attention}Plasma Deck{}, have",
@@ -57,6 +60,7 @@ SMODS.Joker{
     unlocked = false,
     discovered = false,
     blueprint_compat = false,
+    perishable_compat = false,
     unlock_condition = {type = ""}, -- make it actually be unlocked without the soul default
     add_to_deck = function (self, card, from_debuff)
         local cur = G.GAME.current_scoring_calculation and G.GAME.current_scoring_calculation.key or "multiply"

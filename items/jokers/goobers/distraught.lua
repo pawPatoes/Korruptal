@@ -5,6 +5,7 @@ SMODS.Joker{
     soul_pos = {x=1,y=1},
     rarity = "krp_goober",
     cost = 5,
+    perishable_compat = false,
     get_weight = function (self, weight, args)
         return 0.05
     end,
@@ -42,7 +43,7 @@ SMODS.Joker{
     end,
     config = {
         extra = {
-            xscore = 1,
+            i_xscore = 1,
             gain = 0.2
         },
     },
@@ -50,7 +51,7 @@ SMODS.Joker{
         return {
             vars = {
                 card.ability.extra.gain,
-                card.ability.extra.xscore
+                card.ability.extra.i_xscore
             }
         }
     end,
@@ -69,28 +70,28 @@ SMODS.Joker{
             if count.count == target.target then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
-                    ref_value = "xscore",
+                    ref_value = "i_xscore",
                     scalar_value = "gain",
                     goober_scale = true
                 })
-                Krp.round(card.ability.extra, "xscore", 1)
+                Krp.round(card.ability.extra, "i_xscore", 1)
             else
                 if not context.blueprint then
                     SMODS.reset_card(card, {
                         ref_table = card.ability.extra,
-                        ref_value = "xscore",
+                        ref_value = "i_xscore",
                         reset_value = 1,
                     })
                 end
             end
         end
-        if context.after and card.ability.extra.xscore ~= 1 then
+        if context.after and card.ability.extra.i_xscore ~= 1 then
             G.E_MANAGER:add_event(Event({
                 trigger = 'after',
                 delay = 0.3,
                 func = function()
                     SMODS.calculate_effect({
-                        xscore = card.ability.extra.xscore
+                        xscore = card.ability.extra.i_xscore
                     }, card)
                     return true
                 end

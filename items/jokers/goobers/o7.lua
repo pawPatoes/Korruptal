@@ -24,7 +24,7 @@ SMODS.Joker{
         return {
             vars = {
                 card.ability.extra.gain,
-                card.ability.extra.xchips
+                card.ability.extra.i_xchips
             }
         }
     end,
@@ -34,15 +34,15 @@ SMODS.Joker{
     config = {
         extra = {
             gain = 0.1,
-            xchips = 1,
+            i_xchips = 1,
         },
     },
     calculate = function(self, card, context)
         if context.discard and not context.blueprint then
-            Krp.round(card.ability.extra, "xchips", 1)
+            Krp.round(card.ability.extra, "i_xchips", 1)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
-                ref_value = "xchips",
+                ref_value = "i_xchips",
                 scalar_value = "gain",
                 scaling_message = {
                     delay = 0.2,
@@ -50,12 +50,12 @@ SMODS.Joker{
                 },
                 goober_scale = true
             })
-            Krp.round(card.ability.extra, "xchips", 1)
+            Krp.round(card.ability.extra, "i_xchips", 1)
         end
         if context.joker_main then
-            if card.ability.extra.xchips ~= 1 then
+            if card.ability.extra.i_xchips ~= 1 then
                 return {
-                    xchips = card.ability.extra.xchips,
+                    xchips = card.ability.extra.i_xchips,
                     colour = G.C.CHIPS
                 }
             end
@@ -63,7 +63,7 @@ SMODS.Joker{
         if context.end_of_round and context.main_eval and not context.blueprint then
             SMODS.reset_card(card, {
                 ref_table = card.ability.extra,
-                ref_value = "xchips",
+                ref_value = "i_xchips",
                 reset_value = 1,
                 reset_message = {
                     colour = G.C.CHIPS,

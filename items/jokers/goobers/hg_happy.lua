@@ -25,9 +25,9 @@ SMODS.Joker{
         extra = {
             gain = 0,
             gain_gain = 0.05,
-            xmult = 1,
-            divide = 2,
-            streak = 0,
+            i_xmult = 1,
+            i_divide = 2,
+            i_streak = 0,
         },
     },
     loc_vars = function (self, info_queue, card)
@@ -35,39 +35,39 @@ SMODS.Joker{
             vars = {
                 card.ability.extra.gain,
                 card.ability.extra.gain_gain,
-                card.ability.extra.xmult,
-                card.ability.extra.divide,
+                card.ability.extra.i_xmult,
+                card.ability.extra.i_divide,
             }
         }
     end,
     calculate = function (self, card, context)
         if context.pseudorandom_result and context.result == true and not context.blueprint then
-            Krp.add(card.ability.extra, "streak", 1, "+")
+            Krp.add(card.ability.extra, "i_streak", 1, "+")
             Krp.round(card.ability.extra, "gain", 2)
-            Krp.round(card.ability.extra, "xmult", 2)
+            Krp.round(card.ability.extra, "i_xmult", 2)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "gain",
                 scalar_value = "gain_gain",
                 scaling_message = {
-                    message = "Upgrade, streak = " .. card.ability.extra.streak,
+                    message = "Upgrade, streak = " .. card.ability.extra.i_streak,
                     delay = 0.7,
                     colour = G.C.GREEN,
                 }
             })
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
-                ref_value = "xmult",
+                ref_value = "i_xmult",
                 scalar_value = "gain",
                 no_message = true,
                 goober_scale = true
             })
             Krp.round(card.ability.extra, "gain", 2)
-            Krp.round(card.ability.extra, "xmult", 2)
+            Krp.round(card.ability.extra, "i_xmult", 2)
         end
         if context.pseudorandom_result and context.result == false and not context.blueprint then
-            Krp.round(card.ability.extra, "xmult", 2)
-            Krp.add(card.ability.extra, "streak", 0, "*")
+            Krp.round(card.ability.extra, "i_xmult", 2)
+            Krp.add(card.ability.extra, "i_streak", 0, "*")
             if card.ability.extra.gain ~= 0 then
                 SMODS.reset_card(card, {
                     ref_table = card.ability.extra,
@@ -79,22 +79,22 @@ SMODS.Joker{
                     }
                 })
             end
-            Krp.round(card.ability.extra, "xmult", 2)
+            Krp.round(card.ability.extra, "i_xmult", 2)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
-                ref_value = "xmult",
-                scalar_value = "divide",
+                ref_value = "i_xmult",
+                scalar_value = "i_divide",
                 no_message = true,
                 operation = function (ref_table, ref_value, value, change)
                     ref_table[ref_value] = math.max(1, value / change)
                 end
             })
-            Krp.round(card.ability.extra, "xmult", 2)
+            Krp.round(card.ability.extra, "i_xmult", 2)
         end
         if context.joker_main then
-            if card.ability.extra.xmult ~= 1 then
+            if card.ability.extra.i_xmult ~= 1 then
                 return {
-                    xmult = card.ability.extra.xmult
+                    xmult = card.ability.extra.i_xmult
                 }
             end
         end

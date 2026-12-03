@@ -7,6 +7,7 @@ SMODS.Joker{
     discovered = false,
     unlocked = true,
     cost = 10,
+    perishable_compat = false,
     get_weight = function (self, weight, args)
         return 0.05
     end,
@@ -27,7 +28,7 @@ SMODS.Joker{
     config = {
         extra = {
             gain = 0.033,
-            emult = 1,
+            i_emult = 1,
             gain_loss = 0.003,
             initial_gain = 0.033,
         },
@@ -47,12 +48,12 @@ SMODS.Joker{
         return {
             vars = {
                 tostring(extra.gain),
-                tostring(extra.emult),
+                tostring(extra.i_emult),
                 tostring(extra.gain_loss)
             }
         }
     end,
-    set_ability = function (self, card, initial, delay_sprites)
+    set_ability = function(self, card, initial, delay_sprites)
         if initial then
             card.ability.extra.gain = card.ability.extra.initial_gain
         end
@@ -71,25 +72,25 @@ SMODS.Joker{
             func = function()
                     SMODS.scale_card(card, {
                         ref_table = extra,
-                        ref_value = "emult",
+                        ref_value = "i_emult",
                         scalar_value = "gain",
                         scaling_message = {
-                            message = "^" .. extra.emult + extra.gain,
+                            message = "^" .. extra.i_emult + extra.gain,
                             colour = G.C.emult
                         },
                         goober_scale = true
                     })
-                    Krp.round(extra, "emult", 4)
+                    Krp.round(extra, "i_emult", 4)
                     Krp.round(extra, "gain", 4)
                     Krp.round(extra, "gain_loss", 4)
                 end
             }
         end
         if context.joker_main then
-            if extra.emult ~= 1 then
+            if extra.i_emult ~= 1 then
                 return {
-                    message = "^" .. extra.emult,
-                    emult = extra.emult,
+                    message = "^" .. extra.i_emult,
+                    emult = extra.i_emult,
                     remove_default_message = true,
                     colour = G.C.emult,
                     sound = "talisman_emult"

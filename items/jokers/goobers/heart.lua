@@ -7,7 +7,7 @@ SMODS.Joker{
     cost = 4,
     config = {
         extra = {
-            denum = 4
+            i_denum = 4
         },
     },
     loc_txt = {
@@ -28,13 +28,13 @@ SMODS.Joker{
         return {
             vars = {
                 G.GAME.probabilities.normal,
-                card.ability.extra.denum,
+                card.ability.extra.i_denum,
             },
         }
     end,
     calculate = function(self, card, context)
         if context.using_consumeable then
-            if SMODS.pseudorandom_probability(card, "gbr_heart", 1, card.ability.extra.denum) then
+            if SMODS.pseudorandom_probability(card, "gbr_heart", 1, card.ability.extra.i_denum) then
                 local is_room = false
                 local type = context.consumeable.config.center.set
                 G.E_MANAGER:add_event(Event({
