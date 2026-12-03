@@ -1,6 +1,8 @@
 local mod = SMODS.current_mod
 local mod_path = SMODS.current_mod.path
-
+mod.optional_features = { -- goofy ahh
+    post_trigger = true
+}
 -- Purple gradient for mod badge frfr
 SMODS.Gradient({
     key = "purple",
@@ -14,13 +16,14 @@ SMODS.Gradient({
     interpolation = "trig",
 })
 SMODS.current_mod.calculate = function(self, context)
-    if context.final_scoring_step and G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect.center.key == "b_plasma" then
+    if context.final_scoring_step and select(2, Krp.recursive(G, {"GAME", "selected_back", "effect", "center", "key"})) == "b_plasma" then
         check_for_unlock({
             type = "pre_plasma",
             chips = hand_chips,
             mult = mult
         })
     end
+
 end
 SMODS.Gradient({
     key = "alt_purple",

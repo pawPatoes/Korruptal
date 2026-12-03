@@ -32,7 +32,7 @@ SMODS.Voucher{
             local val, ok = Krp.recursive(v, {"config", "extra"})
             if ok == true and type(val) == "table" then
                 for k, va in pairs(v.config.extra) do
-                    if type(va) == "number" then
+                    if type(va) == "number" and not k:match("^i_") then
                         Krp.goober.og[v.key] = Krp.goober.og[v.key] or {}
                         Krp.goober.og[v.key][k] = va
                         Krp.add(val, k, 3, "*")

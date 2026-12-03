@@ -19,7 +19,7 @@ SMODS.Joker{
                 "{C:attention}If you are playing on plasma deck this joker cannot appear. (Bugs)"
             },
             {
-                "{C:inactive,s:0.8}(Does not count as a {C:krp_purplems,0.8}Goober{C:inactive,s:0.8})"
+                "{C:inactive,s:0.8}(Does not count as a {C:krp_purple,0.8}Goober{C:inactive,s:0.8})"
             },
         },
         unlock = {
