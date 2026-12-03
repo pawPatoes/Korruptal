@@ -6,10 +6,10 @@ SMODS.Back{
     loc_txt = {
         name = "{C:krp_alt_purple}Goober Deck",
         text = {
-            "Start run with {C:attention}1{}",
+            "Start run with {C:attention}1{},",
             "{C:green,E:1}Random{} {C:krp_purple}Goober{}.",
             "Gain another {C:krp_purple}Goober{} when", 
-            "beating {C:attention}Boss Blind",
+            "beating {C:attention}Boss Blind{}.",
             "{C:inactive,s:0.8}(Pog Goober excluded)"
         },
         unlock = {

@@ -1,6 +1,7 @@
 [manifest]
 version = "1.0.0"
 priority = 0
+dump_lua = true
 
 [[patches]]
 [patches.pattern]
@@ -22,7 +23,7 @@ if (card.area == G.jokers or card.area == G.consumeables) and card.config.center
 position = "after"
 payload = '''
 elseif select(2, Krp.recursive(card, {"config", "center", "key"})) == "c_krp_sub_pay" then
-y_off = -0.05*G.CARD_H 
-card_aligned = 'tm'
+    y_off = -0.05*G.CARD_H 
+    card_aligned = 'tm'
 '''
 match_indent = true

@@ -1,0 +1,16 @@
+[manifest]
+version = "1.0.0"
+priority = 0
+dump_lua = true
+
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = "rental_rate = 3,"
+position = "before"
+payload = '''
+Krp = {
+    rental_rate = 5.99
+},
+'''
+match_indent = true

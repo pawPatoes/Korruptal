@@ -12,7 +12,7 @@ SMODS.Consumable{
                 "{C:inactive}(Must have room)"
             },
             {
-                "{C:inactive}(Cuz thats how they get you!)",
+                "{C:inactive}Cuz thats how they get you!",
                 "{C:inactive,s:0.8}(Hardcoded value)"
             },
         },
@@ -20,12 +20,12 @@ SMODS.Consumable{
     loc_vars = function (self, info_queue, card)
         return {
             vars = {
-                tostring((Krp.rental_rate or 5.99))
+                tostring((G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99))
             }
         }
     end,
     can_use = function(self, card)
-        if G.GAME.dollars + G.GAME.dollar_buffer >= (Krp.rental_rate or 5.99) and Krp.check_room("joker") then
+        if G.GAME.dollars + G.GAME.dollar_buffer >= (G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99) and Krp.check_room("joker") then
             return true
         else
             return false
@@ -43,8 +43,8 @@ SMODS.Consumable{
         if #goobers == 0 then
             goobers = {"j_krp_gbr_cry"}
         end
-        ease_dollars(-(Krp.rental_rate or 5.99))
-        card_eval_status_text(card, 'dollars', -(Krp.rental_rate or 5.99))
+        ease_dollars(-(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99))
+        card_eval_status_text(card, 'dollars', -(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99))
         G.E_MANAGER:add_event(Event({
                 trigger = "after",
                 delay = 0.4,
@@ -71,7 +71,7 @@ SMODS.Consumable{
 Card.calculate_rental = function(self)
     local amount = G.GAME.rental_rate 
     if select(2, Krp.recursive(self, {"ability", "KRP_from_sub"})) == true then
-        amount = (Krp.rental_rate or 5.99)
+        amount = (G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99)
     end
     if self.ability.rental then
         ease_dollars(-amount)
@@ -92,7 +92,7 @@ SMODS.Sticker:take_ownership("rental", {
         local is_sub = (select(2, Krp.recursive(card, {"ability", "KRP_from_sub"})) == true)
         return {
             vars = {
-                is_sub and tostring(Krp.rental_rate or 5.99) or (G.GAME.rental_rate or 1),
+                is_sub and tostring(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99) or (G.GAME.rental_rate or 1),
                 is_sub and "ante" or "round"
             }
         }

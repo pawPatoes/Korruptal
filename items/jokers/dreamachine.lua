@@ -56,7 +56,9 @@ SMODS.Joker{
     loc_vars = function (self, info_queue, card)
         return {
             vars = {
-                (card.area == G.jokers and G.STAGE == G.STAGES.RUN) and "Joker" or "Bro how am I not in ur joker slots"
+                (card.area and (card.area == G.consumeables or card.area == G.deck or card.area == G.hand or card.area == G.play or card.area == G.discard))
+                and "Bro how am I not in ur joker slots"
+                or "Joker"
             }
         }
     end,
