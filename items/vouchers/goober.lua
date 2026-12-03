@@ -40,13 +40,17 @@ SMODS.Voucher{
                 end
             end
         end
-        for _, v in ipairs(G.jokers.cards) do
-            if v.config.center.rarity == "krp_goober" then
-                local val, ok = Krp.recursive(v, {"ability", "extra"})
-                if ok == true and type(val) == "table" then
-                    for k, va in pairs(val) do
-                        if type(va) == "number" and not k:match("^i_") then
-                            Krp.add(val, k, 3, "*")
+        for _, area in pairs({ G.jokers, G.shop_jokers, G.pack_cards }) do
+            if area and area.cards then
+                for _, v in ipairs(area.cards) do
+                    if v.config.center.rarity == "krp_goober" then
+                        local val, ok = Krp.recursive(v, {"ability", "extra"})
+                        if ok == true and type(val) == "table" then
+                            for k, va in pairs(val) do
+                                if type(va) == "number" and not k:match("^i_") then
+                                    Krp.add(val, k, 3, "*")
+                                end
+                            end
                         end
                     end
                 end
