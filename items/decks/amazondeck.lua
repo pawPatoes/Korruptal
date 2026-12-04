@@ -5,7 +5,6 @@ SMODS.Back{
     config = {
         extra = {
             shop_streak = 0,
-            old = 0
         },
     },
     immutable = true,
@@ -32,22 +31,22 @@ SMODS.Back{
                     offset = { x = 0, y = 0 },
                     major = G.ROOM_ATTACH,
                 })
-                back.effect.config.extra.old = G.GAME.discount_percent or 0
-                G.GAME.discount_percent = 100
-                for _, v in pairs(G.I.CARD) do
-                    if v.set_cost then v:set_cost() end
-                end
                 return true
                 end
             }))
-        elseif back.effect.config.extra.shop_streak >= 5 then
             G.E_MANAGER:add_event(Event({
+                blocking = false,
+                blockable = false,
                 func = function()
-                    G.GAME.discount_percent = math.max(back.effect.config.extra.old or 0, G.GAME.used_vouchers.v_liquidation and 50 or G.GAME.used_vouchers.v_clearance_sale and 25 or 0)
-                    back.effect.config.extra.shop_streak = 0
-                    return true
+                    if back.effect.config.extra.shop_streak ~= 4 then return true end
+                    for _, v in pairs(G.I.CARD) do
+                        if v.cost then v.cost = 1 end
+                    end
+                    return false
                 end
             }))
+        elseif back.effect.config.extra.shop_streak >= 5 then
+            back.effect.config.extra.shop_streak = 0
             G.E_MANAGER:add_event(Event({
                 blocking = false,
                 blockable = false,

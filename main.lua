@@ -37,7 +37,7 @@ SMODS.Gradient({
     interpolation = "trig",
 })
 mod.badge_colour = SMODS.Gradients.krp_purple
-G.C.krp_purple = SMODS.Gradients.krp_purple
+G.C.krp_purple, G.C.krp_alt_purple = SMODS.Gradients.krp_purple, SMODS.Gradients.krp_alt_purple
 Krp = Krp or {} -- if it works it works - cryptid
 ---@diagnostic disable-next-line: need-check-nil
 Krp.config = mod.config
@@ -81,7 +81,7 @@ end
 ---@param operator "+"|"*"
 ---@param ref_table table
 ---@param amount number
----@return boolean
+---@return number
 Krp.add = function(ref_table, key, amount, operator)
     local key2 = Krp.local_add(ref_table[key], amount, operator)
     ref_table[key] = key2
@@ -200,6 +200,12 @@ SMODS.Atlas({
 SMODS.Atlas{
     key = "krp_vouchers",
     path = "vouchers.png",
+    px = 71,
+    py = 95,
+}
+SMODS.Atlas{
+    key = "krp_boosters",
+    path = "boosters.png",
     px = 71,
     py = 95,
 }
