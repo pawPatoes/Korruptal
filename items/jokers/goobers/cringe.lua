@@ -76,7 +76,8 @@ SMODS.Joker{
                         scalar_value = "gain",
                         scaling_message = {
                             message = "^" .. extra.i_emult + extra.gain,
-                            colour = G.C.emult
+                            colour = G.C.emult,
+                            delay = Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and 0.2 or nil
                         },
                         goober_scale = not context.goober_scale,
                         goober = card
