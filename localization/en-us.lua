@@ -24,7 +24,7 @@ return {
                     "apply {C:attention}Directly{} to {C:attention}Score{}",
                     "and are {C:attention}Tripled.",
                     "{C:attention}Blind size starts at half but scales every ante", 
-                    "{C:emult,s:0.8}Exponential{s:0.8,C:inactive} effects are not tripled."
+                    "{C:attention,s:0.8}Multiplicative{s:0.8,C:inactive} and {C:emult,s:0.8}Exponential{s:0.8,C:inactive} effects are not tripled."
                 }
             },
             sleeve_krp_nonnewton_sleeve_alt = {
@@ -32,7 +32,8 @@ return {
                 text = {
                     "{C:purple}Balance{} score with",
                     "{C:chips}Chips{} and {C:mult}Mult{}.",
-                    "{C:attention}Blind Size{} scales twice as fast."
+                    "{C:attention}Blind Size{} scales 6X as fast.",
+                    "{C:inactive,s:0.8}Operation: Score = ((score + chips+mult)/2)^1.2"
                 }
             }
         }

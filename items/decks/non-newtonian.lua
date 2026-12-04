@@ -14,7 +14,7 @@ SMODS.Back{
             "apply {C:attention}Directly{} to {C:attention}Score{}",
             "and are {C:attention}Tripled.",
             "{C:attention}Blind size starts at half but scales every ante", 
-            "{C:emult,s:0.8}Exponential{s:0.8,C:inactive} effects are not tripled."
+            "{C:attention,s:0.8}Multiplicative{s:0.8,C:inactive} and {C:emult,s:0.8}Exponential{s:0.8,C:inactive} effects are not tripled."
         },
         unlock = {
             "Find {C:attention}Distraught {C:krp_purple}Goober"
@@ -34,23 +34,28 @@ SMODS.Back{
     apply = function (self, back)
         G.E_MANAGER:add_event(Event({
             func = function()
-                SMODS.set_scoring_calculation("add")
-                return true
+                if G.HUD then
+                    SMODS.set_scoring_calculation("add")
+                    return true
+                else
+                    return false
+                end
             end
         }))
     end,
     calculate = function(self, card, context)
         if context.ante_change and context.ante_end then
-            G.GAME.starting_params.ante_scaling = (G.GAME.round_resets.ante) * 1.2
+            local mult = G.GAME.selected_sleeve == "sleeve_krp_nonnewton_sleeve" and 6 or 1
+            G.GAME.starting_params.ante_scaling = (G.GAME.round_resets.ante) * 1.2 * mult
             G.E_MANAGER:add_event(Event({
                 func = function()
-                play_sound('gong', 1/((G.GAME.round_resets.ante / 8)), 1.0)
-                play_sound('tarot1', 1.5)
+                play_sound("gong", 1/((G.GAME.round_resets.ante / 8)), 1.0)
+                play_sound("tarot1", 1.5)
                 attention_text({
                     scale = 1.4,
                     text = "Blind score increase",
                     hold = 4 / G.GAME.round_resets.ante,
-                    align = 'cm',
+                    align = "cm",
                     offset = { x = 0, y = -2.7 },
                     major = G.play,
                 })
@@ -58,20 +63,21 @@ SMODS.Back{
                 end
             }))
         end
-        if G.GAME.current_scoring_calculation and G.GAME.current_scoring_calculation.key ~= "add" then
+        if G.HUD and G.GAME.current_scoring_calculation and G.GAME.current_scoring_calculation.key ~= "add" then
             SMODS.set_scoring_calculation("add")
             G.E_MANAGER:add_event(Event({
                 func = function()
-                play_sound('gong', 0.94*1.5, 0.2)
-                play_sound('tarot1', 1.5)
-                attention_text({
-                    scale = 1.4,
-                    text = "Score operator to Addition",
-                    hold = 2,
-                    align = 'cm',
-                    offset = { x = 0, y = -2.7 },
-                    major = G.play,
-                })
+                    play_sound("gong", 0.94, 1.0)
+                    play_sound("gong", 0.94*1.5, 0.2)
+                    play_sound("tarot1", 1.5)
+                    attention_text({
+                        scale = 1.4,
+                        text = "Score operator to Addition",
+                        hold = 2,
+                        align = "cm",
+                        offset = { x = 0, y = -2.7 },
+                        major = G.play,
+                    })
                 return true
                 end
             }))
@@ -102,6 +108,7 @@ SMODS.Back{
                         G.SCORE_DISPLAY_QUEUE = nil
                         G.GAME.chips_text = number_format(G.GAME.chips)
                         G.GAME.krp_score_busy = nil
+                        SMODS.calculate_context({ non_newton = true })
                         G.FUNCS.draw_from_play_to_discard()
                         return true
                     end
@@ -177,7 +184,7 @@ SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, f
         if additive[key] and amount ~= 0 then
             new_key, new_amount = "score", amount * 3
         elseif multiplicative[key] and amount ~= 1 then
-            new_key, new_amount = "xscore", amount * 3
+            new_key, new_amount = "xscore", amount
         elseif exponential[key] and amount ~= 1 then
             local es = key:match("^[eE]+")
             new_key, new_amount = es:lower() .. "score", amount
@@ -190,14 +197,14 @@ SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, f
                 local fx = Krp.recursive(Talisman, {"effects", "list", new_key})
                 local msg
                 if new_key == "score" then
-                    msg = { message = localize{ type = 'variable', key = 'a_score', vars = { SMODS.signed(new_amount) } }, colour = G.C.PURPLE, sound_override = 'gong', volume = 0.5 }
+                    msg = { message = localize{ type = "variable", key = "a_score", vars = { SMODS.signed(new_amount) } }, colour = G.C.PURPLE, sound_override = "gong", volume = 0.5 }
                 elseif new_key == "xscore" then
-                    msg = { message = localize{ type = 'variable', key = new_amount < 0 and 'a_xscore_minus' or 'a_xscore', vars = { math.abs(new_amount) } }, colour = G.C.PURPLE, sound_override = 'xscore', volume = 0.5 }
+                    msg = { message = localize{ type = "variable", key = new_amount < 0 and "a_xscore_minus" or "a_xscore", vars = { math.abs(new_amount) } }, colour = G.C.PURPLE, sound_override = "xscore", volume = 0.5 }
                 elseif fx then
                     card_eval_status_text(target_card, new_key, new_amount, percent)
                 end
                 if msg then
-                    card_eval_status_text(target_card, 'jokers', nil, percent, nil, msg)
+                    card_eval_status_text(target_card, "jokers", nil, percent, nil, msg)
                 end
             end
             G.GAME.krp_score_queue = G.GAME.krp_score_queue or {}
