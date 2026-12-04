@@ -209,6 +209,14 @@ SMODS.Atlas{
     px = 71,
     py = 95,
 }
+if CardSleeves then
+    SMODS.Atlas{
+    key = "krp_sleeves",
+    path = "sleeves.png",
+    px = 73,
+    py = 95,
+}
+end
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",

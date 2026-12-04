@@ -1,4 +1,42 @@
 return {
+    descriptions = {
+        Sleeve = {
+            sleeve_krp_goober_sleeve = {
+                name = "{C:krp_purple}Goober{} Sleeve",
+                text = {
+                    "Start run with {C:attention}1{},",
+                    "{C:green,E:1}Random{} {C:krp_purple}Goober{}.",
+                }
+            },
+            sleeve_krp_goober_sleeve_alt = {
+                name = "{C:krp_purple}Goober{} Sleeve",
+                text = {
+                    "Gain another {C:krp_purple}Goober{} when",
+                    "{C:attention}Boss Blind{} is defeated.",
+                    "{C:inactive,s:0.8}(Pog Goober excluded)"
+                }
+            },
+            sleeve_krp_nonnewton_sleeve = {
+                name = "Non-Newtonian Sleeve",
+                text = {
+                    "Score operator is locked to {C:attention}+{},",
+                    "All {C:chips}Chips{} and {C:mult}Mult{} effects",
+                    "apply {C:attention}Directly{} to {C:attention}Score{}",
+                    "and are {C:attention}Tripled.",
+                    "{C:attention}Blind size starts at half but scales every ante", 
+                    "{C:emult,s:0.8}Exponential{s:0.8,C:inactive} effects are not tripled."
+                }
+            },
+            sleeve_krp_nonnewton_sleeve_alt = {
+                name = "Non-Newtonian Sleeve",
+                text = {
+                    "{C:purple}Balance{} score with",
+                    "{C:chips}Chips{} and {C:mult}Mult{}.",
+                    "{C:attention}Blind Size{} scales twice as fast."
+                }
+            }
+        }
+    },
     misc = {
         dictionary = {
             k_booster_group_goober = "Goober Pack"

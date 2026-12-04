@@ -1,23 +1,22 @@
 SMODS.Booster{
-    key = "small_goober",
+    key = "jumbo_goober",
     atlas = "krp_boosters",
-    pos = { x = 0, y = 0 },
+    pos = { x = 1, y = 0 },
     kind = "Joker",
-    cost = 4,
+    cost = 6,
     weight = 0.6,
     discovered = false,
     unlocked = true,
     draw_hand = false,
     select_card = "jokers",
     group_key = "k_booster_group_goober",
-    config = { extra = 2, choose = 1 },
+    config = { extra = 4, choose = 1 },
     loc_txt = {
         name = "Goober Pack",
         text = {
             "Choose {C:attention}#1#{} of up to",
             "{C:attention}#2#{} {C:krp_purple}Goobers{}."
         },
-        group_name = "Pack Group",
     },
     loc_vars = function(self, info_queue, card)
         local cfg = (card and card.ability) or self.config

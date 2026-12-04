@@ -1,5 +1,5 @@
 SMODS.Back{
-    key = "non-newton",
+    key = "non_newton",
     atlas = "krp_backs",
     pos = {x=1,y=0},
     unlocked = false,
@@ -38,7 +38,6 @@ SMODS.Back{
                 return true
             end
         }))
-        
     end,
     calculate = function(self, card, context)
         if context.ante_change and context.ante_end then
@@ -113,6 +112,7 @@ SMODS.Back{
                         G.E_MANAGER:add_event(Event({
                             func = function()
                                 G.GAME.krp_score_busy = nil
+                                SMODS.calculate_context({ non_newton = true })
                                 G.FUNCS.draw_from_play_to_discard()
                                 return true
                             end
@@ -172,7 +172,7 @@ local native_score = {
 }
 local old_calculate = SMODS.calculate_individual_effect
 SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, from_edition)
-    if G.GAME.selected_back.effect.center.key == "b_krp_non-newton" and not G.GAME.krp_running_queue and not G.GAME.krp_score_busy then
+    if (G.GAME.selected_back.effect.center.key == "b_krp_non_newton" or G.GAME.selected_sleeve == "sleeve_krp_nonnewton_sleeve") and not G.GAME.krp_running_queue and not G.GAME.krp_score_busy then
         local new_key, new_amount
         if additive[key] and amount ~= 0 then
             new_key, new_amount = "score", amount * 3

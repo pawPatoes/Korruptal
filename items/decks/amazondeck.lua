@@ -16,20 +16,23 @@ SMODS.Back{
         },
     },
     calculate = function (self, back, context)
-        if context.buying_card or context.open_booster then
-            Krp.add(back.effect.config.extra, "shop_streak", 1, "+")
-            if back.effect.config.extra.shop_streak == 4 then
+       local cfg = back.effect and back.effect.config or back.config
+       if (context.buying_card or context.open_booster) and (Krp.recursive(context, {"card", "cost"}) or -6767) > 0 then
+            Krp.add(cfg.extra, "shop_streak", 1, "+")
+            if cfg.extra.shop_streak == 4 then
                 G.E_MANAGER:add_event(Event({
                 func = function()
+                play_sound('gong', 0.94, 0.3)
                 play_sound('gong', 0.94*1.5, 0.2)
                 play_sound('tarot1', 1.5)
                 attention_text({
-                    scale = 1.4,
+                    scale = 1.3,
+                    colour = G.C.GOLD,
                     text = "Next item is $1!",
-                    hold = 2,
+                    hold = 1.5,
                     align = 'cm',
-                    offset = { x = 0, y = 0 },
-                    major = G.ROOM_ATTACH,
+                    offset = {x = 0, y = -4},
+                    major = G.play
                 })
                 return true
                 end
@@ -38,15 +41,15 @@ SMODS.Back{
                 blocking = false,
                 blockable = false,
                 func = function()
-                    if back.effect.config.extra.shop_streak ~= 4 then return true end
+                    if cfg.extra.shop_streak ~= 4 then return true end
                     for _, v in pairs(G.I.CARD) do
                         if v.cost then v.cost = 1 end
                     end
                     return false
                 end
             }))
-        elseif back.effect.config.extra.shop_streak >= 5 then
-            back.effect.config.extra.shop_streak = 0
+        elseif cfg.extra.shop_streak >= 5 then
+            cfg.extra.shop_streak = 0
             G.E_MANAGER:add_event(Event({
                 blocking = false,
                 blockable = false,
