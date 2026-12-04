@@ -45,7 +45,11 @@ SMODS.Back{
     end,
     calculate = function(self, card, context)
         if context.ante_change and context.ante_end then
-            local mult = G.GAME.selected_sleeve == "sleeve_krp_nonnewton_sleeve" and 6 or 1
+            local mult = 1
+            if CardSleeves and G.GAME.selected_sleeve == "sleeve_krp_nonnewton_sleeve" then
+                local sleeve = CardSleeves.Sleeve:get_obj(G.GAME.selected_sleeve)
+                mult = (sleeve and sleeve.config and sleeve.config.ante_scaling or self.config.ante_scaling) / self.config.ante_scaling
+            end
             G.GAME.starting_params.ante_scaling = (G.GAME.round_resets.ante) * 1.2 * mult
             G.E_MANAGER:add_event(Event({
                 func = function()

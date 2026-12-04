@@ -19,7 +19,7 @@ if CardSleeves then
         end,
         apply = function (self, sleeve)
             if self.get_current_deck_key() == "b_krp_non_newton" then
-                sleeve.config.ante_scaling = 3
+                sleeve.config.ante_scaling = 1.5
             else
                 sleeve.config.ante_scaling = 0.5
                 G.P_CENTERS.b_krp_non_newton:apply(sleeve)
@@ -38,6 +38,7 @@ if CardSleeves then
                 sleeve.config.extra.temp_score = G.GAME.chips
             end
             if context.non_newton then
+                local score_ui = G.HUD and G.HUD:get_UIE_by_ID('chip_UI_count')
                 G.E_MANAGER:add_event(Event({
                     func = function()
                         play_sound('gong', 0.94, 0.3)
@@ -53,8 +54,24 @@ if CardSleeves then
                         })
                         local hand_score = math.max(1, G.GAME.chips - sleeve.config.extra.temp_score)
                         local ch_mu = Krp.local_add(sleeve.config.extra.temp_chips, sleeve.config.extra.temp_mult, "+")
-                        local balance = ((hand_score + ch_mu)/2)^1.15
+                        local balance = ((hand_score + ch_mu)/2)^1.5
                         G.GAME.chips = math.ceil(sleeve.config.extra.temp_score + balance)
+                        if score_ui then
+                            if score_ui.config.colour == G.C.WHITE then
+                                score_ui.config.colour = copy_table(G.C.WHITE)
+                            end
+                            ease_colour(score_ui.config.colour, {0.64, 0.82, 0.72, 1})
+                        end
+                        return true
+                    end
+                }))
+                G.E_MANAGER:add_event(Event({
+                    trigger = 'after',
+                    blockable = false,
+                    blocking = false,
+                    delay = 4.3,
+                    func = function()
+                        ease_colour(score_ui.config.colour, G.C.WHITE, 2)
                         return true
                     end
                 }))

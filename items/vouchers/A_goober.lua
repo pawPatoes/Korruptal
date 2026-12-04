@@ -6,7 +6,7 @@ SMODS.Voucher{
     unlocked = true,
     discovered = false,
     config = {
-        extra = 2
+        extra = 1.5
     },
     loc_txt = {
         name = "Goober Supremacy",

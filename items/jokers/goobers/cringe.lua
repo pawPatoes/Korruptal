@@ -27,10 +27,10 @@ SMODS.Joker{
     },
     config = {
         extra = {
-            gain = 0.033,
+            gain = 0.0011,
             i_emult = 1,
-            gain_loss = 0.003,
-            initial_gain = 0.033,
+            gain_loss = 0.0001,
+            initial_gain = 0.001,
         },
     },
     loc_vars = function (self, info_queue, card)
