@@ -10,8 +10,14 @@ SMODS.Voucher{
     loc_txt = {
         name = "Goober Factory",
         text = {
-            "When one {C:krp_purple}Goober{} scales,",
-            "{C:attention}All {C:krp_purple}Goobers{} scale"
+            {
+                "When one {C:krp_purple}Goober{} scales,",
+                "{C:attention}All {C:krp_purple}Goobers{} scale"
+            },
+            {
+                "For your own sanity, scaling messages",
+                "will only appear for {C:attention}0.2 Seconds{}"
+            },
         },
         unlock = {
             "Unlock and discover",
