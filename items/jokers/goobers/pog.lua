@@ -141,9 +141,21 @@ SMODS.Joker{
                     ref_table = card.ability.extra,
                     ref_value = "mult",
                     scalar_value = "gain",
-                    goober_scale = true
+                    goober_scale = true,
+                    goober = card
                 })
             end
+            Krp.round(card.ability.extra, "mult", 1)
+        end
+        if Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
+            Krp.round(card.ability.extra, "mult", 1)
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "mult",
+                scalar_value = "gain",
+                goober_scale = false,
+                goober = card
+            })
             Krp.round(card.ability.extra, "mult", 1)
         end
         if context.final_scoring_step then

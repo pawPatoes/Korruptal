@@ -70,7 +70,7 @@ SMODS.Consumable{
 
 Card.calculate_rental = function(self)
     local amount = G.GAME.rental_rate 
-    if select(2, Krp.recursive(self, {"ability", "KRP_from_sub"})) == true then
+    if Krp.recursive(self, {"ability", "KRP_from_sub"}) == true then
         amount = (G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99)
     end
     if self.ability.rental then
@@ -80,7 +80,7 @@ Card.calculate_rental = function(self)
 end
 SMODS.Sticker:take_ownership("rental", {
     calculate = function (self, card, context)
-        if select(2, Krp.recursive(card, {"ability", "KRP_from_sub"})) == true then
+        if Krp.recursive(card, {"ability", "KRP_from_sub"}) == true then
             if context.ante_change and context.ante_end and not context.repetition and not context.individual then
                 card:calculate_rental()
             end
@@ -89,7 +89,7 @@ SMODS.Sticker:take_ownership("rental", {
         end
     end,
     loc_vars = function (self, info_queue, card)
-        local is_sub = (select(2, Krp.recursive(card, {"ability", "KRP_from_sub"})) == true)
+        local is_sub = (Krp.recursive(card, {"ability", "KRP_from_sub"}) == true)
         return {
             vars = {
                 is_sub and tostring(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99) or (G.GAME.rental_rate or 1),

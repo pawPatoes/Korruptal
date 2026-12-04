@@ -10,7 +10,10 @@ pattern = "rental_rate = 3,"
 position = "before"
 payload = '''
 Krp = {
-    rental_rate = 5.99
+    rental_rate = 5.99,
+    goober = {
+        factory = false,
+    },
 },
 '''
 match_indent = true

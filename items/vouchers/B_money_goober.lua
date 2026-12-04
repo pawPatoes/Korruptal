@@ -33,7 +33,7 @@ SMODS.Voucher{
         }
     end,
     calculate = function (self, card, context)
-        if context.post_trigger and select(2, Krp.recursive(context, {"other_card", "is_rarity"})) == true and context.other_card:is_rarity("krp_goober") then
+        if context.post_trigger and Krp.recursive(context, {"other_card", "is_rarity"}) and context.other_card:is_rarity("krp_goober") then
             SMODS.calculate_effect({
                 dollars = card.ability.extra
             }, context.other_card)

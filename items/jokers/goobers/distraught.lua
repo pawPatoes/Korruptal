@@ -72,7 +72,8 @@ SMODS.Joker{
                     ref_table = card.ability.extra,
                     ref_value = "i_xscore",
                     scalar_value = "gain",
-                    goober_scale = true
+                    goober_scale = true,
+                    goober = card
                 })
                 Krp.round(card.ability.extra, "i_xscore", 1)
             else
@@ -84,6 +85,16 @@ SMODS.Joker{
                     })
                 end
             end
+        end
+        if Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "i_xscore",
+                scalar_value = "gain",
+                goober_scale = false,
+                goober = card
+            })
+            Krp.round(card.ability.extra, "i_xscore", 1)
         end
         if context.after and card.ability.extra.i_xscore ~= 1 then
             G.E_MANAGER:add_event(Event({

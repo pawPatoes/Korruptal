@@ -16,7 +16,7 @@ SMODS.Gradient({
     interpolation = "trig",
 })
 SMODS.current_mod.calculate = function(self, context)
-    if context.final_scoring_step and select(2, Krp.recursive(G, {"GAME", "selected_back", "effect", "center", "key"})) == "b_plasma" then
+    if context.final_scoring_step and Krp.recursive(G, {"GAME", "selected_back", "effect", "center", "key"}) == "b_plasma" then
         check_for_unlock({
             type = "pre_plasma",
             chips = hand_chips,
@@ -38,7 +38,7 @@ SMODS.Gradient({
 })
 mod.badge_colour = SMODS.Gradients.krp_purple
 G.C.krp_purple = SMODS.Gradients.krp_purple
-Krp = Krp or {}
+Krp = Krp or {} -- if it works it works - cryptid
 ---@diagnostic disable-next-line: need-check-nil
 Krp.config = mod.config
 mod.credits_tab = function()
@@ -66,10 +66,10 @@ end
 Krp.goober = {
     triple = false,
     goober = {},
-    og = {}
+    og = {},
 }
 ---@param operator "+"|"*"
----@return boolean
+---@return number
 ---@diagnostic disable
 Krp.local_add = function(key, amount, operator)
     if not operator then operator = "+" sendWarnMessage("No operator passed into Krp.local_add, defaulting to \"+\"") end
@@ -109,23 +109,18 @@ Krp.check_room = function(item, warn_card, amount_needed)
 end
 ---@param ref_table table
 ---@param refs string[]
----@return boolean
 ---@return any
 Krp.recursive = function(ref_table, refs)
-    if type(refs) ~= "table" then error("Attempted to preform recursive on non-table") return false end
+    if type(refs) ~= "table" then error("Attempted to preform recursive on non-table") return nil end
     local refs_cur = ref_table
-    local count = 0
     for _, v in ipairs(refs) do
         if type(refs_cur) == "table" and refs_cur[v] ~= nil then
             refs_cur = refs_cur[v]
-            ---@diagnostic disable-next-line
-            count = Krp.local_add(count, 1, "+")
         else
-            ---@diagnostic disable-next-line
-            return nil, count
+            return nil
         end
     end
-    return refs_cur, true
+    return refs_cur
 end
 -- Make 2x
 local function ensure_2x_assets(sub_dir)
@@ -205,7 +200,7 @@ SMODS.Atlas({
 SMODS.Atlas{
     key = "krp_vouchers",
     path = "vouchers.png",
-    px = 65,
+    px = 71,
     py = 95,
 }
 SMODS.Font({
@@ -244,3 +239,4 @@ local function load_items(dir)
 end
 
 load_items("items")
+load_items("lib")

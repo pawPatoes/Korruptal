@@ -78,7 +78,8 @@ SMODS.Joker{
                             message = "^" .. extra.i_emult + extra.gain,
                             colour = G.C.emult
                         },
-                        goober_scale = true
+                        goober_scale = not context.goober_scale,
+                        goober = card
                     })
                     Krp.round(extra, "i_emult", 4)
                     Krp.round(extra, "gain", 4)

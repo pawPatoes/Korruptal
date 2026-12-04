@@ -63,9 +63,21 @@ SMODS.Joker{
                 ref_value = "i_chips",
                 scalar_value = "gain",
                 no_message = true,
-                goober_scale = true
+                goober_scale = true,
+                goober = card
             })
             Krp.round(card.ability.extra, "gain", 2)
+            Krp.round(card.ability.extra, "i_chips", 2)
+        end
+        if Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
+            Krp.round(card.ability.extra, "i_chips", 2)
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "i_chips",
+                scalar_value = "gain",
+                goober_scale = false,
+                goober = card
+            })
             Krp.round(card.ability.extra, "i_chips", 2)
         end
         if context.pseudorandom_result and context.result == true and not context.blueprint then
