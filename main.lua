@@ -42,9 +42,20 @@ Krp = Krp or {} -- if it works it works - cryptid
 ---@diagnostic disable-next-line: need-check-nil
 Krp.config = mod.config
 mod.credits_tab = function()
-    return {n = G.UIT.ROOT, config = {}, nodes = {
+    return {n = G.UIT.ROOT, config = {align = "cm", padding = 0.05, r = 0.1, colour = G.C.BLACK}, nodes = {
         {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
-            {n = G.UIT.T, config = {text = "Pixelated Summation Font - Fairfaxbold.ttf by Rebecca Bettencourt", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}}
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Pixelated Summation Font - Fairfaxbold.ttf by Rebecca Bettencourt", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Middle sprite code - Inspired by cryptid", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Tier 3 voucher idea + sprite - Taken from Cryptid", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Mod name + goobers - https://twitch.tv/Korruptal", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
         }} -- not copied from smods docs frfr
     }}
 end

@@ -148,25 +148,13 @@ SMODS.Joker{
             end
             Krp.round(card.ability.extra, "mult", 1)
         end
-        if Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
-            Krp.round(card.ability.extra, "mult", 1)
-            SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
-                ref_value = "mult",
-                scalar_value = "gain",
-                message_delay = 0.2,
-                goober_scale = false,
-                goober = card
-            })
-            Krp.round(card.ability.extra, "mult", 1)
-        end
         if context.final_scoring_step then
             local chips = SMODS.Scoring_Parameters.chips.current
             local mult = SMODS.Scoring_Parameters.mult.current
             local n = (to_big(chips) / to_big(10)):floor()
             if n < to_big(1) then 
                 ---@diagnostic disable-next-line: cast-local-type
-                n = to_big(1) 
+                n = to_big(1)
             end
             local sum = (n * (n + to_big(1)) / to_big(2)) * to_big(mult) * to_big(card.ability.extra.mult)
             return {
