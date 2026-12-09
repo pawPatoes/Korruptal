@@ -196,6 +196,8 @@ SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, f
             new_key, new_amount = native_score[key], amount
         end
         if new_key then
+            ---@cast new_amount number
+            -- I cast, NEW AMOUNT NUMBER!
             local target_card = effect.message_card or effect.juice_card or scored_card or effect.card or G.deck.cards[1]
             if not Krp.config.non_newtonian_queue_messages and target_card then
                 local fx = Krp.recursive(Talisman, {"effects", "list", new_key})
@@ -205,10 +207,10 @@ SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, f
                 elseif new_key == "xscore" then
                     msg = { message = localize{ type = "variable", key = new_amount < 0 and "a_xscore_minus" or "a_xscore", vars = { math.abs(new_amount) } }, colour = G.C.PURPLE, sound_override = "xscore", volume = 0.5 }
                 elseif fx then
-                    card_eval_status_text(target_card, new_key, new_amount, percent)
+                    card_eval_status_text(target_card, new_key, new_amount, nil)
                 end
                 if msg then
-                    card_eval_status_text(target_card, "jokers", nil, percent, nil, msg)
+                    card_eval_status_text(target_card, "jokers", nil, nil, nil, msg)
                 end
             end
             G.GAME.krp_score_queue = G.GAME.krp_score_queue or {}

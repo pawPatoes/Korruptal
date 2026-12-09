@@ -233,6 +233,26 @@ if CardSleeves then
     py = 95,
 }
 end
+SMODS.Sound{
+    key = "pop1",
+    path = "popup.ogg",
+}
+SMODS.Sound{
+    key = "pop2",
+    path = "popup2.wav",
+}
+SMODS.Sound{
+    key = "laugh",
+    path = "laugh.wav",
+}
+SMODS.Sound{
+    key = "jump",
+    path = "jump.ogg",
+}
+SMODS.Sound{
+    key = "congrogatulations",
+    path = "congrat.mp3",
+} -- doors wiki why are they all different file extensions bro
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",

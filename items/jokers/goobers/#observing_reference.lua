@@ -11,7 +11,7 @@ SMODS.Joker{
     eternal_compat = true,
     perishable_compat = true,
     loc_txt = {
-        name = "#Observing {C:krp_purple}Goober{}",
+        name = "Observing {C:krp_purple}Goober{}",
         text = {
             {
                 "This ABSOLUTE {C:krp_purple}GOOBER{} will show u",

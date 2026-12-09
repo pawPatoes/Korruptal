@@ -69,7 +69,8 @@ SMODS.Consumable{
 }
 
 Card.calculate_rental = function(self)
-    local amount = G.GAME.rental_rate 
+    local amount = G.GAME.rental_rate
+    ---@diagnostic disable-next-line: param-type-mismatch
     if Krp.recursive(self, {"ability", "KRP_from_sub"}) == true then
         amount = (G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99)
     end
