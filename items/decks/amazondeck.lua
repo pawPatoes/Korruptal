@@ -7,6 +7,15 @@ SMODS.Back{
             shop_streak = 0,
         },
     },
+    check_for_unlock = function (self, args)
+        if args.type == "buy" and (Krp.recursive(args, {"card", "cost"}) or -6767 ) == 1 then
+            return true
+        else
+            return false
+        end
+    end,
+    unlocked = false,
+    discovered = false,
     immutable = true,
     loc_txt = {
         name = "Prime Deck",
@@ -14,6 +23,10 @@ SMODS.Back{
             "Every {C:attention}Fifth{} shop item",
             "is {C:money}$1{}"
         },
+        unlock = {
+            "{C:attention}Buy{} a {C:attention}Card",
+            "for {C:money}$1"
+        }
     },
     calculate = function (self, back, context)
        local cfg = back.effect and back.effect.config or back.config

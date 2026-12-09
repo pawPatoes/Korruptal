@@ -35,6 +35,20 @@ return {
                     "{C:attention}Blind Size{} scales 3X as fast.",
                     "{C:inactive,s:0.8}Operation: Hand Score = ((hand score + chips+mult)/2)^1.5"
                 }
+            },
+            sleeve_krp_prime_sleeve = {
+                name = "Prime Sleeve",
+                text = {
+                    "Every {C:attention}Fifth{} shop item",
+                    "is {C:money}$1{}"
+                }
+            },
+            sleeve_krp_prime_sleeve_alt = {
+                name = "Prime Sleeve",
+                text = {
+                    "Start run with",
+                    "{C:attention}Clearance Sale{} voucher."
+                }
             }
         }
     },

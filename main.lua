@@ -23,7 +23,12 @@ SMODS.current_mod.calculate = function(self, context)
             mult = mult
         })
     end
-
+    if (context.buying_card or context.open_booster) and (Krp.recursive(context, {"card", "cost"}) or -6767) > 0 then
+        check_for_unlock({
+            type = "buy",
+            card = context.card,
+        })
+    end
 end
 SMODS.Gradient({
     key = "alt_purple",
