@@ -55,8 +55,12 @@ SMODS.Back{
                 blockable = false,
                 func = function()
                     if cfg.extra.shop_streak ~= 4 then return true end
-                    for _, v in pairs(G.I.CARD) do
-                        if v.cost then v.cost = 1 end
+                    for _, area in ipairs({ G.shop_jokers, G.shop_vouchers, G.shop_booster }) do
+                        if area and area.cards then
+                            for _, v in ipairs(area.cards) do
+                                v.cost = 1
+                            end
+                        end
                     end
                     return false
                 end
@@ -67,10 +71,15 @@ SMODS.Back{
                 blocking = false,
                 blockable = false,
                 func = function()
-                    if G.STATE ~= G.STATES.SHOP then return false end
-                        for _, v in pairs(G.I.CARD) do
-                            if v.set_cost then v:set_cost() end
+                    for _, area in ipairs({ G.shop_jokers, G.shop_vouchers, G.shop_booster }) do
+                        if area and area.cards then
+                            for _, v in ipairs(area.cards) do
+                                if v.cost and v.set_cost then
+                                    v:set_cost()
+                                end
+                            end
                         end
+                    end
                     return true
                 end
             }))
