@@ -130,7 +130,7 @@ Krp.recursive = function(ref_table, refs)
         else
             return nil
         end
-    end
+    end -- aint no way cryptid also made Cryptid.safe_get that does exactly this WHAT
     return refs_cur
 end
 -- Make 2x

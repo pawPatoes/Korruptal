@@ -60,18 +60,19 @@ if CardSleeves then
                             if score_ui.config.colour == G.C.WHITE then
                                 score_ui.config.colour = copy_table(G.C.WHITE)
                             end
-                            ease_colour(score_ui.config.colour, {0.64, 0.82, 0.72, 1})
+                            local colour = score_ui.config.colour
+                            ease_colour(colour, {0.64, 0.82, 0.72, 1})
+                            G.E_MANAGER:add_event(Event({
+                                trigger = 'after',
+                                blockable = false,
+                                blocking = false,
+                                delay = 4.3,
+                                func = function()
+                                    ease_colour(colour, G.C.WHITE, 2)
+                                    return true
+                                end
+                            }))
                         end
-                        return true
-                    end
-                }))
-                G.E_MANAGER:add_event(Event({
-                    trigger = 'after',
-                    blockable = false,
-                    blocking = false,
-                    delay = 4.3,
-                    func = function()
-                        ease_colour(score_ui.config.colour, G.C.WHITE, 2)
                         return true
                     end
                 }))
