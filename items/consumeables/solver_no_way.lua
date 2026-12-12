@@ -145,11 +145,11 @@ SMODS.Consumable{
         G.GAME.Krp.old_volume = G.SETTINGS.SOUND.music_volume
         G.SETTINGS.SOUND.music_volume = 0
         G.FUNCS.overlay_menu({
-            definition = create_UIBox_generic_options({
+            definition = create_UIBox_generic_options({ -- eaiser than I thought
                 no_back = true,
                 contents = {
                     {
-                        n = G.UIT.C,
+                        n = G.UIT.C, -- alternative definiton: n = dumbass
                         config = { align = "cm", padding = 0.15 },
                         nodes = {
                             {

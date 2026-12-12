@@ -47,7 +47,7 @@ return {
                 name = "Prime Sleeve",
                 text = {
                     "Start run with",
-                    "{C:attention}Clearance Sale{} voucher."
+                    "{C:attention,T:v_clearance_sale}Clearance Sale{} voucher."
                 }
             }
         }

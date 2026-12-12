@@ -29,7 +29,7 @@ SMODS.Consumable{
         local luffy = (prob == 1 and "luffy") or (prob == 2 and "luufy") or "loofy"
         info_queue[#info_queue + 1] = {
             key = "krp_pirated",
-            set = "Other", 
+            set = "Other",
             vars = {
                 SMODS.Stickers.krp_pirated.config.extra.triggers,
                 "s"
@@ -70,7 +70,7 @@ SMODS.Sticker{
     end,
     config = {
         extra = {
-            triggers = 5
+            triggers = 10
         },
     },
     apply = function(self, card, val)
@@ -91,22 +91,26 @@ SMODS.Sticker{
         label = "PIrated",
         text = {
             "After {C:attention}#1#{} trigger#2#,",
-            "{C:attention}Debuff{} this {C:attention}Joker{}",
+            "{C:attention}DMCA{} this {C:attention}Joker{}",
             "{C:inactive,s:0.8}(Triggers go down by {C:attention,s:0.8}1{C:inactive,s:0.8} every round)"
         }
     },
     calculate = function(self, card, context)
     if Krp.recursive(card, "ability", tostring(self.key), "triggers") then
-        if context.end_of_round and context.main_eval then
+        if (context.post_trigger and context.other_card == card) or (context.end_of_round and context.main_eval) then
             Krp.add(card.ability[self.key], "triggers", -1, "+")
+            SMODS.calculate_effect({
+                message = "-1 Triggers!",
+                colour = G.C.RED
+            }, card)
         end
         if card.ability[self.key].triggers <= 0 then
             card.ability[self.key] = nil
             SMODS.debuff_card(card, true, "krp_pirated")
-            return {
-                message = "DMCA",
+            SMODS.calculate_effect({
+                message = "DMCA!",
                 colour = G.C.RED
-            }
+            }, card)
         end
     end
 end,
