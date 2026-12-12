@@ -20,12 +20,12 @@ SMODS.Consumable{
     loc_vars = function (self, info_queue, card)
         return {
             vars = {
-                tostring((G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99))
+                tostring((Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99))
             }
         }
     end,
     can_use = function(self, card)
-        if G.GAME.dollars + G.GAME.dollar_buffer >= (G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99) and Krp.check_room("joker") then
+        if G.GAME.dollars + G.GAME.dollar_buffer >= (Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99) and Krp.check_room("joker") then
             return true
         else
             return false
@@ -43,8 +43,8 @@ SMODS.Consumable{
         if #goobers == 0 then
             goobers = {"j_krp_gbr_cry"}
         end
-        ease_dollars(-(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99))
-        card_eval_status_text(card, 'dollars', -(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99))
+        ease_dollars(-(Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99))
+        card_eval_status_text(card, 'dollars', -(Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99))
         G.E_MANAGER:add_event(Event({
                 trigger = "after",
                 delay = 0.4,
@@ -55,11 +55,10 @@ SMODS.Consumable{
                         area = G.jokers,
                         set = "Joker",
                         stickers = {
-                            "rental"
+                            "krp_sub_rental"
                         },
                         force_stickers = true,
                     }
-                    chosen_goober.ability.KRP_from_sub = true
                     card:juice_up(0.3, 0.5)
                 return true
             end
@@ -68,41 +67,34 @@ SMODS.Consumable{
     end,
 }
 
-Card.calculate_rental = function(self)
-    local amount = G.GAME.rental_rate
-    ---@diagnostic disable-next-line: param-type-mismatch
-    if Krp.recursive(self, "ability", "KRP_from_sub") == true then
-        amount = (G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99)
-    end
-    if self.ability.rental then
-        ease_dollars(-amount)
-        card_eval_status_text(self, 'dollars', -amount)
-    end
-end
-SMODS.Sticker:take_ownership("rental", {
-    calculate = function (self, card, context)
-        if Krp.recursive(card, "ability", "KRP_from_sub") == true then
-            if context.ante_change and context.ante_end and not context.repetition and not context.individual then
-                card:calculate_rental()
-            end
-        elseif context.end_of_round and not context.repetition and not context.individual then
-            card:calculate_rental()
-        end
+SMODS.Sticker{
+    key = "sub_rental",
+    pos = { x = 1, y = 2 },
+    badge_colour = HEX("b18f43"),
+    should_apply = false,
+    apply = function(self, card, val)
+        card.ability[self.key] = val
     end,
-    loc_vars = function (self, info_queue, card)
-        local is_sub = (Krp.recursive(card, "ability", "KRP_from_sub") == true)
+    loc_vars = function(self, info_queue, card)
         return {
             vars = {
-                is_sub and tostring(G.GAME and G.GAME.Krp and G.GAME.Krp.rental_rate or 5.99) or (G.GAME.rental_rate or 1),
-                is_sub and "ante" or "round"
+                tostring(Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99)
             }
         }
     end,
     loc_txt = {
-        name = "Rental",
-        text={
-        "Lose {C:money}$#1#{} at",
-        "end of #2#",
+        name = "Subscription",
+        label = "Subscription",
+        text = {
+            "Lose {C:money}$#1#{} at",
+            "end of {C:attention}Ante{}"
         },
-    }
-}, true)
+    },
+    calculate = function(self, card, context)
+        if context.ante_change and context.ante_end and not context.repetition and not context.individual then
+            local amount = Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99
+            ease_dollars(-amount)
+            card_eval_status_text(card, 'dollars', -amount)
+        end
+    end,
+}

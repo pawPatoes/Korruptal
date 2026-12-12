@@ -136,12 +136,12 @@ SMODS.Joker{
         end
         if context.after then
             Krp.round(card.ability.extra, "mult", 1)
-            if to_big(SMODS.calculate_round_score()) >= to_big(G.GAME.blind.chips) * 2 then
+            if to_big(SMODS.calculate_round_score(false)) >= to_big(G.GAME.blind.chips) * 2 then
                 SMODS.scale_card(card, {
                     ref_table = card.ability.extra,
                     ref_value = "mult",
                     scalar_value = "gain",
-                    message_delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and 0.2 or nil,
+                    message_delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or nil,
                     goober_scale = true,
                     goober = card
                 })

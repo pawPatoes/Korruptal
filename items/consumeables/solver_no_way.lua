@@ -71,17 +71,34 @@ SMODS.Consumable{
     key = "solver",
     atlas = "krp_consumeables",
     pos = {x=2,y=0},
-    soul_pos = {x=3,y=0},
+    soul_pos = {x=3,y=0,
+    draw = function(card, scale_mod, rotate_mod)
+        local t = G.TIMERS.REAL -- goofy ahh draw function
+        local jx = (math.random() - 0.5) * 0.04
+        local jy = (math.random() - 0.5) * 0.04
+        scale_mod = 0.05 + 0.08 * math.sin(t * 31) * math.cos(t * 17)
+        rotate_mod = 0.15 * math.sin(t * 23) * math.sin(t * 13)
+        if math.random() < 0.08 then
+            jx = jx * 4
+            scale_mod = scale_mod + 0.15
+        end
+        card.children.floating_sprite:draw_shader('dissolve', 0, nil, nil, card.children.center, scale_mod, rotate_mod, jx, 0.1 + jy, nil, 0.6)
+        card.children.floating_sprite:draw_shader('dissolve', nil, nil, nil, card.children.center, scale_mod, rotate_mod, jx, jy)
+    end,
+    },
     cost = 4,
     config = {},
     unlocked = true,
     discovered = false,
+    soul_set = "Tarot",
+    hidden = true,
+    soul_rate = 0.1,
     loc_txt = {
         name = "\"Absolute\" Solver",
         text = {
         {
-            "Solve an {C:attention}Absolute Value Equation{}", -- how tf did i do this
-            "Solving correctly will grant a {C:red}Rare {C:attention}Joker{}",
+            "Solve an {C:attention}Absolute Value Equation{};", -- how tf did i do this
+            "solving correctly will grant a {C:red}Rare {C:attention}Joker{}",
             "{C:inactive}(Must have room)"
         },
         {

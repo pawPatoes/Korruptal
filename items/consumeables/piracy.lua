@@ -1,6 +1,6 @@
 SMODS.Consumable{
     set = "Tarot",
-    key = "Piracy",
+    key = "piracy",
     atlas = "krp_consumeables",
     pos = { x = 4, y = 0 },
     cost = 3,
@@ -10,8 +10,8 @@ SMODS.Consumable{
         extra = {}
     },
     hidden = true,
-    soul_set = "Tarot",
-    soul_rate = 0.3,
+    soul_set = "Spectral",
+    soul_rate = 0.05,
     loc_txt = {
         name = "Piracy",
         text = {
@@ -45,8 +45,12 @@ SMODS.Consumable{
         return select(1, Krp.check_room("joker"))
     end,
     use = function(self, card, area, copier)
+        local used_tarot = copier or card
         G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.4,
             func = function()
+                play_sound('timpani')
                 SMODS.add_card{
                     set = "Joker",
                     rarity = 4,
@@ -55,9 +59,11 @@ SMODS.Consumable{
                     stickers = {"krp_pirated"},
                     force_stickers = true
                 }
+                used_tarot:juice_up(0.3, 0.5)
                 return true
             end
         }))
+        delay(0.6)
     end,
 }
 SMODS.Sticker{
@@ -102,16 +108,20 @@ SMODS.Sticker{
                 Krp.add(st, "triggers", -1, "+")
                 if st.triggers <= 0 then
                     st.dmca = true
-                return {
-                    message = "DMCA!",
-                    colour = G.C.RED,
-                    sound = "krp_explode",
-                    message_card = card,
-                    juice_card = card,
-                    func = function()
-                        SMODS.debuff_card(card, true, "krp_pirated")
-                    end
-                }
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            SMODS.debuff_card(card, true, "krp_pirated")
+                            SMODS.calculate_effect({
+                                message = "DMCA!",
+                                colour = G.C.RED,
+                                sound = "krp_explode",
+                                message_card = card,
+                                juice_card = card,
+                            }, card)
+                            card:juice_up(2.5, 2.5)
+                            return true
+                        end
+                    }))
                 end
                 return {
                     message_card = card,

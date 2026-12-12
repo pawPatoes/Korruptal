@@ -38,7 +38,7 @@ SMODS.Joker{
         },
     },
     calculate = function(self, card, context)
-        if (context.discard and not context.blueprint) or (Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and context.goober_scale == true and context.goober ~= card and not context.blueprint) then
+        if (context.discard and not context.blueprint) or (Krp.recursive(G, "GAME", "Krp", "goober", "factory") and context.goober_scale == true and context.goober ~= card and not context.blueprint) then
             Krp.round(card.ability.extra, "i_xchips", 1)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
