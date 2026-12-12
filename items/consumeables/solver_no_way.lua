@@ -46,7 +46,7 @@ G.FUNCS.krp_solver_correct = function(e) -- EEEEEEEEEEEEE
         end
     }))
 end
-G.FUNCS.krp_solver_wrong = function(e)
+G.FUNCS.krp_solver_wrong = function(e) -- EEEEEEEEEEEEE
     G.FUNCS.exit_overlay_menu()
     G.E_MANAGER:add_event(Event({
         func = function()
