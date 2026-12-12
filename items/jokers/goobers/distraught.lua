@@ -72,7 +72,7 @@ SMODS.Joker{
                     ref_table = card.ability.extra,
                     ref_value = "i_xscore",
                     scalar_value = "gain",
-                    message_delay = Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and 0.2 or nil,
+                    message_delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and 0.2 or nil,
                     goober_scale = true,
                     goober = card
                 })
@@ -87,7 +87,7 @@ SMODS.Joker{
                 end
             end
         end
-        if Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
+        if Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "i_xscore",

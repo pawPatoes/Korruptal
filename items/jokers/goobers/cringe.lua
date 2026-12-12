@@ -35,7 +35,7 @@ SMODS.Joker{
     },
     loc_vars = function (self, info_queue, card)
         local extra = card.ability.extra -- just found out i can do this i will not go back to do it ..
-        if Krp.recursive(G, {"jokers", "cards"}) then -- every else cuz too long time
+        if Krp.recursive(G, "jokers", "cards") then -- every else cuz too long time
             extra.gain = extra.initial_gain
             for _, v in ipairs(G.jokers.cards) do
                 if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
@@ -77,7 +77,7 @@ SMODS.Joker{
                         scaling_message = {
                             message = "^" .. extra.i_emult + extra.gain,
                             colour = G.C.emult,
-                            delay = Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and 0.2 or nil
+                            delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and 0.2 or nil
                         },
                         goober_scale = not context.goober_scale,
                         goober = card

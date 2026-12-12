@@ -16,18 +16,23 @@ SMODS.Gradient({
     interpolation = "trig",
 })
 SMODS.current_mod.calculate = function(self, context)
-    if context.final_scoring_step and Krp.recursive(G, {"GAME", "selected_back", "effect", "center", "key"}) == "b_plasma" then
+    if context.final_scoring_step and Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key") == "b_plasma" then
         check_for_unlock({
             type = "pre_plasma",
             chips = hand_chips,
             mult = mult
         })
     end
-    if (context.buying_card or context.open_booster) and (Krp.recursive(context, {"card", "cost"}) or -6767) > 0 then
+    if (context.buying_card or context.open_booster) and (Krp.recursive(context, "card", "cost") or -6767) > 0 then
         check_for_unlock({
             type = "buy",
             card = context.card,
         })
+    end
+    if context.post_trigger and Krp.recursive(context, "other_context", "joker_main") then
+        if Krp.recursive(context.other_card, "ability", "krp_pirated", "triggers") then
+            Krp.add(context.other_card.ability.krp_pirated, "triggers", -1, "+")
+        end
     end
 end
 SMODS.Gradient({
@@ -60,6 +65,9 @@ mod.credits_tab = function()
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "Mod name + goobers - https://twitch.tv/Korruptal", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "\"Absolute\" Spectral - The hit show by the hit production", colour = G.C.UI.TEXT_LIGHT, scale = 0.3}},
             }},
         }} -- not copied from smods docs frfr
     }}
@@ -124,12 +132,11 @@ Krp.check_room = function(item, warn_card, amount_needed)
     return room, amount
 end
 ---@param ref_table table
----@param refs string[]
+---@param ... any
 ---@return any
-Krp.recursive = function(ref_table, refs)
-    if type(refs) ~= "table" then error("Attempted to preform recursive on non-table") return nil end
+Krp.recursive = function(ref_table, ...)
     local refs_cur = ref_table
-    for _, v in ipairs(refs) do
+    for _, v in ipairs({...}) do
         if type(refs_cur) == "table" and refs_cur[v] ~= nil then
             refs_cur = refs_cur[v]
         else
@@ -222,6 +229,12 @@ SMODS.Atlas{
 SMODS.Atlas{
     key = "krp_boosters",
     path = "boosters.png",
+    px = 71,
+    py = 95,
+}
+SMODS.Atlas{
+    key = "krp_stickers",
+    path = "stickers.png",
     px = 71,
     py = 95,
 }

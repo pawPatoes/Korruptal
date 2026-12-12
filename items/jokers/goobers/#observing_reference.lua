@@ -23,7 +23,7 @@ SMODS.Joker{
         },
     },
     loc_vars = function(self, info_queue, card)
-        if next(SMODS.find_card(self.key, true)) and Krp.recursive(G, {"deck", "cards"}) then
+        if next(SMODS.find_card(self.key, true)) and Krp.recursive(G, "deck", "cards") then
             local cards = {}
             local deck = G.deck.cards
             for i = 0, 4 do

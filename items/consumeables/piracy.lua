@@ -1,0 +1,96 @@
+SMODS.Consumable{
+    set = "Tarot",
+    key = "Piracy",
+    atlas = "krp_consumeables",
+    pos = { x = 4, y = 0 },
+    cost = 3,
+    unlocked = true,
+    discovered = false,
+    config = {
+        extra = {}
+    },
+    loc_txt = {
+        name = "Piracy",
+        text = {
+            {
+                "Create a {C:attention}PIrated{}",
+                "{C:legendary}Legendary{C:attention} Joker{}"
+            },
+            {
+                "{C:inactive}#1# would be proud!{}"
+            },
+        },
+    },
+    loc_vars = function(self, info_queue, card)
+        local prob = pseudorandom("luffy", 1, 3)
+        local luffy = (prob == 1 and "luffy") or (prob == 2 and "luufy") or "loofy"
+        return {
+            vars = {
+                luffy
+            }
+        }
+    end,
+    can_use = function(self, card)
+        return select(1, Krp.check_room("joker"))
+    end,
+    use = function(self, card, area, copier)
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                SMODS.add_card{
+                    set = "Joker",
+                    rarity = 4,
+                    area = G.jokers,
+                    stickers = {"krp_pirated"}
+                }
+                return true
+            end
+        }))
+    end,
+}
+SMODS.Sticker{
+    key = "pirated",
+    atlas = "krp_stickers",
+    pos = { x = 0, y = 0 },
+    badge_colour = HEX("b28428"),
+    should_apply = function(self, card, center, area, bypass_roll)
+        return false
+    end,
+    config = {
+        extra = {
+            triggers = 25
+        },
+    },
+    apply = function(self, card, val)
+        card.ability[self.key] = val and { triggers = self.config.extra.triggers } or nil
+    end,
+    loc_vars = function(self, info_queue, card)
+        local t = card.ability[self.key]
+        local triggers = (type(t) == "table" and t.triggers) or self.config.extra.triggers
+        return {
+            vars = {
+                triggers,
+                triggers ~= 1 and "s" or "" 
+            }
+        }
+    end,
+    loc_txt = {
+        name = "PIrated",
+        label = "PIrated",
+        text = {
+            "After {C:attention}#1#{} trigger#2#",
+            "{C:attention}Debuff{} this {C:attention}Joker{}"
+        }
+    },
+    calculate = function (self, card, context)
+        if Krp.recursive(card, "ability", tostring(self.key), "triggers") then
+            if card.ability[self.key].triggers <= 0 then
+                card.ability[self.key] = nil
+                SMODS.debuff_card(card, true, "krp_pirated")
+                return {
+                    message = "DMCA",
+                    colour = G.C.RED
+                }
+            end
+        end
+    end,
+}

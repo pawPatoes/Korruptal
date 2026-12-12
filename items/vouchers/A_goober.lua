@@ -29,7 +29,7 @@ SMODS.Voucher{
     redeem = function (self, voucher)
         Krp.goober.triple = true
         for _, v in ipairs(G.P_JOKER_RARITY_POOLS["krp_goober"]) do
-            local val = Krp.recursive(v, {"config", "extra"})
+            local val = Krp.recursive(v, "config", "extra")
             if type(val) == "table" then
                 for k, va in pairs(v.config.extra) do
                     if type(va) == "number" and not k:match("^i_") then
@@ -44,7 +44,7 @@ SMODS.Voucher{
             if area and area.cards then
                 for _, v in ipairs(area.cards) do
                     if v.config.center.rarity == "krp_goober" then
-                        local val = Krp.recursive(v, {"ability", "extra"})
+                        local val = Krp.recursive(v, "ability", "extra")
                         if type(val) == "table" then
                             for k, va in pairs(val) do
                                 if type(va) == "number" and not k:match("^i_") then
@@ -63,7 +63,7 @@ local old_start = Game.start_run
 function Game:start_run(args)
     if Krp.goober.triple == true then
         for _, v in ipairs(G.P_JOKER_RARITY_POOLS["krp_goober"]) do
-            local val = Krp.recursive(v, {"config", "extra"})
+            local val = Krp.recursive(v, "config", "extra")
             if type(val) == "table" then
                 for k, va in pairs(val) do
                     if type(va) == "number" and not k:match("^i_") then

@@ -8,7 +8,7 @@ SMODS.Back{
         },
     },
     check_for_unlock = function (self, args)
-        if args.type == "buy" and (Krp.recursive(args, {"card", "cost"}) or -6767 ) == 1 then
+        if args.type == "buy" and (Krp.recursive(args, "card", "cost") or -6767 ) == 1 then
             return true
         else
             return false
@@ -30,7 +30,7 @@ SMODS.Back{
     },
     calculate = function (self, back, context)
        local cfg = back.effect and back.effect.config or back.config
-       if (context.buying_card or context.open_booster) and (Krp.recursive(context, {"card", "cost"}) or -6767) > 0 then
+       if (context.buying_card or context.open_booster) and (Krp.recursive(context, "card", "cost") or -6767) > 0 then
             Krp.add(cfg.extra, "shop_streak", 1, "+")
             if cfg.extra.shop_streak == 4 then
                 G.E_MANAGER:add_event(Event({

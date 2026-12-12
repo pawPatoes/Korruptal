@@ -51,7 +51,7 @@ SMODS.Joker{
                 scalar_value = "gain_gain",
                 scaling_message = {
                     message = "Upgrade, streak = " .. card.ability.extra.i_streak,
-                    delay = Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and 0.2 or 0.7,
+                    delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and 0.2 or 0.7,
                     colour = G.C.GREEN,
                 }
             })
@@ -66,7 +66,7 @@ SMODS.Joker{
             Krp.round(card.ability.extra, "gain", 2)
             Krp.round(card.ability.extra, "i_xmult", 2)
         end
-        if Krp.recursive(G, {"GAME", "Krp", "goober", "factory"}) == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
+        if Krp.recursive(G, "GAME", "Krp", "goober", "factory") == true and context.goober_scale == true and context.goober ~= card and not context.blueprint then
             Krp.round(card.ability.extra, "i_xmult", 2)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,

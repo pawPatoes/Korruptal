@@ -102,7 +102,7 @@ SMODS.Back{
                     func = function()
                         G.GAME.krp_running_queue = true
                         for _, v in ipairs(queue) do
-                            local fx = Krp.recursive(Talisman, {"effects", "list", v.key})
+                            local fx = Krp.recursive(Talisman, "effects", "list", v.key)
                             SMODS.calculate_effect({
                                 [(fx and fx.modKey) or v.key] = v.amount,
                                 remove_default_message = true,
@@ -200,7 +200,7 @@ SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, f
             -- I cast, NEW AMOUNT NUMBER!
             local target_card = effect.message_card or effect.juice_card or scored_card or effect.card or G.deck.cards[1]
             if not Krp.config.non_newtonian_queue_messages and target_card then
-                local fx = Krp.recursive(Talisman, {"effects", "list", new_key})
+                local fx = Krp.recursive(Talisman, "effects", "list", new_key)
                 local msg
                 if new_key == "score" then
                     msg = { message = localize{ type = "variable", key = "a_score", vars = { SMODS.signed(new_amount) } }, colour = G.C.PURPLE, sound_override = "gong", volume = 0.5 }
