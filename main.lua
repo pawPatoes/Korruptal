@@ -29,7 +29,7 @@ SMODS.current_mod.calculate = function(self, context)
             card = context.card,
         })
     end
-    if context.post_trigger and Krp.recursive(context, "other_context", "joker_main") then
+    if context.post_trigger then
         if Krp.recursive(context.other_card, "ability", "krp_pirated", "triggers") then
             Krp.add(context.other_card.ability.krp_pirated, "triggers", -1, "+")
         end

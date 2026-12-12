@@ -9,6 +9,9 @@ SMODS.Consumable{
     config = {
         extra = {}
     },
+    hidden = true,
+    soul_set = "Tarot",
+    soul_rate = 0.3,
     loc_txt = {
         name = "Piracy",
         text = {
@@ -24,10 +27,18 @@ SMODS.Consumable{
     loc_vars = function(self, info_queue, card)
         local prob = pseudorandom("luffy", 1, 3)
         local luffy = (prob == 1 and "luffy") or (prob == 2 and "luufy") or "loofy"
+        info_queue[#info_queue + 1] = {
+            key = "krp_pirated",
+            set = "Other", 
+            vars = {
+                SMODS.Stickers.krp_pirated.config.extra.triggers,
+                "s"
+            }
+        }
         return {
             vars = {
                 luffy
-            }
+            },
         }
     end,
     can_use = function(self, card)
@@ -39,8 +50,10 @@ SMODS.Consumable{
                 SMODS.add_card{
                     set = "Joker",
                     rarity = 4,
+                    legendary = true,
                     area = G.jokers,
-                    stickers = {"krp_pirated"}
+                    stickers = {"krp_pirated"},
+                    force_stickers = true
                 }
                 return true
             end
@@ -57,7 +70,7 @@ SMODS.Sticker{
     end,
     config = {
         extra = {
-            triggers = 25
+            triggers = 5
         },
     },
     apply = function(self, card, val)
@@ -69,7 +82,7 @@ SMODS.Sticker{
         return {
             vars = {
                 triggers,
-                triggers ~= 1 and "s" or "" 
+                triggers ~= 1 and "s" or ""
             }
         }
     end,
@@ -77,20 +90,24 @@ SMODS.Sticker{
         name = "PIrated",
         label = "PIrated",
         text = {
-            "After {C:attention}#1#{} trigger#2#",
-            "{C:attention}Debuff{} this {C:attention}Joker{}"
+            "After {C:attention}#1#{} trigger#2#,",
+            "{C:attention}Debuff{} this {C:attention}Joker{}",
+            "{C:inactive,s:0.8}(Triggers go down by {C:attention,s:0.8}1{C:inactive,s:0.8} every round)"
         }
     },
-    calculate = function (self, card, context)
-        if Krp.recursive(card, "ability", tostring(self.key), "triggers") then
-            if card.ability[self.key].triggers <= 0 then
-                card.ability[self.key] = nil
-                SMODS.debuff_card(card, true, "krp_pirated")
-                return {
-                    message = "DMCA",
-                    colour = G.C.RED
-                }
-            end
+    calculate = function(self, card, context)
+    if Krp.recursive(card, "ability", tostring(self.key), "triggers") then
+        if context.end_of_round and context.main_eval then
+            Krp.add(card.ability[self.key], "triggers", -1, "+")
         end
-    end,
+        if card.ability[self.key].triggers <= 0 then
+            card.ability[self.key] = nil
+            SMODS.debuff_card(card, true, "krp_pirated")
+            return {
+                message = "DMCA",
+                colour = G.C.RED
+            }
+        end
+    end
+end,
 }
