@@ -102,15 +102,20 @@ SMODS.Sticker{
                 Krp.add(st, "triggers", -1, "+")
                 if st.triggers <= 0 then
                     st.dmca = true
-                    return {
-                        message = "DMCA!",
-                        colour = G.C.RED,
-                        func = function()
-                            SMODS.debuff_card(card, true, "krp_pirated")
-                        end
-                    }
+                return {
+                    message = "DMCA!",
+                    colour = G.C.RED,
+                    sound = "krp_explode",
+                    message_card = card,
+                    juice_card = card,
+                    func = function()
+                        SMODS.debuff_card(card, true, "krp_pirated")
+                    end
+                }
                 end
                 return {
+                    message_card = card,
+                    juice_card = card,
                     message = "-1 Trigger!",
                     colour = G.C.RED
                 }

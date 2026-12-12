@@ -261,6 +261,10 @@ SMODS.Sound{
     key = "congrogatulations",
     path = "congrat.mp3",
 } -- doors wiki why are they all different file extensions bro
+SMODS.Sound{
+    key = "explode",
+    path = "explosion.mp3",
+}
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",
