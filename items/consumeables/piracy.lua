@@ -96,22 +96,25 @@ SMODS.Sticker{
         }
     },
     calculate = function(self, card, context)
-    if Krp.recursive(card, "ability", tostring(self.key), "triggers") then
-        if (context.post_trigger and context.other_card == card) or (context.end_of_round and context.main_eval) then
-            Krp.add(card.ability[self.key], "triggers", -1, "+")
-            SMODS.calculate_effect({
-                message = "-1 Triggers!",
-                colour = G.C.RED
-            }, card)
+        local st = card.ability[self.key]
+        if type(st) == "table" and not st.dmca then
+            if (context.post_trigger and context.other_card == card) or (context.end_of_round and context.main_eval) then
+                Krp.add(st, "triggers", -1, "+")
+                if st.triggers <= 0 then
+                    st.dmca = true
+                    return {
+                        message = "DMCA!",
+                        colour = G.C.RED,
+                        func = function()
+                            SMODS.debuff_card(card, true, "krp_pirated")
+                        end
+                    }
+                end
+                return {
+                    message = "-1 Trigger!",
+                    colour = G.C.RED
+                }
+            end
         end
-        if card.ability[self.key].triggers <= 0 then
-            card.ability[self.key] = nil
-            SMODS.debuff_card(card, true, "krp_pirated")
-            SMODS.calculate_effect({
-                message = "DMCA!",
-                colour = G.C.RED
-            }, card)
-        end
-    end
-end,
+    end,
 }
