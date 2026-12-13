@@ -11,7 +11,7 @@ SMODS.Consumable{
     },
     hidden = true,
     soul_set = "Spectral",
-    soul_rate = 0.05,
+    soul_rate = 0.04,
     loc_txt = {
         name = "Piracy",
         text = {

@@ -92,7 +92,7 @@ SMODS.Consumable{
     discovered = false,
     soul_set = "Tarot",
     hidden = true,
-    soul_rate = 0.1,
+    soul_rate = 0.05,
     loc_txt = {
         name = "\"Absolute\" Solver",
         text = {
