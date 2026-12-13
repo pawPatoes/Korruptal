@@ -25,7 +25,7 @@ SMODS.Consumable{
         }
     end,
     can_use = function(self, card)
-        if G.GAME.dollars + G.GAME.dollar_buffer >= (Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99) and Krp.check_room("joker") then
+        if G.GAME.dollars + (G.GAME.dollar_buffer or 0) >= (Krp.recursive(G, "GAME", "Krp", "rental_rate") or 5.99) and Krp.check_room("joker") then
             return true
         else
             return false
