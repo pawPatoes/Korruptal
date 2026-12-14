@@ -62,7 +62,7 @@ mod.credits_tab = function()
                 {n = G.UIT.T, config = {text = "Mod name + goobers - https://twitch.tv/Korruptal", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "\"Absolute\" Spectral - The hit show by the hit production", colour = G.C.UI.TEXT_LIGHT, scale = 0.3}},
+                {n = G.UIT.T, config = {text = "\"Absolute\" Spectral - The hit show by the hit production", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
         }} -- not copied from smods docs frfr
     }}

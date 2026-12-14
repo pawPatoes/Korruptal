@@ -66,6 +66,7 @@ SMODS.Joker{
         for _, v in ipairs(SMODS.find_card(self.key, true)) do
             if v ~= card then return end
         end
+        SMODS.Mods["korruptal"].config.play_gangnam_style = false
         local btn1 = UIBox_button({
                 col = true,
                 minw = 3,
