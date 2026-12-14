@@ -46,12 +46,12 @@ SMODS.Joker{
             {
                 "At end of {C:attention}Ante{}:",
                 "{C:green}1 in 3{} chance to give",
-                "a {C:green,E:1}Random{C:dark_edition} Edition{} to a",
-                "{C:green,E:1}Random {C:attention}Joker{}"
+                "a {C:green,E:1}Random{C:dark_edition} Edition{} to",
+                "a {C:green,E:1}Random {C:attention}Joker{}"
             },
             {
                 "Before {C:blue}Hand{} is played:",
-                "{C:green}1 in 20{} chance to give",
+                "{C:green}1 in 10{} chance to give",
                 "a {C:green,E:1}Random{} enhancement,",
                 "seal, or {C:dark_edition}Edition{}"
             },
@@ -167,7 +167,7 @@ SMODS.Joker{
         end
         if context.before then
             for _, chosen in ipairs(context.scoring_hand) do
-                if SMODS.pseudorandom_probability(card, "arctic_playing", 1, 20, "arctic_playing", true) then
+                if SMODS.pseudorandom_probability(card, "arctic_playing", 1, 10, "arctic_playing", true) then
                     local roll = pseudorandom("arctic_playing_type", 1, 3)
                     if roll == 1 then
                         local enhancement = SMODS.poll_enhancement{
