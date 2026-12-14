@@ -53,7 +53,8 @@ SMODS.Joker{
                 "Before {C:blue}Hand{} is played:",
                 "{C:green}1 in 10{} chance to give",
                 "a {C:green,E:1}Random{} enhancement,",
-                "seal, or {C:dark_edition}Edition{}"
+                "seal, or {C:dark_edition}Edition{} to",
+                "a {C:green,E:1}Random{C:attention} Scored{} card"
             },
             {
                 "{C:inactive,s:0.8}(Values hardcoded. Stone enhancement blacklisted)",
