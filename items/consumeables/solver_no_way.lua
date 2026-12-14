@@ -162,7 +162,8 @@ SMODS.Consumable{
         G.GAME.Krp.old_volume = G.SETTINGS.SOUND.music_volume
         G.SETTINGS.SOUND.music_volume = 0
         G.FUNCS.overlay_menu({
-            definition = create_UIBox_generic_options({ -- eaiser than I thought
+            config = { no_esc = true },
+            definition = create_UIBox_generic_options({  -- eaiser than I thought
                 no_back = true,
                 contents = {
                     {

@@ -39,7 +39,7 @@ SMODS.Joker{
         if self.unlocked == false then
             return false
         else
-            return args and args.source == "sou" and is_not_plasma and ok
+            return ok and is_not_plasma
         end
     end,
     check_for_unlock = function (self, args)

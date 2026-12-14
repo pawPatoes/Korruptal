@@ -19,8 +19,8 @@ SMODS.current_mod.calculate = function(self, context)
     if context.final_scoring_step and Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key") == "b_plasma" then
         check_for_unlock({
             type = "pre_plasma",
-            chips = hand_chips,
-            mult = mult
+            chips = SMODS.Scoring_Parameters.chips.current,
+            mult = SMODS.Scoring_Parameters.mult.current
         })
     end
     if (context.buying_card or context.open_booster) and (Krp.recursive(context, "card", "cost") or -6767) > 0 then
@@ -79,7 +79,18 @@ mod.config_tab = function()
                     "OFF: Score popups + SFX play immediately, score updates after."
                 } -- deeeeff not copied
             })
-        }}
+        }},
+        {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                create_toggle({
+                label = "Play gangnam style",
+                ref_table = Krp.config,
+                ref_value = "play_gangnam_style",
+                info = {
+                    "Plays gangnam style when holding arctic woof joker (copyrighted)"
+                } -- deeeeff not copied
+            }),
+        }}}}
     }}
 end
 Krp.goober = {
@@ -233,6 +244,15 @@ SMODS.Atlas{
     px = 71,
     py = 95,
 }
+SMODS.Atlas{
+    key = "krp_dancing",
+    path = "vro dancing.png",
+    px = 69,
+    py = 93,
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 187,
+    fps = 30,
+}
 if CardSleeves then
     SMODS.Atlas{
     key = "krp_sleeves",
@@ -265,6 +285,15 @@ SMODS.Sound{
     key = "explode",
     path = "explosion.mp3",
 }
+SMODS.Sound({
+    key = "music_gangnam",
+    path = "gangnam.ogg",
+    sync = false,
+    select_music_track = function(self)
+        ---@diagnostic disable-next-line: need-check-nil
+        return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_arctic")) and mod.config.play_gangnam_style)) and 100
+    end,
+})
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",
