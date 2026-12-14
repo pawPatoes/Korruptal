@@ -25,10 +25,11 @@ SMODS.Joker{
         },
     },
     loc_vars = function(self, info_queue,card)
+        local num, denom = SMODS.get_probability_vars(card, 1, card.ability.extra.i_denum or 4, "gbr_heart", false, false)
         return {
             vars = {
-                G.GAME.probabilities.normal,
-                card.ability.extra.i_denum,
+               num,
+               denom
             },
         }
     end,
