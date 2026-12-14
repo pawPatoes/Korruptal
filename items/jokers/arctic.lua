@@ -50,7 +50,7 @@ SMODS.Joker{
                 "{C:green,E:1}Random {C:attention}Joker{}"
             },
             {
-                "When scoring a playing card:",
+                "Before {C:blue}Hand{} is played:",
                 "{C:green}1 in 20{} chance to give",
                 "a {C:green,E:1}Random{} enhancement,",
                 "seal, or {C:dark_edition}Edition{}"
