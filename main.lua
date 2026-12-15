@@ -87,9 +87,29 @@ mod.credits_tab = function()
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "Electric Railcannon sfx and assets - taken from ultrakill and yahimod", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
-            }}
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Achievement icons - Cryptid", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
+            }},
         }} -- not copied from smods docs frfr
     }}
+end
+G.FUNCS.krp_reset_achievements = function(e)
+    fetch_achievements()
+    for k, v in pairs(SMODS.Achievements) do
+        if v.mod and v.mod.id == "korruptal" then
+            if G.SETTINGS and G.SETTINGS.ACHIEVEMENTS_EARNED then
+                G.SETTINGS.ACHIEVEMENTS_EARNED[k] = nil
+            end
+            v.earned = nil
+            if G.ACHIEVEMENTS and G.ACHIEVEMENTS[k] then
+                G.ACHIEVEMENTS[k].earned = nil
+            end
+        end
+    end
+    fetch_achievements()
+    G:save_progress()
+    play_sound("tarot2")
 end
 mod.config_tab = function()
     return {n = G.UIT.ROOT, config = {align = "cm", padding = 0.05, r = 0.1, colour = G.C.BLACK}, nodes = {
@@ -115,6 +135,14 @@ mod.config_tab = function()
                     } -- deeeeff not copied v2
                 })
             }},
+            {n = G.UIT.R, config = {align = "cm", padding = 0.08}, nodes = {
+                UIBox_button({
+                    label = { "Reset Achievements" },
+                    button = "krp_reset_achievements",
+                    minw = 4.2,
+                    colour = G.C.RED,
+                })
+            }},
         }}
     }}
 end
@@ -124,6 +152,20 @@ function Game:init_game_object()
     ret.Krp = ret.Krp or {}
     ret.Krp.destroyed_cards = 0
     return ret
+end
+local ach_plt = SMODS.Achievement.process_loc_text
+function SMODS.Achievement:process_loc_text()
+    ach_plt(self)
+    if self.hidden_loc_txt then
+        if self.hidden_loc_txt.name then
+            self.hidden_name = true
+            SMODS.process_loc_text(G.localization.misc.achievement_names, self.key .. "_hidden", self.hidden_loc_txt, "name")
+        end
+        if self.hidden_loc_txt.description then
+            self.hidden_text = true
+            SMODS.process_loc_text(G.localization.misc.achievement_descriptions, self.key .. "_hidden", self.hidden_loc_txt, "description")
+        end
+    end
 end
 Krp.goober = {
     triple = false,
@@ -281,6 +323,12 @@ SMODS.Atlas{
     path = "jokers2.png",
     px = 71,
     py = 95,
+}
+SMODS.Atlas{
+    key = "krp_achievements",
+    path = "achievements.png",
+    px = 66,
+    py = 66,
 }
 SMODS.Atlas{
     key = "krp_dancing",

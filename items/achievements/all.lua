@@ -1,0 +1,203 @@
+SMODS.Achievement{
+    key = "goober",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = {x=2,y=0},
+    hidden_pos = {x=0,y=0},
+    loc_txt = {
+        name = "Goober is life",
+        description = "Unlock all Goobers",
+    },
+    unlock_condition = function (self, args)
+        local ok, result = pcall(function()
+            if args.type == "discover_amount" then
+                local goobers = 0
+                local count = 0
+                for _, v in ipairs(G.P_JOKER_RARITY_POOLS["krp_goober"]) do
+                    if v.set == "Joker" then
+                            goobers = Krp.local_add(goobers, 1, "+")
+                        if v.unlocked == true then
+                            count = Krp.local_add(count, 1, "+")
+                        end
+                    end
+                end
+                if goobers <= count then
+                    return true
+                end
+            end
+        end)
+        return ok and result
+    end,
+}
+SMODS.Achievement{
+    key = "IS_THAT_A_REFERENCE",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 2, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "IS THAT A REFERENCE???",
+        description = {
+            "Use the solver",
+            "spectral card"
+        },
+    },
+    hidden_loc_txt = {
+        name = "IS THAT A REFERENCE???",
+        description = {
+            "Use a special",
+            "spectral card"
+        },
+    },
+    hidden_text = true,
+    unlock_condition = function(self, args)
+        return args.type == "solver_reference" or false
+    end,
+}
+SMODS.Achievement{
+    key = "ultrakill",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "MR. FLARE SUCKEEERS!",
+        description = {
+            "Obtain and use",
+            "the electric railcannon"
+        },
+    },
+    hidden_loc_txt = {
+        name = "???",
+        description = {
+            "Obtain and use",
+            "a special joker"
+        },
+    },
+    unlock_condition = function(self, args)
+        return args.type == "use_railcannon" or false
+    end
+}
+SMODS.Achievement{
+    key = "gangnam",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "Gangnam Style",
+        description = {
+            "Obtain King"
+        },
+    },
+    hidden_loc_txt = {
+        name = "???",
+        description = {
+            "Obtain a special joker"
+        },
+    },
+    unlock_condition = function(self, args)
+        if args.type == "modify_jokers" then
+            if next(SMODS.find_card("j_krp_king", true)) or false then
+                return true
+            end
+        end
+    end,
+}
+SMODS.Achievement{
+    key = "math",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "Math is Fun",
+        description = {
+            "Win a run with",
+            "non-newtonian deck"
+        },
+    },
+    hidden_loc_txt = {
+        name = "Math is Fun",
+        description = {
+            "Win a run with",
+            "##############"
+        },
+    },
+    unlock_condition = function(self, args)
+        if (args.type == "win" and Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key") == "b_krp_non_newton") or false then
+            return true
+        end
+    end,
+}
+SMODS.Achievement{
+    key = "cardsleeves",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 2, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "CardSleeves Enthusiast",
+        description = {
+            "Unlock all 3",
+            "CardSleeves"
+        },
+    },
+    hidden_loc_txt = {
+        name = "CardSleeves Enthusiast",
+        description = {
+            "???"
+        },
+    },
+    unlock_condition = function(self, args)
+        local ok, result = pcall(function()
+            if args.type == "discover_amount" or args.type == "win" then
+                local sleeves = 0
+                local count = 0
+                for _, v in ipairs(G.P_CENTER_POOLS.Sleeve) do
+                    if Krp.recursive(v, "mod", "id" ) == "korruptal" then
+                            sleeves = Krp.local_add(sleeves, 1, "+")
+                        if v:is_unlocked() then
+                            count = Krp.local_add(count, 1, "+")
+                        end
+                    end
+                end
+                if sleeves <= count then
+                    return true
+                end
+            end
+        end)
+        return ok and result
+    end,
+}
+SMODS.Achievement{
+    key = "pog",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    hidden_text = true,
+    loc_txt = {
+        name = "WHAT IS SUMMATION?!",
+        description = {
+            "Score 1 Million",
+            "points with pog goober"
+        },
+    },
+    hidden_loc_txt = {
+        name = "WHAT IS SUMMATION?!",
+    },
+    unlock_condition = function(self, args)
+        ---@diagnostic disable-next-line: param-type-mismatch
+        if args.type == "chip_score" and to_big(args.chips) >= to_big(1000000) and next(SMODS.find_card("j_krp_gbr_pog", false)) then
+            return true
+        end
+    end,
+}

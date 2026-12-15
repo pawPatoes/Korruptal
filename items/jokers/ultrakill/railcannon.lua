@@ -289,6 +289,18 @@ SMODS.Joker{
         end
     end,
     use = function(self, card, area, copier)
+        G.E_MANAGER:add_event(Event({
+            trigger = "after",
+            delay = 0.9,
+            blockable = false,
+            blocking = false,
+            func = function()
+                check_for_unlock{
+                    type = "use_railcannon"
+                }
+                return true
+            end
+        }))
         local targets = get_targets(card)
         if #targets == 0 then return end
         if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then

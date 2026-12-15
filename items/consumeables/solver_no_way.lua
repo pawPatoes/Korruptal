@@ -40,8 +40,17 @@ G.FUNCS.krp_solver_correct = function(e) -- EEEEEEEEEEEEE
             else
                 sendErrorMessage("Bro HOW did u use this consumeable without having joker slots")
             end
-            G.SETTINGS.SOUND.music_volume = G.GAME.Krp.old_volume
-            G:save_settings()
+            G.E_MANAGER:add_event(Event({
+                trigger = "after",
+                delay = 1.5,
+                blocking = false,
+                blockable = false,
+                func = function()
+                    G.SETTINGS.SOUND.music_volume = G.GAME.Krp.old_volume
+                    G:save_settings()
+                    return true
+                end
+            }))
             return true
         end
     }))
@@ -60,8 +69,17 @@ G.FUNCS.krp_solver_wrong = function(e) -- EEEEEEEEEEEEE
                 major = G.ROOM_ATTACH,
                 colour = G.C.RED,
             })
-            G.SETTINGS.SOUND.music_volume = G.GAME.Krp.old_volume
-            G:save_settings()
+            G.E_MANAGER:add_event(Event({
+                trigger = "after",
+                delay = 0.1,
+                blocking = false,
+                blockable = false,
+                func = function()
+                    G.SETTINGS.SOUND.music_volume = G.GAME.Krp.old_volume
+                    G:save_settings()
+                    return true
+                end
+            }))
             return true
         end
     }))
@@ -114,6 +132,9 @@ SMODS.Consumable{
         end
     end,
     use = function(self, card, area, copier)
+        check_for_unlock{
+            type = "solver_reference"
+        }
         local override = false
         local question, answer, answers
         if SMODS.pseudorandom_probability(card, "solver_secret", 1, pseudorandom("solver_secrect_denum", 25, 100), "solver_secret", true) then
