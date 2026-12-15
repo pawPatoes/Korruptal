@@ -187,8 +187,8 @@ SMODS.Achievement{
     loc_txt = {
         name = "WHAT IS SUMMATION?!",
         description = {
-            "Score 1 Million",
-            "points with pog goober"
+            "Score 1 Million chips",
+            "with Pog Goober"
         },
     },
     hidden_loc_txt = {

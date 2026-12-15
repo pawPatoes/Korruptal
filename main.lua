@@ -1,3 +1,4 @@
+---@diagnostic disable: undefined-field
 local mod = SMODS.current_mod
 local mod_path = SMODS.current_mod.path
 mod.optional_features = { -- goofy ahh
@@ -155,6 +156,7 @@ function Game:init_game_object()
 end
 local ach_plt = SMODS.Achievement.process_loc_text
 function SMODS.Achievement:process_loc_text()
+    ---@diagnostic disable-next-line: need-check-nil
     ach_plt(self)
     if self.hidden_loc_txt then
         if self.hidden_loc_txt.name then
@@ -393,7 +395,7 @@ SMODS.Sound({
     sync = false,
     select_music_track = function(self)
         ---@diagnostic disable-next-line: need-check-nil
-        return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_king")) and mod.config.play_gangnam_style)) and 100
+        return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_king", true)) and mod.config.play_gangnam_style)) and 100
     end,
 })
 SMODS.Font({

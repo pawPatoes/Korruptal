@@ -133,6 +133,7 @@ if not Krp._rail_hooks_installed then
                 st.phase_t = 0
                 st.recoil_vel = 0
                 play_sound("krp_railcannon_shot")
+                play_sound("krp_explode")
                 if G.ROOM then
                     G.ROOM.jiggle = (G.ROOM.jiggle or 0) + 28
                 end

@@ -168,9 +168,19 @@ SMODS.Joker{
         end
         if context.before then
             for _, chosen in ipairs(context.scoring_hand) do
-                if SMODS.pseudorandom_probability(card, "king_playing", 1, 10, "king_playing", true) then
-                    local roll = pseudorandom("king_playing_type", 1, 3)
-                    if roll == 1 then
+                local available = {}
+                if not next(SMODS.get_enhancements(chosen)) then
+                    available[#available + 1] = "enhancement"
+                end
+                if not chosen.seal then
+                    available[#available + 1] = "seal"
+                end
+                if not chosen.edition then
+                    available[#available + 1] = "edition"
+                end
+                if #available > 0 and SMODS.pseudorandom_probability(card, "king_playing", 1, 10, "king_playing", true) then
+                    local choice = pseudorandom_element(available, pseudoseed("king_playing_type"))
+                    if choice == "enhancement" then
                         local enhancement = SMODS.poll_enhancement{
                             key = "king_playing_enhancement",
                             guaranteed = true,
@@ -185,7 +195,7 @@ SMODS.Joker{
                         end
                         ---@diagnostic disable-next-line: need-check-nil
                         chosen:set_ability(enhancement, nil, false)
-                    elseif roll == 2 then
+                    elseif choice == "seal" then
                         local seal = SMODS.poll_seal{
                             key = "king_playing_seal",
                             guaranteed = true,
