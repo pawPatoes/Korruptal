@@ -45,7 +45,7 @@ SMODS.Joker{
         text = {
             {
                 "At end of {C:attention}Ante{}:",
-                "{C:green}1 in 3{} chance to give",
+                "{C:green}1 in 2{} chance to give",
                 "a {C:green,E:1}Random{C:dark_edition} Edition{} to",
                 "a {C:green,E:1}Random {C:attention}Joker{}"
             },
@@ -132,7 +132,7 @@ SMODS.Joker{
     end,
     calculate = function(self, card, context)
         if context.ante_change and context.ante_end then
-            if SMODS.pseudorandom_probability(card, "king_joker", 1, 3, "king_joker", true) then
+            if SMODS.pseudorandom_probability(card, "king_joker", 1, 2, "king_joker", true) then
                 local pool = {}
                 for _, v in ipairs(G.jokers.cards) do
                     if not v.edition and card ~= v then
