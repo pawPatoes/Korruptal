@@ -19,7 +19,7 @@ G.FUNCS.krp_disable_gangam = function(e)
     }))
 end
 SMODS.Joker{
-    key = "arctic",
+    key = "king",
     atlas = "krp_jokers",
     pos = { x = 6, y = 1 },
     soul_pos = {
@@ -41,7 +41,7 @@ SMODS.Joker{
     eternal_compat = false,
     perishable_compat = false,
     loc_txt = {
-        name = "Arctic Woof",
+        name = "King",
         text = {
             {
                 "At end of {C:attention}Ante{}:",
@@ -132,7 +132,7 @@ SMODS.Joker{
     end,
     calculate = function(self, card, context)
         if context.ante_change and context.ante_end then
-            if SMODS.pseudorandom_probability(card, "arctic_joker", 1, 3, "arctic_joker", true) then
+            if SMODS.pseudorandom_probability(card, "king_joker", 1, 3, "king_joker", true) then
                 local pool = {}
                 for _, v in ipairs(G.jokers.cards) do
                     if not v.edition and card ~= v then
@@ -145,9 +145,9 @@ SMODS.Joker{
                         table.remove(pool, i)
                     end
                 end
-                local chosen = pseudorandom_element(pool, pseudoseed("arctic_joker_choose"))
+                local chosen = pseudorandom_element(pool, pseudoseed("king_joker_choose"))
                 local edition = SMODS.poll_edition{
-                    key = "arctic_joker_edition",
+                    key = "king_joker_edition",
                     guaranteed = true,
                     no_negative = false
                 }
@@ -168,17 +168,17 @@ SMODS.Joker{
         end
         if context.before then
             for _, chosen in ipairs(context.scoring_hand) do
-                if SMODS.pseudorandom_probability(card, "arctic_playing", 1, 10, "arctic_playing", true) then
-                    local roll = pseudorandom("arctic_playing_type", 1, 3)
+                if SMODS.pseudorandom_probability(card, "king_playing", 1, 10, "king_playing", true) then
+                    local roll = pseudorandom("king_playing_type", 1, 3)
                     if roll == 1 then
                         local enhancement = SMODS.poll_enhancement{
-                            key = "arctic_playing_enhancement",
+                            key = "king_playing_enhancement",
                             guaranteed = true,
                         }
                         local tries = 0
                         while enhancement == 'm_stone' and tries < 20 do
                             enhancement = SMODS.poll_enhancement{
-                                key = "arctic_playing_enhancement",
+                                key = "king_playing_enhancement",
                                 guaranteed = true,
                             }
                             tries = Krp.local_add(tries, 1, "+")
@@ -187,13 +187,13 @@ SMODS.Joker{
                         chosen:set_ability(enhancement, nil, false)
                     elseif roll == 2 then
                         local seal = SMODS.poll_seal{
-                            key = "arctic_playing_seal",
+                            key = "king_playing_seal",
                             guaranteed = true,
                         }
                         chosen:set_seal(seal)
                     else
                         local edition = SMODS.poll_edition{
-                            key = "arctic_playing_edition",
+                            key = "king_playing_edition",
                             guaranteed = true,
                         }
                         chosen:set_edition(edition, false)

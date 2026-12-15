@@ -87,7 +87,7 @@ mod.config_tab = function()
                 ref_table = Krp.config,
                 ref_value = "play_gangnam_style",
                 info = {
-                    "Plays gangnam style when holding arctic woof joker (copyrighted)"
+                    "Plays gangnam style when holding king joker (copyrighted)"
                 } -- deeeeff not copied
             }),
         }}}}
@@ -291,7 +291,7 @@ SMODS.Sound({
     sync = false,
     select_music_track = function(self)
         ---@diagnostic disable-next-line: need-check-nil
-        return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_arctic")) and mod.config.play_gangnam_style)) and 100
+        return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_king")) and mod.config.play_gangnam_style)) and 100
     end,
 })
 SMODS.Font({
