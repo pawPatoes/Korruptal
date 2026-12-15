@@ -29,6 +29,18 @@ SMODS.current_mod.calculate = function(self, context)
             card = context.card,
         })
     end
+    if context.remove_playing_cards then
+        check_for_unlock{
+            type = "destroy_card",
+            amount = #context.removed
+        }
+    end
+    if context.joker_type_destroyed then
+        check_for_unlock{
+            type = "destroy_card",
+            amount = 1
+        }
+    end
 end
 SMODS.Gradient({
     key = "alt_purple",
@@ -64,34 +76,54 @@ mod.credits_tab = function()
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "\"Absolute\" Spectral - The hit show by the hit production", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "King joker - Owl house i think", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Gangnam style - Singer PSY", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Electric Railcannon - The hit game developed by the hit developer published by the hit publisher", colour = G.C.UI.TEXT_LIGHT, scale = 0.3}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Electric Railcannon sfx and assets - taken from ultrakill and yahimod", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
+            }}
         }} -- not copied from smods docs frfr
     }}
 end
 mod.config_tab = function()
     return {n = G.UIT.ROOT, config = {align = "cm", padding = 0.05, r = 0.1, colour = G.C.BLACK}, nodes = {
         {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
-            create_toggle({
-                label = "Non-Newtonian Queued Messages",
-                ref_table = Krp.config,
-                ref_value = "non_newtonian_queue_messages",
-                info = {
-                    "ON: Score popups wait until after the hand, when score updates.",
-                    "OFF: Score popups + SFX play immediately, score updates after."
-                } -- deeeeff not copied
-            })
-        }},
-        {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
-            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+            {n = G.UIT.R, config = {align = "cm", padding = 0.05}, nodes = {
                 create_toggle({
-                label = "Play gangnam style",
-                ref_table = Krp.config,
-                ref_value = "play_gangnam_style",
-                info = {
-                    "Plays gangnam style when holding king joker (copyrighted)"
-                } -- deeeeff not copied
-            }),
-        }}}}
+                    label = "Non-Newtonian Queued Messages",
+                    ref_table = Krp.config,
+                    ref_value = "non_newtonian_queue_messages",
+                    info = {
+                        "ON: Score popups wait until after the hand, when score updates.",
+                        "OFF: Score popups + SFX play immediately, score updates after."
+                    } -- deeeeff not copied
+                })
+            }},
+            {n = G.UIT.R, config = {align = "cm", padding = 0.05}, nodes = {
+                create_toggle({
+                    label = "Play gangnam style",
+                    ref_table = Krp.config,
+                    ref_value = "play_gangnam_style",
+                    info = {
+                        "Plays gangnam style when holding king joker (copyrighted)"
+                    } -- deeeeff not copied v2
+                })
+            }},
+        }}
     }}
+end
+local igo = Game.init_game_object
+function Game:init_game_object()
+    local ret = igo(self)
+    ret.Krp = ret.Krp or {}
+    ret.Krp.destroyed_cards = 0
+    return ret
 end
 Krp.goober = {
     triple = false,
@@ -245,6 +277,12 @@ SMODS.Atlas{
     py = 95,
 }
 SMODS.Atlas{
+    key = "krp_jokers2",
+    path = "jokers2.png",
+    px = 71,
+    py = 95,
+}
+SMODS.Atlas{
     key = "krp_dancing",
     path = "vro dancing.png",
     px = 69,
@@ -284,6 +322,22 @@ SMODS.Sound{
 SMODS.Sound{
     key = "explode",
     path = "explosion.mp3",
+}
+SMODS.Sound{
+    key = "coin",
+    path = "coin.ogg",
+}
+SMODS.Sound{
+    key = "parry",
+    path = "parry.ogg",
+}
+SMODS.Sound{
+    key = "railcannon_parry_charge",
+    path = "railcannon_parry_charge.ogg",
+}
+SMODS.Sound{
+    key = "railcannon_shot",
+    path = "railcannon_shot.ogg",
 }
 SMODS.Sound({
     key = "music_gangnam",

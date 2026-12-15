@@ -1,5 +1,34 @@
 return {
     descriptions = {
+        Joker = {
+            j_krp_elec_railcannon = {
+                name = "{X:blue,C:white}Electric#3#Railcannon{}", -- peak loc_vars usage - cryptid
+                text = {
+                    "{C:attention}Use{} this {C:attention}Joker{} to pay",
+                    "{C:money}$#1#{} to destroy a card.",
+                    "Cost increases by {C:money}$#2#{} every shot",
+                    "Bypasses {C:purple}Eternal{}",
+                },
+                unlock = {
+                    "{C:red}Destroy{} {C:attention}10{} cards",
+                    "in {C:attention}One Run{}"
+                }
+            },
+            j_krp_elec_railcannon_alt = { -- why u looking here bro go get the random chance legit >:(
+                name = "{X:blue,C:white}Railgun#3#With#3#An#3#Illness{}", -- peak loc_vars usage - cryptid
+                text = {
+                    "{C:attention}Use{} this {C:green}Sick{C:attention} Railgun{} to pay",
+                    "{C:money}$#1#{} to {C:red,E:1}OBLITERATE{} a card.",
+                    "{C:inactive}(Hell yeah!)",
+                    "Cost increases by {C:money}$#2#{} every shot",
+                    "Bypasses {C:purple}Eternal{}",
+                },
+                unlock = {
+                    "{C:red}Destroy{} {C:attention}10{} cards",
+                    "in {C:attention}One Run{}"
+                }
+            },
+        },
         Sleeve = {
             sleeve_krp_goober_sleeve = {
                 name = "{C:krp_purple}Goober{} Sleeve",

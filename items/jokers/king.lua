@@ -96,7 +96,7 @@ SMODS.Joker{
                                     {
                                         n = G.UIT.T,
                                         config = {
-                                            text = "This joker plays gangnam style (copyrighted), disable it?",
+                                            text = "This joker plays gangnam style (copyrighted)",
                                             scale = 0.5,
                                             colour = G.C.UI.TEXT_LIGHT,
                                             shadow = true,
