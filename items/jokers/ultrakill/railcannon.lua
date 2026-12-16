@@ -98,7 +98,7 @@ if not Krp._rail_hooks_installed then
     local old_modulate = modulate_sound
     function modulate_sound(dt)
         local st = Krp.recursive(G, "GAME", "KRP_RAIL")
-        if st and (st.phase == "parry_freeze" or st.phase == "shoot") and G.SETTINGS and G.SETTINGS.SOUND then
+        if st and (st.phase == "drop" or st.phase == "parry_freeze" or (st.phase == "shoot" and (st.phase_t or 0) < 0.5)) and G.SETTINGS and G.SETTINGS.SOUND then
             local saved = G.SETTINGS.SOUND.music_volume
             G.SETTINGS.SOUND.music_volume = 0
             old_modulate(dt)
@@ -202,7 +202,7 @@ if not Krp._rail_hooks_installed then
                     st.phase = "shoot"
                     st.phase_t = 0
                     st.recoil_vel = 0
-                    play_sound(st.shot_sound or "krp_railcannon_shot")
+                    play_sound(st.shot_sound or "krp_railcannon_shot", 1, 2.5)
                     if not st.skip_explode then
                         play_sound("krp_explode")
                     end
@@ -231,6 +231,7 @@ if not Krp._rail_hooks_installed then
             else
                 Krp.add(st, "recoil_vel", math.exp(-4.5 * dt), "*")
             end
+            -- We're to gradually retard the recoil spin
             Krp.add(st, "gun_rot", st.recoil_vel * dt, "+")
 
             if st.phase_t > 0.55 then
@@ -484,9 +485,38 @@ SMODS.Joker{
     end,
     use = function(self, card, area, copier)
         G.E_MANAGER:add_event(Event({
-            trigger = "after",
-            delay = 1,
+            trigger = "immediate",
             blockable = false,
+            blocking = true,
+            func = function()
+                local targets = Krp.get_targets(card)
+                if #targets == 0 then return end
+                if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then
+                    ease_dollars(-card.ability.extra.cost)
+                    Krp.add(card.ability.extra, "cost", card.ability.extra.gain, "+")
+                    local amount = math.min(25, math.max(1, card.ability.extra.cost))
+                    Krp.OBLITERATE_CARD(card, targets, true, amount, {
+                        coin_delay = 0.2,
+                        on_hit = function(hit_targets)
+                        if hit_targets[1] and hit_targets[1].sell_cost then
+                            ease_dollars(hit_targets[1].sell_cost)
+                        end
+                        SMODS.destroy_cards(hit_targets, { bypass_eternal = true })
+                        SMODS.scale_card(card, {
+                            ref_table = card.ability.extra,
+                            ref_value = "xmult",
+                            scalar_value = "xmult_gain",
+                            no_message = true,
+                        })
+                    end,
+                    })
+                end
+                return true
+            end
+        }))
+        G.E_MANAGER:add_event(Event({
+            trigger = "immediate",
+            blockable = true,
             blocking = false,
             func = function()
                 check_for_unlock{
@@ -495,28 +525,6 @@ SMODS.Joker{
                 return true
             end
         }))
-        local targets = Krp.get_targets(card)
-        if #targets == 0 then return end
-        if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then
-            ease_dollars(-card.ability.extra.cost)
-            Krp.add(card.ability.extra, "cost", card.ability.extra.gain, "+")
-            local amount = math.min(25, math.max(1, card.ability.extra.cost - 5))
-            Krp.OBLITERATE_CARD(card, targets, true, amount, {
-                coin_delay = 0.2,
-                on_hit = function(hit_targets)
-                if hit_targets[1] and hit_targets[1].sell_cost then
-                    ease_dollars(hit_targets[1].sell_cost)
-                end
-                SMODS.destroy_cards(hit_targets, { bypass_eternal = true })
-                SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
-                    ref_value = "xmult",
-                    scalar_value = "xmult_gain",
-                    no_message = true,
-                })
-            end,
-            })
-        end
     end,
     calculate = function(self, card, context)
         if context.joker_main then

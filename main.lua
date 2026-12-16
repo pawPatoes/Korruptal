@@ -63,7 +63,7 @@ mod.credits_tab = function()
     return {n = G.UIT.ROOT, config = {align = "cm", padding = 0.05, r = 0.1, colour = G.C.BLACK}, nodes = {
         {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "Pixelated Summation Font - Fairfaxbold.ttf by Rebecca Bettencourt", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+                {n = G.UIT.T, config = {text = "Pixelated Summation Font - Fairfaxbold.ttf by Rebecca Bettencourt", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "Middle sprite code - Inspired by cryptid", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
@@ -78,7 +78,7 @@ mod.credits_tab = function()
                 {n = G.UIT.T, config = {text = "\"Absolute\" Spectral - The hit show by the hit production", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "King joker - Owl house i think", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+                {n = G.UIT.T, config = {text = "King joker - Owl house I think", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "Gangnam style - Singer PSY", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
@@ -87,10 +87,13 @@ mod.credits_tab = function()
                 {n = G.UIT.T, config = {text = "Electric Railcannon - The hit game developed by the hit developer published by the hit publisher", colour = G.C.UI.TEXT_LIGHT, scale = 0.3}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "Electric Railcannon sfx and assets - taken from ultrakill and yahimod", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
+                {n = G.UIT.T, config = {text = "Electric Railcannon sfx and assets - taken from ULTRAKILL and code heavily modified from Yahimod", colour = G.C.UI.TEXT_LIGHT, scale = 0.3}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "Achievement icons - Cryptid", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
+                {n = G.UIT.T, config = {text = "Achievement icons - Cryptid", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Ultrakill Deck Asset - Modified from Yahimod", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
         }} -- not copied from smods docs frfr
     }}
