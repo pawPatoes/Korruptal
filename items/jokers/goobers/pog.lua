@@ -87,7 +87,7 @@ SMODS.Joker{
                     n = G.UIT.C,
                     config = { align = "cm", padding = 0.02 },
                     nodes = {
-                        { -- this is sooo annoyiiiiing bro u cant blame me for using ai to help cmon
+                        { -- this is sooo annoyiiiiing bro FAHH
                             n = G.UIT.R,
                             config = { align = "cm" },
                             nodes = {
