@@ -229,10 +229,10 @@ if not Krp._rail_hooks_installed then
             if st.phase_t < 0.18 then
                 Krp.add(st, "recoil_vel", -140 * dt, "+")
             else
+                 -- //We're to gradually retard the recoil spin
                 Krp.add(st, "recoil_vel", math.exp(-4.5 * dt), "*")
             end
-            -- We're to gradually retard the recoil spin
-            Krp.add(st, "gun_rot", st.recoil_vel * dt, "+")
+            Krp.add(st, "gun_rot", st.recoil_vel * dt, "+") 
 
             if st.phase_t > 0.55 then
                 local rest = math.floor(st.gun_rot / (2 * math.pi) + 0.5) * 2 * math.pi
