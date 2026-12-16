@@ -6,9 +6,10 @@ return {
                 text = {
                     {
                     "{C:attention}Use{} this {C:attention}Joker{} to pay",
-                    "{C:money}$#1#{} to destroy a card.",
+                    "{C:money}$#1#{} to destroy a card and gain {X:mult,C:white} X#5# {} Mult",
                     "Cost increases by {C:money}$#2#{} every shot",
                     "Bypasses {C:purple}Eternal{}",
+                    "{C:inactive}(Currently {X:mult,C:white} X#4# {C:inactive} Mult)",
                     },
                     {
                         "Attempts to refund card's sell value"
@@ -24,9 +25,11 @@ return {
                 text = {-- why u looking here bro go get the random chance legit >:(
                     {-- why u looking here bro go get the random chance legit >:(
                         "{C:attention}Use{} this {C:inactive,s:0.8}(Literally) {C:green,E:2}SICK {C:attention}Railgun{} I made to pay",-- why u looking here bro go get the random chance legit >:(
-                        "{C:money}$#1#{} to {C:red,E:1}SHOOT THE LIVING DAYLIGHTS{} out of a card!",-- why u looking here bro go get the random chance legit >:(
+                        "{C:money}$#1#{} to {C:red,E:1}SHOOT THE LIVING DAYLIGHTS{} out of a card",-- why u looking here bro go get the random chance legit >:(
+                        "and give me {X:mult,C:white} X#5# {} Mult",-- why u looking here bro go get the random chance legit >:(
                         "Cost increases by {C:money}$#2#{} every shot >:(",-- why u looking here bro go get the random chance legit >:(
                         "Bypasses {C:purple}Eternal{}",-- why u looking here bro go get the random chance legit >:(
+                        "{C:inactive}(Since I'm generous, I'll give {X:mult,C:white} X#4# {C:inactive} Mult for your services :3){C:inactive,s:0.0001}WHY THE FRICK ARE YOU READING THIS BRO U CODE DWELLER!!!!{}",-- why u looking here bro go get the random chance legit >:(
                     },-- why u looking here bro go get the random chance legit >:(
                     {-- why u looking here bro go get the random chance legit >:(
                         "It took me a lot of time to make this gun",-- why u looking here bro go get the random chance legit >:(

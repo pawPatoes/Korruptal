@@ -103,6 +103,9 @@ SMODS.Joker{
             sucks = 0.25 -- 25% sell rate sucked
         }
     },
+    pools = {
+        ["railcannon"] = true
+    },
     loc_txt = {
         name = "{X:green,C:white}Screwdriver#3#Railcannon{}",
         text = {

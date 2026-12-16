@@ -292,3 +292,45 @@ SMODS.Achievement{
         return args.type == "kill_dreamachine" or false
     end,
 }
+SMODS.Achievement{
+    key = "bro_thinks_he_is_in_ultrakill_wilted_rose", -- necessary name
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "Bro thinks he's in ULTRAKILL",
+        description = {
+            "Hold all railcannons",
+            "at any one time"
+        },
+    },
+    hidden_loc_txt = {
+        name = "Bro thinks he's in ULTRAKILL",
+        description = {
+            "???"
+        },
+    },
+    unlock_condition = function(self, args)
+        if args.type == "modify_jokers" then
+            local total = 0
+            local have = {}
+            for _, v in ipairs(G.P_CENTER_POOLS.Joker) do
+                if Krp.recursive(v, "pools", "railcannon") then
+                    total = Krp.local_add(total, 1, "+")
+                end
+            end
+            for _, v in ipairs(G.jokers.cards) do
+                if Krp.recursive(v, "config", "center", "pools", "railcannon") then
+                    local key = tostring(v.config.center.key)
+                    if not have[key] then
+                        have[key] = true
+                        have[#have + 1] = key
+                    end
+                end
+            end
+            return total == #have
+        end
+    end,
+}

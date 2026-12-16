@@ -44,17 +44,12 @@ SMODS.Joker{
         name = "King",
         text = {
             {
-                "At end of {C:attention}Ante{}:",
-                "{C:green}1 in 2{} chance to give",
-                "a {C:green,E:1}Random{C:dark_edition} Edition{} to",
-                "a {C:green,E:1}Random {C:attention}Joker{}"
+                "At end of {C:attention}Ante{}, {C:green}1 in 2{} chance to give",
+                "a {C:green,E:1}Random{C:dark_edition} Edition{} to a {C:green,E:1}Random {C:attention}Joker{}"
             },
             {
-                "Before {C:blue}Hand{} is played:",
-                "{C:green}1 in 10{} chance to give",
-                "a {C:green,E:1}Random{} enhancement,",
-                "seal, or {C:dark_edition}Edition{} to",
-                "a {C:green,E:1}Random{C:attention} Scored{} card"
+                "Before {C:blue}Hand{} is played, {C:green}1 in 10{} chance to give each",
+                "{C:attention}Scored{} card a {C:green,E:1}Random{} enhancement, seal, or {C:dark_edition}Edition{}"
             },
             {
                 "{C:inactive,s:0.8}(Values hardcoded. Stone enhancement blacklisted)",

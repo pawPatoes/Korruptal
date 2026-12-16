@@ -122,7 +122,7 @@ if not Krp._rail_hooks_installed then
             local gx, gy = card_screen_center(st.card)
             if st.coins_spawned < st.coins_total then
                 Krp.add(st, "coin_spawn_t", dt, "+")
-                local floor = (#st.coins >= 25) and 0 or 0.01
+                local floor = (#st.coins >= 10) and 0 or 0.01
                 local cur_delay = math.max(floor, st.coin_delay * (0.86 ^ (st.coins_spawned - 1)))
                 while st.coins_spawned < st.coins_total and st.coin_spawn_t >= cur_delay do
                     Krp.add(st, "coin_spawn_t", -cur_delay, "+")
@@ -132,7 +132,7 @@ if not Krp._rail_hooks_installed then
                         st.last_sfx_t = st.t
                         play_sound("krp_coin")
                     end
-                    floor = (#st.coins >= 25) and 0 or 0.01
+                    floor = (#st.coins >= 10) and 0 or 0.01
                     cur_delay = math.max(floor, st.coin_delay * (0.86 ^ (st.coins_spawned - 1)))
                 end
             else
@@ -186,7 +186,7 @@ if not Krp._rail_hooks_installed then
             end
         elseif st.phase == "parry_freeze" then
             Krp.add(st, "phase_t", dt, "+")
-            local floor = (#st.coins >= 25) and 0 or 0.01
+            local floor = (#st.coins >= 10) and 0 or 0.01
             local step_t = math.max(floor, 0.22 * (0.86 ^ ((st.chain_idx or 1) - 1)))
             while st.phase == "parry_freeze" and st.phase_t >= step_t do
                 if st.chain_idx < #st.coins then
@@ -414,14 +414,19 @@ SMODS.Joker{
     cost = 11,
     unlocked = false,
     discovered = false,
-    blueprint_compat = false,
+    blueprint_compat = true,
     eternal_compat = true,
     perishable_compat = false,
     config = {
         extra = {
-            cost = 5,
+            cost = 1,
             gain = 1,
+            xmult = 1,
+            xmult_gain = 0.25,
         }
+    },
+    pools = {
+        ["railcannon"] = true
     },
     loc_vars = function(self, info_queue, card)
         local is_alt = pseudorandom("railgun_name", 1, pseudorandom("railgun_name_2", 25, 100)) == 1
@@ -431,6 +436,8 @@ SMODS.Joker{
                 card.ability.extra.cost,
                 card.ability.extra.gain,
                 " ",
+                card.ability.extra.xmult,
+                card.ability.extra.xmult_gain
             }
         }
     end,
@@ -493,16 +500,31 @@ SMODS.Joker{
         if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then
             ease_dollars(-card.ability.extra.cost)
             Krp.add(card.ability.extra, "cost", card.ability.extra.gain, "+")
-            local amount = math.min(15, math.max(1, card.ability.extra.cost - 5))
+            local amount = math.min(25, math.max(1, card.ability.extra.cost - 5))
             Krp.OBLITERATE_CARD(card, targets, true, amount, {
-                coin_delay = 0.15,
+                coin_delay = 0.2,
                 on_hit = function(hit_targets)
                 if hit_targets[1] and hit_targets[1].sell_cost then
                     ease_dollars(hit_targets[1].sell_cost)
                 end
                 SMODS.destroy_cards(hit_targets, { bypass_eternal = true })
+                SMODS.scale_card(card, {
+                    ref_table = card.ability.extra,
+                    ref_value = "xmult",
+                    scalar_value = "xmult_gain",
+                    no_message = true,
+                })
             end,
             })
+        end
+    end,
+    calculate = function(self, card, context)
+        if context.joker_main then
+            if card.ability.extra.xmult ~= 1 then
+                return {
+                    xmult = card.ability.extra.xmult
+                }
+            end
         end
     end,
 }
