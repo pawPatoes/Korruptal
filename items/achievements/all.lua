@@ -215,6 +215,7 @@ SMODS.Achievement{
             "Dreamachine, Distraught Goober",
             "o7 Goober, and Crying Goober",
             "at one time",
+            "(HOW did u get this :sob:)"
         },
     },
     hidden_loc_txt = {
@@ -235,7 +236,7 @@ SMODS.Achievement{
             next(SMODS.find_card("j_krp_dreamachine", true)) and
             next(SMODS.find_card("j_krp_gbr_o7", true)) and
             next(SMODS.find_card("j_krp_gbr_distraught", true)) and
-            next(SMODS.find_card("j_krp_gbr_cry")) then
+            next(SMODS.find_card("j_krp_gbr_cry", true)) then
             return true
             end
         end

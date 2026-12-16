@@ -438,7 +438,7 @@ SMODS.Joker{
     use = function(self, card, area, copier)
         G.E_MANAGER:add_event(Event({
             trigger = "after",
-            delay = 0.9,
+            delay = 1,
             blockable = false,
             blocking = false,
             func = function()
@@ -453,7 +453,7 @@ SMODS.Joker{
         if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then
             ease_dollars(-card.ability.extra.cost)
             Krp.add(card.ability.extra, "cost", card.ability.extra.gain, "+")
-            Krp.OBLITERATE_CARD(card, targets, true, math.min(10, card.ability.extra.cost), {
+            Krp.OBLITERATE_CARD(card, targets, true, math.min(15, math.max(1, card.ability.extra.cost - 5)), {
                 coin_delay = 0.2,
             })
         end

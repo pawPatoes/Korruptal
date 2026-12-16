@@ -10,7 +10,7 @@ if not Krp._screw_sell_hook then
         if #cannons > 0 then
             if G.KRP_RAIL then return end
             local cannon = cannons[1]
-            Krp.OBLITERATE_CARD(cannon, self, true, 1, {
+            Krp.OBLITERATE_CARD(cannon, self, false, 1, {
                 colour = G.C.GREEN,
                 shot_sound = "krp_screwdriver_shot",
                 skip_explode = true,
@@ -26,7 +26,7 @@ if not Krp._screw_sell_hook then
                         cannon:juice_up()
                         t:juice_up()
                         SMODS.calculate_effect({
-                            message = "Screwed!",
+                            message = localize("k_screwed_ex"),
                             colour = G.C.GREEN,
                         }, t)
                     end

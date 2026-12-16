@@ -85,7 +85,8 @@ return {
         dictionary = {
             k_booster_group_goober = "Goober Pack",
             k_sucked_ex = "Sucked!",
-            k_bullshit_ex = "RANDOM BULLSHIT GO!"
+            k_bullshit_ex = "RANDOM BULLSHIT GO!",
+            k_screwed_ex = "Screwed!"
         }
     }
 }
