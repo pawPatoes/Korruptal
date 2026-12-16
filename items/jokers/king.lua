@@ -80,55 +80,64 @@ SMODS.Joker{
                 label = { "Disable gangnam style"},
                 button = "krp_disable_gangam",
         })
-        G.FUNCS.overlay_menu({
-            config = { no_esc = true },
-            definition = create_UIBox_generic_options({ -- copied from solver
-                no_back = true,
-                contents = {
-                    {
-                        n = G.UIT.C,
-                        config = { align = "cm", padding = 0.15 },
-                        nodes = {
+        G.E_MANAGER:add_event(Event({
+            trigger = "immediate",
+            blockable = false,
+            blocking = false,
+            func = function()
+                if G.OVERLAY_MENU then return false end
+                G.FUNCS.overlay_menu({
+                    config = { no_esc = true },
+                    definition = create_UIBox_generic_options({ -- copied from solver
+                        no_back = true,
+                        contents = {
                             {
-                                n = G.UIT.R,
-                                config = { align = "cm", padding = 0.1 },
+                                n = G.UIT.C,
+                                config = { align = "cm", padding = 0.15 },
                                 nodes = {
                                     {
-                                        n = G.UIT.T,
-                                        config = {
-                                            text = "This joker plays gangnam style (copyrighted)",
-                                            scale = 0.5,
-                                            colour = G.C.UI.TEXT_LIGHT,
-                                            shadow = true,
+                                        n = G.UIT.R,
+                                        config = { align = "cm", padding = 0.1 },
+                                        nodes = {
+                                            {
+                                                n = G.UIT.T,
+                                                config = {
+                                                    text = "This joker plays gangnam style (copyrighted)",
+                                                    scale = 0.5,
+                                                    colour = G.C.UI.TEXT_LIGHT,
+                                                    shadow = true,
+                                                }
+                                            }
                                         }
-                                    }
-                                }
-                            },
-                            {
-                                n = G.UIT.R,
-                                config = { align = "cm", padding = 0.1 },
-                                nodes = {btn1, btn2}
-                            },
-                            {
-                                n = G.UIT.R,
-                                config = { align = "cm", padding = 0.1 },
-                                nodes = {
+                                    },
                                     {
-                                        n = G.UIT.T,
-                                        config = {
-                                            text = "(This can be changed in mod config)",
-                                            scale = 0.5,
-                                            colour = G.C.UI.TEXT_LIGHT,
-                                            shadow = true,
+                                        n = G.UIT.R,
+                                        config = { align = "cm", padding = 0.1 },
+                                        nodes = {btn1, btn2}
+                                    },
+                                    {
+                                        n = G.UIT.R,
+                                        config = { align = "cm", padding = 0.1 },
+                                        nodes = {
+                                            {
+                                                n = G.UIT.T,
+                                                config = {
+                                                    text = "(This can be changed in mod config)",
+                                                    scale = 0.5,
+                                                    colour = G.C.UI.TEXT_LIGHT,
+                                                    shadow = true,
+                                                }
+                                            }
                                         }
-                                    }
+                                    },
                                 }
-                            },
+                            }
                         }
-                    }
-                }
-            })
-        })
+                    })
+                })
+                return true
+            end
+        }))
     end,
     calculate = function(self, card, context)
         if context.ante_change and context.ante_end then

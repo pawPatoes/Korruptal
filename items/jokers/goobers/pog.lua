@@ -168,7 +168,7 @@ SMODS.Joker{
                             ease_colour(G.C.UI_MULT, SMODS.Gradients.krp_alt_purple)
                             attention_text({
                                 scale = 1.4,
-                                text = "RANDOM BULLSHIT GO!",
+                                text = localize("k_bullshit_ex"),
                                 hold = 2,
                                 align = 'cm',
                                 offset = { x = 0, y = -2.7 },

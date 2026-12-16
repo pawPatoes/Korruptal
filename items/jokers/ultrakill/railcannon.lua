@@ -1,26 +1,3 @@
-local function get_targets(card)
-    local targets = {}
-    if G.hand then
-        for _, v in ipairs(G.hand.highlighted) do
-            targets[#targets + 1] = v
-        end
-    end
-    if G.jokers then
-        for _, v in ipairs(G.jokers.highlighted) do
-            if v ~= card then
-                targets[#targets + 1] = v
-            end
-        end
-    end
-    if G.consumeables then
-        for _, v in ipairs(G.consumeables.highlighted) do
-            if v ~= card then
-                targets[#targets + 1] = v
-            end
-        end
-    end
-    return targets
-end
 -- heavily modded from yahimod
 local function card_screen_center(c)
     if not c or not c.VT then return love.graphics.getWidth() * 0.5, love.graphics.getHeight() * 0.5 end
@@ -46,9 +23,24 @@ local function ensure_coin_gfx()
     end
 end
 
-local function draw_ultrakill_beam(x1, y1, x2, y2, is_green, alpha)
-    local outer = is_green and { 0.1, 1.0, 0.35 } or { 0.1, 0.72, 1.0 }
-    local inner = is_green and { 0.85, 1.0, 0.88 } or { 0.88, 0.98, 1.0 }
+local function resolve_beam_colors(colour)
+    if type(colour) == "string" then
+        colour = HEX(colour)
+    end
+    if type(colour) == "table" then
+        local outer = { colour[1] or 0.1, colour[2] or 0.72, colour[3] or 1.0 }
+        local inner = {
+            math.min(1, outer[1] + (1 - outer[1]) * 0.8),
+            math.min(1, outer[2] + (1 - outer[2]) * 0.8),
+            math.min(1, outer[3] + (1 - outer[3]) * 0.8),
+        }
+        return outer, inner
+    end
+    return { 0.1, 0.72, 1.0 }, { 0.88, 0.98, 1.0 }
+end
+
+local function draw_ultrakill_beam(x1, y1, x2, y2, colour, alpha)
+    local outer, inner = resolve_beam_colors(colour)
     local dx, dy = x2 - x1, y2 - y1
     local len = math.sqrt(dx * dx + dy * dy)
     if len < 1 then return end
@@ -81,6 +73,18 @@ local function draw_ultrakill_beam(x1, y1, x2, y2, is_green, alpha)
     love.graphics.pop()
 end
 
+local function spawn_rail_coin(gx, gy, i, total)
+    local dir = (i % 2 == 1) and -1 or 1
+    return {
+        x = gx,
+        y = gy,
+        vx = dir * math.random(180, 440) + (i - (total + 1) / 2) * 90,
+        vy = -math.random(440, 640) - (i - 1) * 40,
+        frame_t = (i - 1) * 0.08,
+        prev = {},
+    }
+end
+
 if not Krp._rail_hooks_installed then
     Krp._rail_hooks_installed = true
 
@@ -95,53 +99,91 @@ if not Krp._rail_hooks_installed then
         local margin = 48
 
         if st.phase == "drop" then
-            local c = st.coin
-            c.frame_t = c.frame_t + dt
-            table.insert(c.prev, { x = c.x, y = c.y })
-            if #c.prev > 6 then table.remove(c.prev, 1) end
+            local gx, gy = card_screen_center(st.card)
+            if st.coins_spawned < st.coins_total then
+                st.coin_spawn_t = st.coin_spawn_t + dt
+                local cur_delay = math.max(0.05, st.coin_delay * (0.78 ^ (st.coins_spawned - 1)))
+                while st.coins_spawned < st.coins_total and st.coin_spawn_t >= cur_delay do
+                    st.coin_spawn_t = st.coin_spawn_t - cur_delay
+                    st.coins_spawned = st.coins_spawned + 1
+                    st.coins[#st.coins + 1] = spawn_rail_coin(gx, gy, st.coins_spawned, st.coins_total)
+                    play_sound("krp_coin")
+                    cur_delay = math.max(0.05, st.coin_delay * (0.78 ^ (st.coins_spawned - 1)))
+                end
+            else
+                st.drop_t = st.drop_t + dt
+            end
 
-            c.x = c.x + c.vx * dt
-            c.y = c.y + c.vy * dt
-            c.vy = c.vy + 1650 * dt
+            for i, c in ipairs(st.coins) do
+                c.frame_t = c.frame_t + dt
+                table.insert(c.prev, { x = c.x, y = c.y })
+                if #c.prev > 6 then table.remove(c.prev, 1) end
 
-            if c.x < margin then c.x = margin; c.vx = math.abs(c.vx) * 0.85 end
-            if c.x > w - margin then c.x = w - margin; c.vx = -math.abs(c.vx) * 0.85 end
-            if c.y < margin then c.y = margin; c.vy = math.abs(c.vy) * 0.65 end
-            if c.y > h - margin then c.y = h - margin; c.vy = -math.abs(c.vy) * 0.72 end
+                c.x = c.x + c.vx * dt
+                c.y = c.y + c.vy * dt
+                c.vy = c.vy + 1650 * dt
 
-            if not st.coin_pinged and st.t >= 0.65 then
+                if c.x < margin then c.x = margin; c.vx = math.abs(c.vx) * 0.85 end
+                if c.x > w - margin then c.x = w - margin; c.vx = -math.abs(c.vx) * 0.85 end
+                if c.y < margin then c.y = margin; c.vy = math.abs(c.vy) * 0.65 end
+                if c.y > h - margin then c.y = h - margin; c.vy = -math.abs(c.vy) * 0.72 end
+            end
+
+            if not st.coin_pinged and st.drop_t >= 0.65 then
                 st.coin_pinged = true
                 play_sound("krp_coin", 1.75)
             end
 
-            local gx, gy = card_screen_center(st.card)
-            local target_a = math.atan2(c.y - gy, c.x - gx)
-            local diff = (target_a - st.gun_rot + math.pi) % (2 * math.pi) - math.pi
-            st.gun_rot = st.gun_rot + diff * math.min(1, dt * 16)
+            local first_c = st.coins[1]
+            if first_c then
+                local target_a = math.atan2(first_c.y - gy, first_c.x - gx)
+                local diff = (target_a - st.gun_rot + math.pi) % (2 * math.pi) - math.pi
+                st.gun_rot = st.gun_rot + diff * math.min(1, dt * 16)
+            end
 
-            if st.t >= 0.7 then
+            if st.drop_t >= 0.7 then
                 st.phase = "parry_freeze"
                 st.phase_t = 0
-                c.vx, c.vy = 0, 0
+                st.chain_idx = 1
+                for _, c in ipairs(st.coins) do
+                    c.vx, c.vy = 0, 0
+                end
                 G.video_soundtrack = ""
                 play_sound("krp_parry")
             end
         elseif st.phase == "parry_freeze" then
             st.phase_t = st.phase_t + dt
-            if st.phase_t >= 0.22 then
-                st.phase = "shoot"
-                st.phase_t = 0
-                st.recoil_vel = 0
-                play_sound("krp_railcannon_shot")
-                play_sound("krp_explode")
-                if G.ROOM then
-                    G.ROOM.jiggle = (G.ROOM.jiggle or 0) + 28
-                end
-                if st.card then
-                    st.card:juice_up(0.8, 0.8)
-                end
-                if st.targets and #st.targets > 0 then
-                    SMODS.destroy_cards(st.targets, { bypass_eternal = true })
+            local step_t = math.max(0.05, 0.22 * (0.78 ^ ((st.chain_idx or 1) - 1)))
+            if st.phase_t >= step_t then
+                if st.chain_idx < #st.coins then
+                    st.chain_idx = st.chain_idx + 1
+                    st.phase_t = 0
+                    play_sound("krp_coin", 1.75 + 0.12 * (st.chain_idx - 1))
+                    play_sound("krp_parry")
+                else
+                    st.phase = "shoot"
+                    st.phase_t = 0
+                    st.recoil_vel = 0
+                    play_sound(st.shot_sound or "krp_railcannon_shot")
+                    if not st.skip_explode then
+                        play_sound("krp_explode")
+                    end
+                    if G.ROOM then
+                        G.ROOM.jiggle = (G.ROOM.jiggle or 0) + 28
+                    end
+                    if st.card then
+                        st.card:juice_up(0.8, 0.8)
+                    end
+                    if st.on_hit then
+                        st.on_hit(st.targets)
+                    elseif st.targets and #st.targets > 0 then
+                        SMODS.destroy_cards(st.targets, { bypass_eternal = true })
+                    end
+                    for _, target in ipairs(st.targets or {}) do
+                        if Krp.recursive(target, "config", "center", "key") == "j_krp_dreamachine" then
+                            check_for_unlock{ type = "kill_dreamachine" }
+                        end
+                    end
                 end
             end
         elseif st.phase == "shoot" then
@@ -174,35 +216,139 @@ if not Krp._rail_hooks_installed then
         ensure_coin_gfx()
         local w, h = love.graphics.getWidth(), love.graphics.getHeight()
         local gun_x, gun_y = card_screen_center(st.card)
-        local c = st.coin
+        local coins = st.coins or {}
 
         if st.phase == "parry_freeze" then
+            local white_alpha = math.min(0.92, 0.45 + (st.chain_idx or 1) * 0.14)
             love.graphics.push("all")
-            love.graphics.setColor(1, 1, 1, 0.62)
+            love.graphics.setColor(1, 1, 1, white_alpha)
             love.graphics.rectangle("fill", 0, 0, w, h)
             love.graphics.pop()
 
-            draw_ultrakill_beam(gun_x, gun_y, c.x, c.y, st.is_green, 1.0)
+            if coins[1] then
+                draw_ultrakill_beam(gun_x, gun_y, coins[1].x, coins[1].y, st.colour, 1.0)
+                for i = 2, (st.chain_idx or 1) do
+                    if coins[i] then
+                        draw_ultrakill_beam(coins[i - 1].x, coins[i - 1].y, coins[i].x, coins[i].y, st.colour, 1.0)
+                    end
+                end
+            end
         elseif st.phase == "shoot" then
             local alpha = math.max(0, 1 - st.phase_t / 1.4)
-            draw_ultrakill_beam(gun_x, gun_y, c.x, c.y, st.is_green, alpha)
-            draw_ultrakill_beam(c.x, c.y, st.target_x, st.target_y, st.is_green, alpha)
+            if #coins > 0 then
+                draw_ultrakill_beam(gun_x, gun_y, coins[1].x, coins[1].y, st.colour, alpha)
+                for i = 2, #coins do
+                    draw_ultrakill_beam(coins[i - 1].x, coins[i - 1].y, coins[i].x, coins[i].y, st.colour, alpha)
+                end
+                local last_c = coins[#coins]
+                for _, tp in ipairs(st.target_pts or {}) do
+                    draw_ultrakill_beam(last_c.x, last_c.y, tp.x, tp.y, st.colour, alpha)
+                end
+            else
+                for _, tp in ipairs(st.target_pts or {}) do
+                    draw_ultrakill_beam(gun_x, gun_y, tp.x, tp.y, st.colour, alpha)
+                end
+            end
         end
 
         if Krp._rail_coin_img and Krp._rail_coin_quads and (st.phase == "drop" or st.phase == "parry_freeze") then
             local xs, ys = w / 1920, h / 1080
             love.graphics.push("all")
-            for i = 1, #c.prev do
-                local p = c.prev[i]
-                love.graphics.setColor(1, 0.9, 0, 0.35 * (i / #c.prev))
-                love.graphics.draw(Krp._rail_coin_img, Krp._rail_coin_quads[1], p.x, p.y, 0, xs, ys, 32, 32)
+            for _, c in ipairs(coins) do
+                for i = 1, #c.prev do
+                    local p = c.prev[i]
+                    love.graphics.setColor(1, 0.9, 0, 0.35 * (i / #c.prev))
+                    love.graphics.draw(Krp._rail_coin_img, Krp._rail_coin_quads[1], p.x, p.y, 0, xs, ys, 32, 32)
+                end
+                love.graphics.setColor(1, 1, 1, 1)
+                local idx = (math.floor((c.frame_t or 0) * 20) % 4) + 1
+                local rot = (st.phase == "drop") and (c.frame_t * 14) or 0
+                love.graphics.draw(Krp._rail_coin_img, Krp._rail_coin_quads[idx], c.x, c.y, rot, xs, ys, 32, 32)
             end
-            love.graphics.setColor(1, 1, 1, 1)
-            local idx = (math.floor((c.frame_t or 0) * 20) % 4) + 1
-            local rot = (st.phase == "drop") and (c.frame_t * 14) or 0
-            love.graphics.draw(Krp._rail_coin_img, Krp._rail_coin_quads[idx], c.x, c.y, rot, xs, ys, 32, 32)
             love.graphics.pop()
         end
+    end
+end
+
+function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
+    opts = opts or {}
+    if not targets then return end
+    if targets.VT then targets = { targets } end
+    if #targets == 0 then return end
+
+    local gx, gy = card_screen_center(card)
+    local target_pts = {}
+    for _, t in ipairs(targets) do
+        local tx, ty = card_screen_center(t)
+        target_pts[#target_pts + 1] = { x = tx, y = ty }
+    end
+
+    local beam_colour = opts.colour
+    if beam_colour == nil then
+        local is_green = pseudorandom("railgun_beam", 1, pseudorandom("railgun_beam_2", 25, 100)) == 1
+        beam_colour = is_green and { 0.1, 1.0, 0.35 } or { 0.1, 0.72, 1.0 }
+    end
+
+    if use_coin then
+        local coin_count = math.max(1, amount or 1)
+        local coins = { spawn_rail_coin(gx, gy, 1, coin_count) }
+        play_sound("krp_coin")
+        G.KRP_RAIL = {
+            phase = "drop",
+            t = 0,
+            drop_t = 0,
+            phase_t = 0,
+            chain_idx = 1,
+            coins_total = coin_count,
+            coins_spawned = 1,
+            coin_spawn_t = 0,
+            gun_rot = 0,
+            recoil_vel = 0,
+            card = card,
+            targets = targets,
+            target_pts = target_pts,
+            colour = beam_colour,
+            coin_delay = opts.coin_delay or 0.2,
+            shot_sound = opts.shot_sound,
+            skip_explode = opts.skip_explode,
+            on_hit = opts.on_hit,
+            coins = coins,
+        }
+    else
+        local first_tp = target_pts[1]
+        local aim = first_tp and math.atan2(first_tp.y - gy, first_tp.x - gx) or 0
+        play_sound(opts.shot_sound or "krp_railcannon_shot")
+        if not opts.skip_explode then
+            play_sound("krp_explode")
+        end
+        if G.ROOM then
+            G.ROOM.jiggle = (G.ROOM.jiggle or 0) + 28
+        end
+        if card then
+            card:juice_up(0.8, 0.8)
+        end
+        if opts.on_hit then
+            opts.on_hit(targets)
+        else
+            SMODS.destroy_cards(targets, { bypass_eternal = true })
+        end
+        for _, target in ipairs(targets) do
+            if Krp.recursive(target, "config", "center", "key") == "j_krp_dreamachine" then
+                check_for_unlock{ type = "kill_dreamachine" }
+            end
+        end
+        G.KRP_RAIL = {
+            phase = "shoot",
+            t = 0,
+            phase_t = 0,
+            gun_rot = aim,
+            recoil_vel = 0,
+            card = card,
+            targets = targets,
+            target_pts = target_pts,
+            colour = beam_colour,
+            coins = {},
+        }
     end
 end
 
@@ -260,7 +406,7 @@ SMODS.Joker{
     end,
     can_use = function(self, card)
         if G and G.KRP_RAIL then return false end
-        local targets = get_targets(card)
+        local targets = Krp.get_targets(card)
         return #targets > 0
             and #targets <= card.ability.consumeable.max_highlighted
             and to_big(G.GAME.dollars) >= to_big(card.ability.extra.cost)
@@ -302,37 +448,14 @@ SMODS.Joker{
                 return true
             end
         }))
-        local targets = get_targets(card)
+        local targets = Krp.get_targets(card)
         if #targets == 0 then return end
         if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then
             ease_dollars(-card.ability.extra.cost)
             Krp.add(card.ability.extra, "cost", card.ability.extra.gain, "+")
-
-            local gx, gy = card_screen_center(card)
-            local tx, ty = card_screen_center(targets[1])
-            local is_green = pseudorandom("railgun_beam", 1, pseudorandom("railgun_beam_2", 25, 100)) == 1
-
-            play_sound("krp_coin")
-            G.KRP_RAIL = {
-                phase = "drop",
-                t = 0,
-                phase_t = 0,
-                gun_rot = 0,
-                recoil_vel = 0,
-                card = card,
-                targets = targets,
-                target_x = tx,
-                target_y = ty,
-                is_green = is_green,
-                coin = {
-                    x = gx,
-                    y = gy,
-                    vx = (math.random() < 0.5 and -1 or 1) * math.random(220, 420),
-                    vy = -math.random(460, 620),
-                    frame_t = 0,
-                    prev = {},
-                },
-            }
+            Krp.OBLITERATE_CARD(card, targets, true, math.min(10, card.ability.extra.cost), {
+                coin_delay = 0.2,
+            })
         end
     end,
 }

@@ -227,6 +227,31 @@ Krp.recursive = function(ref_table, ...)
     end -- aint no way cryptid also made Cryptid.safe_get that does exactly this WHAT
     return refs_cur
 end
+---@param card SMODS.Joker
+---@return table
+Krp.get_targets = function(card)
+    local targets = {}
+    if G.hand then
+        for _, v in ipairs(G.hand.highlighted) do
+            targets[#targets + 1] = v
+        end
+    end
+    if G.jokers then
+        for _, v in ipairs(G.jokers.highlighted) do
+            if v ~= card then
+                targets[#targets + 1] = v
+            end
+        end
+    end
+    if G.consumeables then
+        for _, v in ipairs(G.consumeables.highlighted) do
+            if v ~= card then
+                targets[#targets + 1] = v
+            end
+        end
+    end
+    return targets
+end
 -- Make 2x
 local function ensure_2x_assets(sub_dir)
     sub_dir = sub_dir or ""
@@ -388,6 +413,18 @@ SMODS.Sound{
 SMODS.Sound{
     key = "railcannon_shot",
     path = "railcannon_shot.ogg",
+}
+SMODS.Sound{
+    key = "screwdriver_shot",
+    path = "screwdriver_shot.ogg",
+}
+SMODS.Sound{
+    key = "screwdriver_drill",
+    path = "screwdriver_drill.ogg",
+}
+SMODS.Sound{
+    key = "screwdriver_motor",
+    path = "screwdriver_motor.ogg",
 }
 SMODS.Sound({
     key = "music_gangnam",

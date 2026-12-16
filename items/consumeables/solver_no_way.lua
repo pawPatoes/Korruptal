@@ -42,7 +42,7 @@ G.FUNCS.krp_solver_correct = function(e) -- EEEEEEEEEEEEE
             end
             G.E_MANAGER:add_event(Event({
                 trigger = "after",
-                delay = 1.5,
+                delay = 2.97 * G.SETTINGS.GAMESPEED, -- is that a tv reference
                 blocking = false,
                 blockable = false,
                 func = function()
@@ -71,7 +71,7 @@ G.FUNCS.krp_solver_wrong = function(e) -- EEEEEEEEEEEEE
             })
             G.E_MANAGER:add_event(Event({
                 trigger = "after",
-                delay = 0.1,
+                delay = 1 * G.SETTINGS.GAMESPEED,
                 blocking = false,
                 blockable = false,
                 func = function()

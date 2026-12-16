@@ -15,12 +15,12 @@ return {
                 }
             },
             j_krp_elec_railcannon_alt = { -- why u looking here bro go get the random chance legit >:(
-                name = "{X:blue,C:white}Railgun#3#With#3#An#3#Illness{}", -- peak loc_vars usage - cryptid
+                name = "{X:blue,C:white}Railgun#3#With#3#An#3#Illness{}",
                 text = {
-                    "{C:attention}Use{} this {C:green}Sick{C:attention} Railgun{} to pay",
-                    "{C:money}$#1#{} to {C:red,E:1}OBLITERATE{} a card.",
-                    "{C:inactive}(Hell yeah!)",
-                    "Cost increases by {C:money}$#2#{} every shot",
+                    "{C:attention}Use{} this {C:green}Sick{C:attention} Railgun{} I made to pay",
+                    "{C:money}$#1#{} to {C:red,E:1}OBLITERATE{} a card!",
+                    "{C:inactive}(Hell yeah my creation's awesome!)",
+                    "Cost increases by {C:money}$#2#{} every shot :(",
                     "Bypasses {C:purple}Eternal{}",
                 },
                 unlock = {
@@ -83,7 +83,9 @@ return {
     },
     misc = {
         dictionary = {
-            k_booster_group_goober = "Goober Pack"
+            k_booster_group_goober = "Goober Pack",
+            k_sucked_ex = "Sucked!",
+            k_bullshit_ex = "RANDOM BULLSHIT GO!"
         }
     }
 }

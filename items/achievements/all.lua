@@ -201,3 +201,93 @@ SMODS.Achievement{
         end
     end,
 }
+SMODS.Achievement{
+    key = "avengers",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "The Avengers",
+        description = {
+            "Hold King, Pog Goober,",
+            "Dreamachine, Distraught Goober",
+            "o7 Goober, and Crying Goober",
+            "at one time",
+        },
+    },
+    hidden_loc_txt = {
+        name = "The Avengers",
+        description = {
+            "Hold King, Pog Goober,",
+            "Dreamachine, Distraught Goober",
+            "o7 Goober, and Crying Goober",
+            "at one time",
+            "(Too evil to hide it :D)"
+        },
+    },
+    unlock_condition = function(self, args)
+        if args.type == "modify_jokers" then
+            if
+            next(SMODS.find_card("j_krp_king", true)) and -- first time in my life i actually do lines for if (too long LOL)
+            next(SMODS.find_card("j_krp_gbr_pog", true)) and
+            next(SMODS.find_card("j_krp_dreamachine", true)) and
+            next(SMODS.find_card("j_krp_gbr_o7", true)) and
+            next(SMODS.find_card("j_krp_gbr_distraught", true)) and
+            next(SMODS.find_card("j_krp_gbr_cry")) then
+            return true
+            end
+        end
+    end,
+}
+SMODS.Achievement{
+    key = "pro_goober",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "Pro Goober",
+        description = {
+            "Redeem Goober Factory"
+        },
+    },
+    hidden_loc_txt = {
+        name = "Pro Goober",
+        description = {
+            "Redeem ???"
+        },
+    },
+    unlock_condition = function(self, args)
+    if args.type == "run_redeem" and G.GAME.used_vouchers["v_krp_goober_factory"] then
+        return true
+    end
+end,
+}
+SMODS.Achievement{
+    key = "useless",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "YOU USELESS DEFECTIVE-",
+        description = {
+            "Use railcannon to",
+            "destroy dreamachine"
+        },
+    },
+    hidden_loc_txt = {
+        name = "YOU USELESS DEFECTIVE-",
+        description = {
+            "Destroy a defective joker",
+            "by using a special joker"
+        },
+    },
+    unlock_condition = function(self, args)
+        return args.type == "kill_dreamachine" or false
+    end,
+}
