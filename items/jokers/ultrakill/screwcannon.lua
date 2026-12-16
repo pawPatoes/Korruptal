@@ -1,5 +1,14 @@
 if not Krp._screw_sell_hook then
     Krp._screw_sell_hook = true
+    if EventManager and EventManager.clear_queue then
+        local old_clear_queue = EventManager.clear_queue
+        function EventManager:clear_queue(queue, exception)
+            if Krp._screw_drill_src and (not queue or queue == "base") then
+                Krp._screw_drill_src:stop()
+            end
+            return old_clear_queue(self, queue, exception)
+        end
+    end
     local old_sell_card = Card.sell_card
     function Card:sell_card()
         local is_joker = self.ability and self.ability.set == "Joker"
@@ -8,8 +17,11 @@ if not Krp._screw_sell_hook then
         local cannons = (is_joker and not is_self_cannon and not_screwed and G and G.jokers) and SMODS.find_card("j_krp_screw_railcannon") or {}
 
         if #cannons > 0 then
-            if G.KRP_RAIL then return end
-            local cannon = cannons[1]
+            if Krp.recursive(G, "GAME", "KRP_RAIL") then return end
+            if self.area and self.area.remove_from_highlighted then
+                self.area:remove_from_highlighted(self, true)
+            end
+            local cannon = pseudorandom_element(cannons, pseudoseed("krp_screw_cannon"))
             Krp.OBLITERATE_CARD(cannon, self, false, 1, {
                 colour = G.C.GREEN,
                 shot_sound = "krp_screwdriver_shot",
@@ -30,10 +42,14 @@ if not Krp._screw_sell_hook then
                             colour = G.C.GREEN,
                         }, t)
                     end
-                    local fdata = NFS.newFileData(SMODS.Mods["korruptal"].path .. "assets/sounds/screwdriver_drill.ogg")
-                    local drill_src = love.audio.newSource(fdata, "static")
-                    drill_src:setLooping(true)
+                    if not Krp._screw_drill_src then
+                        local fdata = NFS.newFileData(SMODS.Mods["korruptal"].path .. "assets/sounds/screwdriver_drill.ogg")
+                        Krp._screw_drill_src = love.audio.newSource(fdata, "static")
+                        Krp._screw_drill_src:setLooping(true)
+                    end
+                    local drill_src = Krp._screw_drill_src
                     local vol = (G.SETTINGS.SOUND.volume / 100) * (G.SETTINGS.SOUND.game_sounds_volume / 100)
+                    drill_src:stop()
                     drill_src:setVolume(vol)
                     drill_src:play()
                     G.E_MANAGER:add_event(Event({
@@ -66,9 +82,9 @@ SMODS.Joker{
         draw = function(card, scale_mod, rotate_mod)
             if not card.children.floating_sprite then return end
             local r = rotate_mod or 0
-            local st = G and G.KRP_RAIL
+            local st = Krp.recursive(G, "GAME", "KRP_RAIL")
             if st and st.card == card and st.gun_rot then
-                r = r + st.gun_rot
+                r = Krp.local_add(r, st.gun_rot, "+")
             end
             card.children.floating_sprite:draw_shader('dissolve', 0, nil, nil, card.children.center, scale_mod, r, nil, 0.1 + 0.03 * math.sin(1.8 * G.TIMERS.REAL), nil, 0.6)
             card.children.floating_sprite:draw_shader('dissolve', nil, nil, nil, card.children.center, scale_mod, r)
@@ -124,7 +140,7 @@ SMODS.Sticker{
         name = "Screwed",
         label = "Screwed",
         text = {
-            "suck out {X:money,C:white} #1#% {} of",
+            "Suck out {X:money,C:white} #1#% {} of",
             "{X:money,C:white} #2#% {} of this card's {C:attention}Sell Value{}",
             "at end of round",
         }
@@ -146,14 +162,40 @@ SMODS.Sticker{
             local og = G.P_CENTERS.j_krp_screw_railcannon.config.extra
             local sucked = math.max(1, math.floor((card.sell_cost or 0) * og.sucks))
             local payout = math.max(1, math.floor(sucked * og.gain))
-            ease_dollars(payout)
-            card.ability.extra_value = (card.ability.extra_value or 0) - sucked
-            card:set_cost()
-            if card.sell_cost <= 0 then
-                SMODS.destroy_cards({
-                    card
-                }, {bypass_eternal = true})
+            card.ability.extra_value = card.ability.extra_value or 0
+            for i = 1, payout do
+                G.E_MANAGER:add_event(Event({
+                    trigger = "after",
+                    blocking = false,
+                    delay = (i - 1) * (0.5 / payout),
+                    func = function()
+                        ease_dollars(1, true)
+                        return true
+                    end,
+                }))
             end
+            for i = 1, sucked do
+                G.E_MANAGER:add_event(Event({
+                    trigger = "after",
+                    delay = 0.5 / sucked,
+                    func = function()
+                        Krp.add(card.ability, "extra_value", -1, "+")
+                        card:set_cost()
+                        card:juice_up(0.1, 0.1)
+                        return true
+                    end,
+                }))
+            end
+            G.E_MANAGER:add_event(Event({
+                trigger = "immediate",
+                func = function()
+                    card:set_cost()
+                    if card.sell_cost <= 0 then
+                        SMODS.destroy_cards({ card }, { bypass_eternal = true })
+                    end
+                    return true
+                end,
+            }))
             play_sound("krp_screwdriver_motor", 1, 2.5)
             return {
                 message = localize("k_sucked_ex"),

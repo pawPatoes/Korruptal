@@ -4,10 +4,15 @@ return {
             j_krp_elec_railcannon = {
                 name = "{X:blue,C:white}Electric#3#Railcannon{}", -- peak loc_vars usage - cryptid
                 text = {
+                    {
                     "{C:attention}Use{} this {C:attention}Joker{} to pay",
                     "{C:money}$#1#{} to destroy a card.",
                     "Cost increases by {C:money}$#2#{} every shot",
                     "Bypasses {C:purple}Eternal{}",
+                    },
+                    {
+                        "Attempts to refund card's sell value"
+                    },
                 },
                 unlock = {
                     "{C:red}Destroy{} {C:attention}10{} cards",
@@ -15,14 +20,22 @@ return {
                 }
             },
             j_krp_elec_railcannon_alt = { -- why u looking here bro go get the random chance legit >:(
-                name = "{X:blue,C:white}Railgun#3#With#3#An#3#Illness{}",
-                text = {
-                    "{C:attention}Use{} this {C:green}Sick{C:attention} Railgun{} I made to pay",
-                    "{C:money}$#1#{} to {C:red,E:1}OBLITERATE{} a card!",
-                    "{C:inactive}(Hell yeah my creation's awesome!)",
-                    "Cost increases by {C:money}$#2#{} every shot :(",
-                    "Bypasses {C:purple}Eternal{}",
-                },
+                name = "{X:blue,C:white}Railgun#3#With#3#An#3#Illness{}",-- why u looking here bro go get the random chance legit >:(
+                text = {-- why u looking here bro go get the random chance legit >:(
+                    {-- why u looking here bro go get the random chance legit >:(
+                        "{C:attention}Use{} this {C:inactive,s:0.8}(Literally) {C:green,E:2}SICK {C:attention}Railgun{} I made to pay",-- why u looking here bro go get the random chance legit >:(
+                        "{C:money}$#1#{} to {C:red,E:1}SHOOT THE LIVING DAYLIGHTS{} out of a card!",-- why u looking here bro go get the random chance legit >:(
+                        "Cost increases by {C:money}$#2#{} every shot >:(",-- why u looking here bro go get the random chance legit >:(
+                        "Bypasses {C:purple}Eternal{}",-- why u looking here bro go get the random chance legit >:(
+                    },-- why u looking here bro go get the random chance legit >:(
+                    {-- why u looking here bro go get the random chance legit >:(
+                        "It took me a lot of time to make this gun",-- why u looking here bro go get the random chance legit >:(
+                        "{X:red,C:white,E:1}SO#3#GO#3#USE#3#IT#3#>:){}"-- why u looking here bro go get the random chance legit >:(
+                    },-- why u looking here bro go get the random chance legit >:(
+                    {-- why u looking here bro go get the random chance legit >:(
+                        "Attempts to refund card's sell value"-- why u looking here bro go get the random chance legit >:(
+                    },-- why u looking here bro go get the random chance legit >:(
+                },-- why u looking here bro go get the random chance legit >:(
                 unlock = {
                     "{C:red}Destroy{} {C:attention}10{} cards",
                     "in {C:attention}One Run{}"
