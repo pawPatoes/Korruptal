@@ -17,6 +17,9 @@ SMODS.Joker{
             ready = false
         }
     },
+    pools = {
+        ["railcannon"] = true
+    },
     immutable = true,
     loc_txt = {
         name = "Malicious Railcannon",
