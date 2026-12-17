@@ -5,7 +5,7 @@
   "author": [ "pawPatoes" ],
   "description": "Adds bullshit to balatro, name taken from streamer with the same name. (Install cardsleeves pls it has compatibility)",
   "prefix": "krp",
-  "version": "1.67.0",
+  "version": "1.67.1",
   "priority": 0,
   "main_file": "main.lua",
   "badge_colour": "7B2CBF",
