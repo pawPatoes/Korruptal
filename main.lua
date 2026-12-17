@@ -95,6 +95,12 @@ mod.credits_tab = function()
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "Ultrakill Deck Asset - Modified from Yahimod", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "La peace - KSI", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
+            }},
+            {n = G.UIT.R, config = {align = "cm"}, nodes = {
+                {n = G.UIT.T, config = {text = "Note: Most references can be found on the card's info boxes", colour = G.C.UI.TEXT_DARK, scale = 0.3}},
+            }},
         }} -- not copied from smods docs frfr
     }}
 end
@@ -218,6 +224,24 @@ Krp.recursive = function(ref_table, ...)
         end
     end -- aint no way cryptid also made Cryptid.safe_get that does exactly this WHAT
     return refs_cur
+end
+local old_create_mod_badges = SMODS.create_mod_badges
+function SMODS.create_mod_badges(obj, badges)
+    old_create_mod_badges(obj, badges)
+    if obj then
+        local key = obj.key
+        if Krp.recursive(obj, "pools", "railcannon") or key == "b_krp_ultrakill" or key == "sleeve_krp_ultrakill_sleeve" then
+            badges[#badges + 1] = create_badge("Reference: ULTRAKILL", G.C.emult, G.C.WHITE, 0.8)
+        elseif key == "c_krp_solver" then
+            badges[#badges + 1] = create_badge("Reference: The Hit Show", G.C.emult, G.C.WHITE, 0.8)
+        elseif key == "j_krp_king" then
+            badges[#badges + 1] = create_badge("Reference: The Owl House", G.C.emult, G.C.WHITE, 0.8)
+        elseif Krp.recursive(obj, "rarity") == "krp_goober" or key == "j_krp_gbr_pog" then
+            badges[#badges + 1] = create_badge({"Reference: Korruptal", "(The Streamer)"}, G.C.krp_alt_purple, G.C.WHITE, 0.8)
+        elseif key == "j_krp_la_peace" then                                                                                                                                                      -- dont be in the files  
+            badges[#badges + 1] = create_badge({"Reference: KSI", "Reference: KSI", "Reference: KSI", "Reference: KSI", "Why are you here?", "nah thats la peace", "the code is uh", "wait what code this mod", "doesnt have a code bruh", "dumbass", "r u in the files", "uhhh", "1987 is ur code", "bro why r u here", "leave", "have fun with ur la peace", "or smth"}, G.C.krp_alt_purple, G.C.WHITE, 0.8)
+        end
+    end
 end
 ---@param card SMODS.Joker
 ---@return table
@@ -374,63 +398,17 @@ if CardSleeves then
     py = 95,
 }
 end
-SMODS.Sound{
-    key = "pop1",
-    path = "popup.ogg",
+local to_load = {                -- doors wiki why are they all different file extensions bro
+    "popup.ogg", "popup2.wav", "laugh.wav", "jump.ogg", "congrat.mp3", "explosion.mp3", "coin.ogg", "parry.ogg", "railcannon_parry_charge.ogg",
+    "railcannon_shot.ogg", "screwdriver_shot.ogg", "screwdriver_drill.ogg", "screwdriver_motor.ogg", "malicious_shot.ogg"
 }
+for _, v in ipairs(to_load) do
+    SMODS.Sound{
+        key = v,
+        path = v
+    }
+end
 SMODS.Sound{
-    key = "pop2",
-    path = "popup2.wav",
-}
-SMODS.Sound{
-    key = "laugh",
-    path = "laugh.wav",
-}
-SMODS.Sound{
-    key = "jump",
-    path = "jump.ogg",
-}
-SMODS.Sound{
-    key = "congrogatulations",
-    path = "congrat.mp3",
-} -- doors wiki why are they all different file extensions bro
-SMODS.Sound{
-    key = "explode",
-    path = "explosion.mp3",
-}
-SMODS.Sound{
-    key = "coin",
-    path = "coin.ogg",
-}
-SMODS.Sound{
-    key = "parry",
-    path = "parry.ogg",
-}
-SMODS.Sound{
-    key = "railcannon_parry_charge",
-    path = "railcannon_parry_charge.ogg",
-}
-SMODS.Sound{
-    key = "railcannon_shot",
-    path = "railcannon_shot.ogg",
-}
-SMODS.Sound{
-    key = "screwdriver_shot",
-    path = "screwdriver_shot.ogg",
-}
-SMODS.Sound{
-    key = "screwdriver_drill",
-    path = "screwdriver_drill.ogg",
-}
-SMODS.Sound{
-    key = "screwdriver_motor",
-    path = "screwdriver_motor.ogg",
-}
-SMODS.Sound{
-    key = "malicious_shot",
-    path = "malicious_shot.ogg",
-}
-SMODS.Sound({
     key = "music_gangnam",
     path = "gangnam.ogg",
     sync = false,
@@ -438,7 +416,7 @@ SMODS.Sound({
         ---@diagnostic disable-next-line: need-check-nil
         return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_king", true)) and mod.config.play_gangnam_style)) and 100
     end,
-})
+}
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",

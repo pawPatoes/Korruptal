@@ -2,7 +2,7 @@ G.FUNCS.krp_solver_correct = function(e) -- EEEEEEEEEEEEE
     G.FUNCS.exit_overlay_menu()
     G.E_MANAGER:add_event(Event({
         func = function()
-            play_sound("krp_congrogatulations")
+            play_sound("krp_congrat.mp3")
             if Krp.check_room("joker") then
                 local has_all_rares = true
                 for _, v in ipairs(G.P_JOKER_RARITY_POOLS[3]) do
@@ -60,7 +60,7 @@ G.FUNCS.krp_solver_wrong = function(e) -- EEEEEEEEEEEEE
     G.FUNCS.exit_overlay_menu()
     G.E_MANAGER:add_event(Event({
         func = function()
-            play_sound("krp_jump")
+            play_sound("krp_jump.ogg")
             attention_text({
                 scale = 1.2,
                 text = "STUPID!!11!!",
@@ -149,7 +149,7 @@ SMODS.Consumable{
                 "NULL (ts lua tho)"
             }
             pseudoshuffle(answers, pseudoseed("solver_shuffle"))
-            play_sound("krp_laugh")
+            play_sound("krp_laugh.wav")
         else
             local x, y = pseudorandom("solver", -25, 25), pseudorandom("solver", -25, 25)
             local op = pseudorandom_element({"+", "-"}, pseudoseed("solver"))
@@ -180,8 +180,8 @@ SMODS.Consumable{
             end
             buttons[#buttons + 1] = btn
         end
-        play_sound("krp_pop1", 1, 5)
-        play_sound("krp_pop2", 1, 5)
+        play_sound("krp_popup.ogg", 1, 5)
+        play_sound("krp_popup2.wav", 1, 5)
         G.GAME.Krp.old_volume = G.SETTINGS.SOUND.music_volume
         G.SETTINGS.SOUND.music_volume = 0
         G.FUNCS.overlay_menu({

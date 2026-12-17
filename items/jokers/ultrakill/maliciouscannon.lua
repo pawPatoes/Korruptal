@@ -104,7 +104,7 @@ SMODS.Joker{
                     end
                     Krp.OBLITERATE_CARD(card, G.GAME.blind, true, 1, {
                         colour = G.C.MULT,
-                        shot_sound = "krp_malicious_shot",
+                        shot_sound = "krp_malicious_shot.ogg",
                         on_hit = function(targets)
                             card.ability.immutable.amount = 5
                             local blind = targets[1]
@@ -131,7 +131,7 @@ SMODS.Joker{
                 card._malice_firing = true
                 Krp.OBLITERATE_CARD(card, G.GAME.blind, true, 1, {
                     colour = G.C.MULT,
-                    shot_sound = "krp_malicious_shot",
+                    shot_sound = "krp_malicious_shot.ogg",
                     on_hit = function(targets)
                         local blind = targets[1]
                         if blind then

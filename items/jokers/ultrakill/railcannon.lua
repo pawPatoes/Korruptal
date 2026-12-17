@@ -163,7 +163,7 @@ if not Krp._rail_hooks_installed then
                     st.coins[#st.coins + 1] = spawn_rail_coin(gx, gy, st.coins_spawned, st.coins_total)
                     if st.t - (st.last_sfx_t or -1) >= 0.04 then
                         st.last_sfx_t = st.t
-                        play_sound("krp_coin")
+                        play_sound("krp_coin.ogg")
                     end
                     floor = (#st.coins >= 10) and 0 or 0.01
                     cur_delay = math.max(floor, st.coin_delay * (0.86 ^ (st.coins_spawned - 1)))
@@ -198,7 +198,7 @@ if not Krp._rail_hooks_installed then
 
             if not st.coin_pinged and st.drop_t >= 0.65 then
                 st.coin_pinged = true
-                play_sound("krp_coin", 1.75)
+                play_sound("krp_coin.ogg", 1.75)
             end
 
             local first_c = st.coins[1]
@@ -215,7 +215,7 @@ if not Krp._rail_hooks_installed then
                 for _, c in ipairs(st.coins) do
                     c.vx, c.vy = 0, 0
                 end
-                play_sound("krp_parry")
+                play_sound("krp_parry.ogg")
             end
         elseif st.phase == "parry_freeze" then
             Krp.add(st, "phase_t", dt, "+")
@@ -227,8 +227,8 @@ if not Krp._rail_hooks_installed then
                     Krp.add(st, "chain_idx", 1, "+")
                     if st.t - (st.last_sfx_t or -1) >= 0.04 then
                         st.last_sfx_t = st.t
-                        play_sound("krp_coin", Krp.local_add(1.75, 0.12 * (st.chain_idx - 1), "+"))
-                        play_sound("krp_parry")
+                        play_sound("krp_coin.ogg", Krp.local_add(1.75, 0.12 * (st.chain_idx - 1), "+"))
+                        play_sound("krp_parry.ogg")
                     end
                     step_t = math.max(floor, 0.22 * (0.86 ^ (st.chain_idx - 1)))
                 else
@@ -244,9 +244,9 @@ if not Krp._rail_hooks_installed then
                         local tx, ty = card_screen_center(t)
                         st.target_pts[#st.target_pts + 1] = { x = tx, y = ty }
                     end
-                    play_sound(st.shot_sound or "krp_railcannon_shot", 1, 2.5)
+                    play_sound(st.shot_sound or "krp_railcannon_shot.ogg", 1, 2.5)
                     if not st.skip_explode then
-                        play_sound("krp_explode")
+                        play_sound("krp_explosion.mp3")
                     end
                     if G.ROOM then
                         G.ROOM.jiggle = Krp.local_add(G.ROOM.jiggle or 0, 100, "+")
@@ -381,7 +381,7 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
         end
         local coin_count = math.max(1, amount or 1)
         local coins = { spawn_rail_coin(gx, gy, 1, coin_count) }
-        play_sound("krp_coin")
+        play_sound("krp_coin.ogg")
         G.KRP_RAIL = {
             phase = "drop",
             saved_paused = saved_paused,
@@ -408,9 +408,9 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
     else
         local first_tp = target_pts[1]
         local aim = first_tp and math.atan2(first_tp.y - gy, first_tp.x - gx) or 0
-        play_sound(opts.shot_sound or "krp_railcannon_shot")
+        play_sound(opts.shot_sound or "krp_railcannon_shot.ogg")
         if not opts.skip_explode then
-            play_sound("krp_explode")
+            play_sound("krp_explosion.mp3")
         end
         if G.ROOM then
             G.ROOM.jiggle = (G.ROOM.jiggle or 0) + 100

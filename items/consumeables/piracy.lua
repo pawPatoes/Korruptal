@@ -87,7 +87,7 @@ SMODS.Sticker{
         local triggers = (type(t) == "table" and t.triggers) or self.config.extra.triggers
         return {
             vars = {
-                triggers,
+                triggers ~= 0 and triggers or "DMCA'D!",
                 triggers ~= 1 and "s" or ""
             }
         }
@@ -103,33 +103,57 @@ SMODS.Sticker{
     },
     calculate = function(self, card, context)
         local st = card.ability[self.key]
-        if type(st) == "table" and not st.dmca then
-            if (context.post_trigger and context.other_card == card) or (context.end_of_round and context.main_eval) then
-                Krp.add(st, "triggers", -1, "+")
-                if st.triggers <= 0 then
-                    st.dmca = true
-                    G.E_MANAGER:add_event(Event({
-                        func = function()
-                            SMODS.debuff_card(card, true, "krp_pirated")
-                            SMODS.calculate_effect({
-                                message = "DMCA!",
-                                colour = G.C.RED,
-                                sound = "krp_explode",
-                                message_card = card,
-                                juice_card = card,
-                            }, card)
-                            card:juice_up(2.5, 2.5)
-                            return true
-                        end
-                    }))
-                end
-                return {
-                    message_card = card,
-                    juice_card = card,
-                    message = "-1 Trigger!",
-                    colour = G.C.RED
-                }
+        if type(st) ~= "table" or st.dmca then return end
+        local is_krp = Krp.recursive(context, "Krp", "trigger") and context.Krp.card == card
+        local is_post = context.post_trigger and context.other_card == card
+        if is_post and card._pirate_counted then
+            card._pirate_counted = nil
+            return
+        end
+        if is_krp or is_post or (context.end_of_round and context.main_eval) then
+            if is_krp then card._pirate_counted = true end
+            Krp.add(st, "triggers", -1, "+")
+            if st.triggers <= 0 then
+                st.dmca = true
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                        SMODS.debuff_card(card, true, "krp_pirated")
+                        SMODS.calculate_effect({
+                            message = "DMCA!",
+                            colour = G.C.RED,
+                            sound = "krp_explosion.mp3",
+                            message_card = card,
+                            juice_card = card,
+                            Krp_not_a_trigger = true,
+                        }, card)
+                        card:juice_up(2.5, 2.5)
+                        return true
+                    end
+                }))
             end
+            return {
+                message_card = card,
+                juice_card = card,
+                message = "-1 Trigger!",
+                colour = G.C.RED,
+                Krp_not_a_trigger = true,
+            }
         end
     end,
 }
+local old_calculate = SMODS.calculate_effect
+SMODS.calculate_effect = function(effect, card, ...)
+    local pirate_card = (Krp.recursive(card, "ability", "krp_pirated") and card) or (Krp.recursive(effect, "juice_card", "ability", "krp_pirated") and effect.juice_card) or (Krp.recursive(effect, "card", "ability", "krp_pirated") and effect.card)
+    -- long if statements my goat ^^^
+    if not Krp._in_pirate_trigger and pirate_card and not (effect and effect.Krp_not_a_trigger) then
+        Krp._in_pirate_trigger = true
+        SMODS.calculate_context({
+            Krp = {
+                trigger = true,
+                card = pirate_card
+            }
+        })
+        Krp._in_pirate_trigger = nil
+    end
+    return old_calculate(effect, card, ...)
+end

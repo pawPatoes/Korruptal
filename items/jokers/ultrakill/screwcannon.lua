@@ -24,7 +24,7 @@ if not Krp._screw_sell_hook then
             local cannon = pseudorandom_element(cannons, pseudoseed("krp_screw_cannon"))
             Krp.OBLITERATE_CARD(cannon, self, false, 1, {
                 colour = G.C.GREEN,
-                shot_sound = "krp_screwdriver_shot",
+                shot_sound = "krp_screwdriver_shot.ogg",
                 skip_explode = true,
                 on_hit = function(hit_targets)
                     for _, v in ipairs(G.jokers.cards) do
@@ -199,7 +199,7 @@ SMODS.Sticker{
                     return true
                 end,
             }))
-            play_sound("krp_screwdriver_motor", 1, 2.5)
+            play_sound("krp_screwdriver_motor.ogg", 1, 2.5)
             return {
                 message = localize("k_sucked_ex"),
                 colour = G.C.GREEN,

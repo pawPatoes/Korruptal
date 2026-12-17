@@ -1,0 +1,48 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = "game.lua"
+pattern = 'require "SMODS.preflight.loader".initSteamodded()'
+position = "before"
+payload = '''
+require "SMODS.preflight.loader"
+function _KRP_ELSE(loc)
+    if Krp and Krp._else_active then
+        Krp._else_hits = (Krp._else_hits or 0) + 1
+    end
+end
+local old_load_file = SMODS.load_file
+function SMODS.load_file(path, id, ...)
+    local mod = (id and SMODS.Mods[id]) or SMODS.current_mod
+    if not (mod and mod.path and path) then
+        return old_load_file(path, id, ...)
+    end
+    local raw = NFS.read(mod.path .. path)
+    if not raw then
+        return old_load_file(path, id, ...)
+    end
+    local out = {}
+    local ln = 0
+    for line in (raw .. "\n"):gmatch("(.-)\n") do
+        ln = ln + 1
+        local indent, comment = line:match("^(%s*)else%s*(%-%-.*)$")
+        if not indent then
+            indent = line:match("^(%s*)else%s*$")
+        end
+        if indent then
+            line = string.format("%selse _KRP_ELSE(%q) %s", indent, path .. ":" .. ln, comment or "")
+        end
+        out[#out + 1] = line
+    end
+    local fn, err = loadstring(table.concat(out, "\n"), string.format("@[SMODS %s %q]", mod.id or "mod", path))
+    if not fn then
+        return old_load_file(path, id, ...)
+    end
+    return fn, err
+end
+'''
+match_indent = true
