@@ -178,7 +178,17 @@ return {
     misc = {
         dictionary = {
             k_booster_group_goober = "Goober Pack",
-            k_sucked_ex = "Sucked!", -- dont take it the wrong way or else i Krp.eat(you)
+            k_sucked_ex = "Sucked!", --[[dont take it the wrong way or else i
+            local function Krp.eat(target)
+                if string.lower(Krp.recursive(target, "status") or "not_alive") == "alive" then
+                    target.status.OVERIDE{
+                        new_status = "dead",
+                        reason = "eat"
+                    }
+                end
+            end
+            Krp.eat(you)
+            ]]
             k_bullshit_ex = "RANDOM BULLSHIT GO!",
             k_screwed_ex = "Screwed!"
         }

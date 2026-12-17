@@ -28,8 +28,5 @@ if CardSleeves then
                 }
             end
         end,
-        calculate = function(self, sleeve, context)
-            
-        end,
     }
 end
