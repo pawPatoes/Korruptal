@@ -16,16 +16,21 @@ if CardSleeves then
                 local pool = {}
                 for _, v in ipairs(G.P_CENTER_POOLS.Joker) do
                     if Krp.recursive(v, "pools", "railcannon") then
-                        if v.key ~= "j_krp_elec_railcannon" then
+                        if v.key ~= "j_krp_elec_railcannon" and v.discovered == true then
                             pool[#pool + 1] = v.key
                         end
                     end
                 end
-                SMODS.add_card{
-                    set = "Joker",
-                    key = pseudorandom_element(pool, pseudoseed("krp_railcannon_deck")),
-                    area = G.jokers,
-                }
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                    SMODS.add_card{
+                        set = "Joker",
+                        key = pseudorandom_element(pool, pseudoseed("krp_railcannon_deck")),
+                        area = G.jokers,
+                    }
+                        return true
+                    end
+                }))
             end
         end,
     }
