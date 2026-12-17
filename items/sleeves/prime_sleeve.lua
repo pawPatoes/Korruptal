@@ -11,7 +11,7 @@ if CardSleeves then
         unlocked = false,
         unlock_condition = { deck = "b_krp_prime", stake = "stake_white" },
         loc_vars = function(self, info_queue)
-            local key = Krp.get_sleeve_deck(self) == "b_krp_prime" and (self.key .. "_alt") or self.key
+            local key = self.get_current_deck_key() == "b_krp_prime" and (self.key .. "_alt") or self.key
             return { key = key, vars = {} }
         end,
         apply = function(self, sleeve)

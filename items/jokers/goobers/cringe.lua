@@ -26,20 +26,23 @@ SMODS.Joker{
         },
     },
     config = {
-        extra = {
-            gain = 0.011,
+        immutable = {
             i_emult = 1,
             i_gain_loss = 0.001,
+        },
+        extra = {
+            gain = 0.011,
             initial_gain = 0.011,
         },
     },
     loc_vars = function (self, info_queue, card)
         local extra = card.ability.extra -- just found out i can do this i will not go back to do it ..
+        local immutable = card.ability.immutable
         if Krp.recursive(G, "jokers", "cards") then -- every else cuz too long time
             extra.gain = extra.initial_gain
             for _, v in ipairs(G.jokers.cards) do
                 if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
-                    extra.gain = Krp.add(extra, "gain", (extra.i_gain_loss * -1), "+")
+                    extra.gain = Krp.add(extra, "gain", (immutable.i_gain_loss * -1), "+")
                     extra.gain = math.max(0, extra.gain)
                     Krp.round(extra, "gain", 4)
                 end
@@ -48,8 +51,8 @@ SMODS.Joker{
         return {
             vars = {
                 tostring(extra.gain),
-                tostring(extra.i_emult),
-                tostring(extra.i_gain_loss)
+                tostring(immutable.i_emult),
+                tostring(immutable.i_gain_loss)
             }
         }
     end,
@@ -60,10 +63,11 @@ SMODS.Joker{
     end,
     calculate = function (self, card, context)
         local extra = card.ability.extra
+        local immutable = card.ability.immutable
         extra.gain = extra.initial_gain
         for _, v in ipairs(G.jokers.cards) do
             if v:is_rarity("krp_goober") and v.config.center.key ~= self.key then
-                extra.gain = Krp.add(extra, "gain", (extra.i_gain_loss * -1), "+")
+                extra.gain = Krp.add(extra, "gain", (immutable.i_gain_loss * -1), "+")
                 extra.gain = math.max(0, extra.gain)
             end
         end
@@ -71,28 +75,29 @@ SMODS.Joker{
             return {
             func = function()
                     SMODS.scale_card(card, {
-                        ref_table = extra,
+                        ref_table = immutable,
                         ref_value = "i_emult",
+                        scalar_table = extra,
                         scalar_value = "gain",
                         scaling_message = {
-                            message = "^" .. extra.i_emult + extra.gain,
+                            message = "^" .. immutable.i_emult + extra.gain,
                             colour = G.C.emult,
                             delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or nil
                         },
                         goober_scale = not context.goober_scale,
                         goober = card
                     })
-                    Krp.round(extra, "i_emult", 4)
+                    Krp.round(immutable, "i_emult", 4)
                     Krp.round(extra, "gain", 4)
-                    Krp.round(extra, "i_gain_loss", 4)
+                    Krp.round(immutable, "i_gain_loss", 4)
                 end
             }
         end
         if context.joker_main then
-            if extra.i_emult ~= 1 then
+            if immutable.i_emult ~= 1 then
                 return {
-                    message = "^" .. extra.i_emult,
-                    emult = extra.i_emult,
+                    message = "^" .. immutable.i_emult,
+                    emult = immutable.i_emult,
                     remove_default_message = true,
                     colour = G.C.emult,
                     sound = "talisman_emult"

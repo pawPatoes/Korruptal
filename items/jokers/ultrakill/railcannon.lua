@@ -93,6 +93,9 @@ local function spawn_rail_coin(gx, gy, i, total)
 end
 
 local function clear_rail_state()
+    if G and G.KRP_RAIL and G.KRP_RAIL.saved_paused ~= nil and G.SETTINGS then
+        G.SETTINGS.paused = G.KRP_RAIL.saved_paused
+    end
     G.KRP_RAIL = nil
     if G and G.CONTROLLER and G.CONTROLLER.locks then
         G.CONTROLLER.locks.krp_rail = nil
@@ -101,6 +104,17 @@ end
 
 if not Krp._rail_hooks_installed then
     Krp._rail_hooks_installed = true
+
+    if EventManager and EventManager.update then
+        local old_em_update = EventManager.update
+        function EventManager:update(dt, forced)
+            local st = Krp.recursive(G, "KRP_RAIL")
+            if st and (st.phase == "drop" or st.phase == "parry_freeze") then
+                return
+            end
+            return old_em_update(self, dt, forced)
+        end
+    end
 
     local old_modulate = modulate_sound
     function modulate_sound(dt)
@@ -221,6 +235,10 @@ if not Krp._rail_hooks_installed then
                     st.phase = "shoot"
                     st.phase_t = 0
                     st.recoil_vel = 0
+                    if st.saved_paused ~= nil and G and G.SETTINGS then
+                        G.SETTINGS.paused = st.saved_paused
+                        st.saved_paused = nil
+                    end
                     st.target_pts = {}
                     for _, t in ipairs(st.targets or {}) do
                         local tx, ty = card_screen_center(t)
@@ -357,11 +375,16 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
     end
 
     if use_coin then
+        local saved_paused = (G and G.SETTINGS and G.SETTINGS.paused) or false
+        if G and G.SETTINGS then
+            G.SETTINGS.paused = true
+        end
         local coin_count = math.max(1, amount or 1)
         local coins = { spawn_rail_coin(gx, gy, 1, coin_count) }
         play_sound("krp_coin")
         G.KRP_RAIL = {
             phase = "drop",
+            saved_paused = saved_paused,
             t = 0,
             drop_t = 0,
             phase_t = 0,
@@ -536,6 +559,7 @@ SMODS.Joker{
                             scalar_value = "xmult_gain",
                             no_message = true,
                         })
+                        Krp.round(card.ability.extra, "xmult", 2)
                     end,
                     })
                 end

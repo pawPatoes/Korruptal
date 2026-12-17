@@ -42,8 +42,10 @@ SMODS.Joker{
         return false
     end,
     config = {
-        extra = {
+        immutable = {
             i_xscore = 1,
+        },
+        extra = {
             gain = 0.2
         },
     },
@@ -51,7 +53,7 @@ SMODS.Joker{
         return {
             vars = {
                 card.ability.extra.gain,
-                card.ability.extra.i_xscore
+                card.ability.immutable.i_xscore
             }
         }
     end,
@@ -69,18 +71,19 @@ SMODS.Joker{
             end
             if count.count == target.target then
                 SMODS.scale_card(card, {
-                    ref_table = card.ability.extra,
+                    ref_table = card.ability.immutable,
                     ref_value = "i_xscore",
+                    scalar_table = card.ability.extra,
                     scalar_value = "gain",
                     message_delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or nil,
                     goober_scale = true,
                     goober = card
                 })
-                Krp.round(card.ability.extra, "i_xscore", 1)
+                Krp.round(card.ability.immutable, "i_xscore", 1)
             else
                 if not context.blueprint then
                     SMODS.reset_card(card, {
-                        ref_table = card.ability.extra,
+                        ref_table = card.ability.immutable,
                         ref_value = "i_xscore",
                         reset_value = 1,
                     })
@@ -89,22 +92,23 @@ SMODS.Joker{
         end
         if Krp.recursive(G, "GAME", "Krp", "goober", "factory") and context.goober_scale == true and context.goober ~= card and not context.blueprint then
             SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
+                ref_table = card.ability.immutable,
                 ref_value = "i_xscore",
+                scalar_table = card.ability.extra,
                 scalar_value = "gain",
                 message_delay = 0.2,
                 goober_scale = false,
                 goober = card
             })
-            Krp.round(card.ability.extra, "i_xscore", 1)
+            Krp.round(card.ability.immutable, "i_xscore", 1)
         end
-        if context.after and card.ability.extra.i_xscore ~= 1 then
+        if context.after and card.ability.immutable.i_xscore ~= 1 then
             G.E_MANAGER:add_event(Event({
                 trigger = 'after',
                 delay = 0.3,
                 func = function()
                     SMODS.calculate_effect({
-                        xscore = card.ability.extra.i_xscore
+                        xscore = card.ability.immutable.i_xscore
                     }, card)
                     return true
                 end

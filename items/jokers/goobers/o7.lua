@@ -24,7 +24,7 @@ SMODS.Joker{
         return {
             vars = {
                 card.ability.extra.gain,
-                card.ability.extra.i_xchips
+                card.ability.immutable.i_xchips
             }
         }
     end,
@@ -32,17 +32,20 @@ SMODS.Joker{
         return 0.05
     end,
     config = {
+        immutable = {
+            i_xchips = 1,
+        },
         extra = {
             gain = 0.1,
-            i_xchips = 1,
         },
     },
     calculate = function(self, card, context)
         if (context.discard and not context.blueprint) or (Krp.recursive(G, "GAME", "Krp", "goober", "factory") and context.goober_scale == true and context.goober ~= card and not context.blueprint) then
-            Krp.round(card.ability.extra, "i_xchips", 1)
+            Krp.round(card.ability.immutable, "i_xchips", 1)
             SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
+                ref_table = card.ability.immutable,
                 ref_value = "i_xchips",
+                scalar_table = card.ability.extra,
                 scalar_value = "gain",
                 scaling_message = {
                     delay = 0.2,
@@ -51,19 +54,19 @@ SMODS.Joker{
                 goober_scale = not context.goober_scale,
                 goober = card
             })
-            Krp.round(card.ability.extra, "i_xchips", 1)
+            Krp.round(card.ability.immutable, "i_xchips", 1)
         end
         if context.joker_main then
-            if card.ability.extra.i_xchips ~= 1 then
+            if card.ability.immutable.i_xchips ~= 1 then
                 return {
-                    xchips = card.ability.extra.i_xchips,
+                    xchips = card.ability.immutable.i_xchips,
                     colour = G.C.CHIPS
                 }
             end
         end
         if context.end_of_round and context.main_eval and not context.blueprint then
             SMODS.reset_card(card, {
-                ref_table = card.ability.extra,
+                ref_table = card.ability.immutable,
                 ref_value = "i_xchips",
                 reset_value = 1,
                 reset_message = {

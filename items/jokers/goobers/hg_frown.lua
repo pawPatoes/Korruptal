@@ -22,12 +22,14 @@ SMODS.Joker{
     },
     perishable_compat = false,
     config = {
-        extra = {
-            gain = 0,
-            gain_gain = 0.02,
+        immutable = {
             i_chips = 1,
             i_divide = 2,
             i_streak = 0,
+        },
+        extra = {
+            gain = 0,
+            gain_gain = 0.02,
         },
     },
     get_weight = function (self, weight, args)
@@ -38,52 +40,54 @@ SMODS.Joker{
             vars = {
                 card.ability.extra.gain,
                 card.ability.extra.gain_gain,
-                card.ability.extra.i_chips,
-                card.ability.extra.i_divide,
+                card.ability.immutable.i_chips,
+                card.ability.immutable.i_divide,
             }
         }
     end,
     calculate = function (self, card, context)
         if context.pseudorandom_result and context.result == false and not context.blueprint then
-            Krp.add(card.ability.extra, "i_streak", 1, "+")
+            Krp.add(card.ability.immutable, "i_streak", 1, "+")
             Krp.round(card.ability.extra, "gain", 2)
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.round(card.ability.immutable, "i_chips", 2)
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "gain",
                 scalar_value = "gain_gain",
                 scaling_message = {
-                    message = "Upgrade, streak = " .. card.ability.extra.i_streak,
+                    message = "Upgrade, streak = " .. card.ability.immutable.i_streak,
                     delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or 0.7,
                     colour = G.C.GREEN,
                 }
             })
             SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
+                ref_table = card.ability.immutable,
                 ref_value = "i_chips",
+                scalar_table = card.ability.extra,
                 scalar_value = "gain",
                 no_message = true,
                 goober_scale = true,
                 goober = card
             })
             Krp.round(card.ability.extra, "gain", 2)
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.round(card.ability.immutable, "i_chips", 2)
         end
         if Krp.recursive(G, "GAME", "Krp", "goober", "factory") and context.goober_scale == true and context.goober ~= card and not context.blueprint then
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.round(card.ability.immutable, "i_chips", 2)
             SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
+                ref_table = card.ability.immutable,
                 ref_value = "i_chips",
+                scalar_table = card.ability.extra,
                 scalar_value = "gain",
                 message_delay = 0.2,
                 goober_scale = false,
                 goober = card
             })
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.round(card.ability.immutable, "i_chips", 2)
         end
         if context.pseudorandom_result and context.result == true and not context.blueprint then
-            Krp.add(card.ability.extra, "i_streak", 0, "*")
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.add(card.ability.immutable, "i_streak", 0, "*")
+            Krp.round(card.ability.immutable, "i_chips", 2)
             if card.ability.extra.gain ~= 0 then
                 SMODS.reset_card(card, {
                     ref_table = card.ability.extra,
@@ -95,9 +99,9 @@ SMODS.Joker{
                     }
                 })
             end
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.round(card.ability.immutable, "i_chips", 2)
             SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
+                ref_table = card.ability.immutable,
                 ref_value = "i_chips",
                 scalar_value = "i_divide",
                 no_message = true,
@@ -105,12 +109,12 @@ SMODS.Joker{
                     ref_table[ref_value] = math.max(1, value / change)
                 end
             })
-            Krp.round(card.ability.extra, "i_chips", 2)
+            Krp.round(card.ability.immutable, "i_chips", 2)
         end
         if context.joker_main then
-            if card.ability.extra.i_chips ~= 1 then
+            if card.ability.immutable.i_chips ~= 1 then
                 return {
-                    xchips = card.ability.extra.i_chips
+                    xchips = card.ability.immutable.i_chips
                 }
             end
         end

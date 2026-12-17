@@ -26,7 +26,7 @@ SMODS.Joker{
     config = {
         immutable = {
             amount = 5, -- biggest just in case bro :sob:
-            reduction = 2,
+            reduction = 5,
             ready = false
         }
     },

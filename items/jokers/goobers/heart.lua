@@ -6,7 +6,7 @@ SMODS.Joker{
     rarity = "krp_goober",
     cost = 4,
     config = {
-        extra = {
+        immutable = {
             i_denum = 4
         },
     },
@@ -25,7 +25,7 @@ SMODS.Joker{
         },
     },
     loc_vars = function(self, info_queue,card)
-        local num, denom = SMODS.get_probability_vars(card, 1, card.ability.extra.i_denum or 4, "gbr_heart", false, false)
+        local num, denom = SMODS.get_probability_vars(card, 1, card.ability.immutable.i_denum or 4, "gbr_heart", false, false)
         return {
             vars = {
                num,
@@ -35,7 +35,7 @@ SMODS.Joker{
     end,
     calculate = function(self, card, context)
         if context.using_consumeable then
-            if SMODS.pseudorandom_probability(card, "gbr_heart", 1, card.ability.extra.i_denum) then
+            if SMODS.pseudorandom_probability(card, "gbr_heart", 1, card.ability.immutable.i_denum) then
                 local is_room = false
                 local type = context.consumeable.config.center.set
                 G.E_MANAGER:add_event(Event({
