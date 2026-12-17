@@ -17,7 +17,7 @@ if not Krp._screw_sell_hook then
         local cannons = (is_joker and not is_self_cannon and not_screwed and G and G.jokers) and SMODS.find_card("j_krp_screw_railcannon") or {}
 
         if #cannons > 0 then
-            if Krp.recursive(G, "GAME", "KRP_RAIL") then return end
+            if Krp.recursive(G, "KRP_RAIL") then return end
             if self.area and self.area.remove_from_highlighted then
                 self.area:remove_from_highlighted(self, true)
             end
@@ -82,7 +82,7 @@ SMODS.Joker{
         draw = function(card, scale_mod, rotate_mod)
             if not card.children.floating_sprite then return end
             local r = rotate_mod or 0
-            local st = Krp.recursive(G, "GAME", "KRP_RAIL")
+            local st = Krp.recursive(G, "KRP_RAIL")
             if st and st.card == card and st.gun_rot then
                 r = Krp.local_add(r, st.gun_rot, "+")
             end

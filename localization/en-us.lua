@@ -190,7 +190,8 @@ return {
             Krp.eat(you)
             ]]
             k_bullshit_ex = "RANDOM BULLSHIT GO!",
-            k_screwed_ex = "Screwed!"
+            k_screwed_ex = "Screwed!",
+            k_ready_ex = "Ready!"
         }
     },
 }

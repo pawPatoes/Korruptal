@@ -97,7 +97,7 @@ if not Krp._rail_hooks_installed then
 
     local old_modulate = modulate_sound
     function modulate_sound(dt)
-        local st = Krp.recursive(G, "GAME", "KRP_RAIL")
+        local st = Krp.recursive(G, "KRP_RAIL")
         if st and (st.phase == "drop" or st.phase == "parry_freeze" or (st.phase == "shoot" and (st.phase_t or 0) < 0.5)) and G.SETTINGS and G.SETTINGS.SOUND then
             local saved = G.SETTINGS.SOUND.music_volume
             G.SETTINGS.SOUND.music_volume = 0
@@ -108,10 +108,22 @@ if not Krp._rail_hooks_installed then
         end
     end
 
+    local old_main_menu = Game.main_menu
+    function Game:main_menu(change_context)
+        G.KRP_RAIL = nil
+        return old_main_menu(self, change_context)
+    end
+
+    local old_start_run = Game.start_run
+    function Game:start_run(args)
+        G.KRP_RAIL = nil
+        return old_start_run(self, args)
+    end
+
     local old_update = love.update
     function love.update(dt)
         if old_update then old_update(dt) end
-        local st = Krp.recursive(G, "GAME", "KRP_RAIL")
+        local st = Krp.recursive(G, "KRP_RAIL")
         if not st then return end
         Krp.add(st, "t", dt, "+")
 
@@ -202,6 +214,11 @@ if not Krp._rail_hooks_installed then
                     st.phase = "shoot"
                     st.phase_t = 0
                     st.recoil_vel = 0
+                    st.target_pts = {}
+                    for _, t in ipairs(st.targets or {}) do
+                        local tx, ty = card_screen_center(t)
+                        st.target_pts[#st.target_pts + 1] = { x = tx, y = ty }
+                    end
                     play_sound(st.shot_sound or "krp_railcannon_shot", 1, 2.5)
                     if not st.skip_explode then
                         play_sound("krp_explode")
@@ -240,7 +257,7 @@ if not Krp._rail_hooks_installed then
             end
 
             if st.phase_t >= 1.4 then
-                G.GAME.KRP_RAIL = nil
+                G.KRP_RAIL = nil
             end
         end
     end
@@ -248,7 +265,7 @@ if not Krp._rail_hooks_installed then
     local old_draw = love.draw
     function love.draw()
         if old_draw then old_draw() end
-        local st = Krp.recursive(G, "GAME", "KRP_RAIL")
+        local st = Krp.recursive(G, "KRP_RAIL")
         if not st then return end
 
         ensure_coin_gfx()
@@ -332,7 +349,7 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
         local coin_count = math.max(1, amount or 1)
         local coins = { spawn_rail_coin(gx, gy, 1, coin_count) }
         play_sound("krp_coin")
-        G.GAME.KRP_RAIL = {
+        G.KRP_RAIL = {
             phase = "drop",
             t = 0,
             drop_t = 0,
@@ -377,7 +394,7 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
                 check_for_unlock{ type = "kill_dreamachine" }
             end
         end
-        G.GAME.KRP_RAIL = {
+        G.KRP_RAIL = {
             phase = "shoot",
             t = 0,
             phase_t = 0,
@@ -403,7 +420,7 @@ SMODS.Joker{
         draw = function(card, scale_mod, rotate_mod)
             if not card.children.floating_sprite then return end
             local r = rotate_mod or 0
-            local st = Krp.recursive(G, "GAME", "KRP_RAIL")
+            local st = Krp.recursive(G, "KRP_RAIL")
             if st and st.card == card and st.gun_rot then
                 r = Krp.local_add(r, st.gun_rot, "+")
             end
@@ -453,7 +470,7 @@ SMODS.Joker{
         end
     end,
     can_use = function(self, card)
-        if Krp.recursive(G, "GAME", "KRP_RAIL") then return false end
+        if Krp.recursive(G, "KRP_RAIL") then return false end
         local targets = Krp.get_targets(card)
         return #targets > 0
             and #targets <= card.ability.consumeable.max_highlighted
@@ -494,7 +511,7 @@ SMODS.Joker{
                 if to_big(G.GAME.dollars + (G.GAME.dollar_buffer or 0)) >= to_big(card.ability.extra.cost) then
                     ease_dollars(-card.ability.extra.cost)
                     Krp.add(card.ability.extra, "cost", card.ability.extra.gain, "+")
-                    local amount = math.min(25, math.max(1, card.ability.extra.cost))
+                    local amount = math.min(25, math.max(1, card.ability.extra.cost - 1))
                     Krp.OBLITERATE_CARD(card, targets, true, amount, {
                         coin_delay = 0.2,
                         on_hit = function(hit_targets)

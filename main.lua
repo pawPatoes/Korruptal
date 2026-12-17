@@ -429,6 +429,10 @@ SMODS.Sound{
     key = "screwdriver_motor",
     path = "screwdriver_motor.ogg",
 }
+SMODS.Sound{
+    key = "malicious_shot",
+    path = "malicious_shot.ogg",
+}
 SMODS.Sound({
     key = "music_gangnam",
     path = "gangnam.ogg",
