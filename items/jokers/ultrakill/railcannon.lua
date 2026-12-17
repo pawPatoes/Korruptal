@@ -92,6 +92,13 @@ local function spawn_rail_coin(gx, gy, i, total)
     }
 end
 
+local function clear_rail_state()
+    G.KRP_RAIL = nil
+    if G and G.CONTROLLER and G.CONTROLLER.locks then
+        G.CONTROLLER.locks.krp_rail = nil
+    end
+end
+
 if not Krp._rail_hooks_installed then
     Krp._rail_hooks_installed = true
 
@@ -110,13 +117,13 @@ if not Krp._rail_hooks_installed then
 
     local old_main_menu = Game.main_menu
     function Game:main_menu(change_context)
-        G.KRP_RAIL = nil
+        clear_rail_state()
         return old_main_menu(self, change_context)
     end
 
     local old_start_run = Game.start_run
     function Game:start_run(args)
-        G.KRP_RAIL = nil
+        clear_rail_state()
         return old_start_run(self, args)
     end
 
@@ -257,7 +264,7 @@ if not Krp._rail_hooks_installed then
             end
 
             if st.phase_t >= 1.4 then
-                G.KRP_RAIL = nil
+                clear_rail_state()
             end
         end
     end
@@ -344,6 +351,10 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
         beam_colour = is_green and { 0.1, 1.0, 0.35 } or { 0.1, 0.72, 1.0 }
     end
     local outer_c, inner_c = resolve_beam_colors(beam_colour)
+
+    if G and G.CONTROLLER and G.CONTROLLER.locks then
+        G.CONTROLLER.locks.krp_rail = true
+    end
 
     if use_coin then
         local coin_count = math.max(1, amount or 1)
