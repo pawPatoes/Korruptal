@@ -99,6 +99,9 @@ SMODS.Back{
             local is_alt_sleeve = CardSleeves
                 and Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key") == "b_krp_non_newton"
                 and G.GAME.selected_sleeve == "sleeve_krp_nonnewton_sleeve"
+            local balanced_green = { 0.64, 0.82, 0.72, 1 }
+            local score_ui = G.HUD and G.HUD:get_UIE_by_ID("chip_UI_count")
+            local ui_colour
             if is_alt_sleeve and #queue > 0 then
                 local sums, counts = {}, {}
                 for _, v in ipairs(queue) do
@@ -111,9 +114,9 @@ SMODS.Back{
                     end
                 end
                 for _, v in ipairs(queue) do
-                    v.amount = sums[v.key] / counts[v.key]
+                    local avg = sums[v.key] / counts[v.key]
+                    v.amount = (type(avg) == "table" and avg.ceil) and avg:ceil() or math.ceil(avg)
                 end
-                local score_ui = G.HUD and G.HUD:get_UIE_by_ID("chip_UI_count")
                 G.E_MANAGER:add_event(Event({
                     func = function()
                         play_sound("gong", 0.94, 0.3)
@@ -131,74 +134,72 @@ SMODS.Back{
                             if score_ui.config.colour == G.C.WHITE then
                                 score_ui.config.colour = copy_table(G.C.WHITE)
                             end
-                            local colour = score_ui.config.colour
-                            ease_colour(colour, { 0.64, 0.82, 0.72, 1 })
-                            G.E_MANAGER:add_event(Event({
-                                trigger = "after",
-                                blockable = false,
-                                blocking = false,
-                                delay = 4.3,
-                                func = function()
-                                    ease_colour(colour, G.C.WHITE, 2)
-                                    return true
-                                end
-                            }))
+                            ui_colour = score_ui.config.colour
+                            ease_colour(ui_colour, balanced_green)
                         end
                         return true
                     end
                 }))
             end
-            if not Krp.config.non_newtonian_queue_messages then
-                G.E_MANAGER:add_event(Event({
-                    trigger = "immediate",
-                    func = function()
-                        G.GAME.krp_running_queue = true
-                        for _, v in ipairs(queue) do
-                            local fx = Krp.recursive(Talisman, "effects", "list", v.key)
-                            SMODS.calculate_effect({
-                                [(fx and fx.modKey) or v.key] = v.amount,
-                                remove_default_message = true,
-                            }, v.card)
-                        end
-                        G.GAME.krp_running_queue = nil
-                        G.SCORE_DISPLAY_QUEUE = nil
-                        G.GAME.chips_text = number_format(G.GAME.chips)
-                        G.GAME.krp_score_busy = nil
-                        SMODS.calculate_context({ non_newton = true })
-                        G.FUNCS.draw_from_play_to_discard()
-                        return true
-                    end
-                }))
-            else
-                local function run_next(i)
-                    if i > #queue then
-                        G.E_MANAGER:add_event(Event({
-                            func = function()
-                                G.GAME.krp_score_busy = nil
-                                SMODS.calculate_context({ non_newton = true })
-                                G.FUNCS.draw_from_play_to_discard()
-                                return true
-                            end
-                        }))
-                        return
-                    end
-                    local v = queue[i]
+            local function run_next(i)
+                if i > #queue then
                     G.E_MANAGER:add_event(Event({
-                        trigger = "after",
-                        delay = 0.1,
                         func = function()
-                            G.GAME.krp_running_queue = true
-                            SMODS.calculate_effect({
-                                [v.key] = v.amount,
-                            }, v.card)
-                            G.GAME.krp_running_queue = nil
-                            run_next(i + 1)
+                            if ui_colour then
+                                ease_colour(ui_colour, balanced_green)
+                                G.E_MANAGER:add_event(Event({
+                                    trigger = "after",
+                                    blockable = false,
+                                    blocking = false,
+                                    delay = 2.3,
+                                    func = function()
+                                        ease_colour(ui_colour, G.C.WHITE, 2)
+                                        return true
+                                    end
+                                }))
+                            end
+                            G.GAME.krp_score_busy = nil
+                            SMODS.calculate_context({ non_newton = true })
+                            G.FUNCS.draw_from_play_to_discard()
                             return true
                         end
                     }))
+                    return
                 end
-                run_next(1)
+                local v = queue[i]
+                G.E_MANAGER:add_event(Event({
+                    trigger = "after",
+                    delay = 0.1,
+                    func = function()
+                        G.GAME.krp_running_queue = true
+                        local fx_tbl = { [v.key] = v.amount }
+                        if is_alt_sleeve then
+                            local col = copy_table(balanced_green)
+                            fx_tbl.colour = col
+                            if v.key == "score" then
+                                fx_tbl.score_message = {
+                                    message = localize{ type = "variable", key = "a_score", vars = { SMODS.signed(v.amount) } },
+                                    colour = col,
+                                    sound_override = "gong",
+                                    volume = 0.5,
+                                }
+                            elseif v.key == "xscore" then
+                                fx_tbl.xscore_message = {
+                                    message = localize{ type = "variable", key = v.amount < 0 and "a_xscore_minus" or "a_xscore", vars = { math.abs(v.amount) } },
+                                    colour = col,
+                                    sound_override = "xscore",
+                                    volume = 0.5,
+                                }
+                            end
+                        end
+                        SMODS.calculate_effect(fx_tbl, v.card)
+                        G.GAME.krp_running_queue = nil
+                        run_next(i + 1)
+                        return true
+                    end
+                }))
             end
+            run_next(1)
         end
     end,
 }
@@ -251,20 +252,6 @@ SMODS.calculate_individual_effect = function(effect, scored_card, key, amount, f
             ---@cast new_amount number
             -- I cast, NEW AMOUNT NUMBER!
             local target_card = effect.message_card or effect.juice_card or scored_card or effect.card or G.deck.cards[1]
-            if not Krp.config.non_newtonian_queue_messages and target_card then
-                local fx = Krp.recursive(Talisman, "effects", "list", new_key)
-                local msg
-                if new_key == "score" then
-                    msg = { message = localize{ type = "variable", key = "a_score", vars = { SMODS.signed(new_amount) } }, colour = G.C.PURPLE, sound_override = "gong", volume = 0.5 }
-                elseif new_key == "xscore" then
-                    msg = { message = localize{ type = "variable", key = new_amount < 0 and "a_xscore_minus" or "a_xscore", vars = { math.abs(new_amount) } }, colour = G.C.PURPLE, sound_override = "xscore", volume = 0.5 }
-                elseif fx then
-                    card_eval_status_text(target_card, new_key, new_amount, nil)
-                end
-                if msg then
-                    card_eval_status_text(target_card, "jokers", nil, nil, nil, msg)
-                end
-            end
             G.GAME.krp_score_queue = G.GAME.krp_score_queue or {}
             table.insert(G.GAME.krp_score_queue, {
                 key = new_key,

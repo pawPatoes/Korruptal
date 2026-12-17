@@ -6,12 +6,11 @@ if CardSleeves then
         unlocked = false,
         unlock_condition = { deck = "b_krp_ultrakill", stake = "stake_white" },
         loc_vars = function(self)
-            local key = self.get_current_deck_key() == "b_krp_ultrakill" and (self.key .. "_alt") or self.key
+            local key = Krp.get_sleeve_deck(self) == "b_krp_ultrakill" and (self.key .. "_alt") or self.key
             return { key = key, vars = {} }
         end,
         apply = function(self, sleeve)
-            local deck_key = self.get_current_deck_key() or Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key")
-            if deck_key ~= "b_krp_ultrakill" then
+            if Krp.get_sleeve_deck(self) ~= "b_krp_ultrakill" then
                 return G.P_CENTERS.b_krp_ultrakill:apply()
             else
                 local pool = {}

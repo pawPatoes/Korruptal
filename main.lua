@@ -120,17 +120,6 @@ mod.config_tab = function()
         {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
             {n = G.UIT.R, config = {align = "cm", padding = 0.05}, nodes = {
                 create_toggle({
-                    label = "Non-Newtonian Queued Messages",
-                    ref_table = Krp.config,
-                    ref_value = "non_newtonian_queue_messages",
-                    info = {
-                        "ON: Score popups wait until after the hand, when score updates.",
-                        "OFF: Score popups + SFX play immediately, score updates after."
-                    } -- deeeeff not copied
-                })
-            }},
-            {n = G.UIT.R, config = {align = "cm", padding = 0.05}, nodes = {
-                create_toggle({
                     label = "Play gangnam style",
                     ref_table = Krp.config,
                     ref_value = "play_gangnam_style",
@@ -254,6 +243,14 @@ Krp.get_targets = function(card)
         end
     end
     return targets
+end
+Krp.get_sleeve_deck = function(sleeve)
+    local cs_key = sleeve and sleeve.get_current_deck_key and sleeve.get_current_deck_key()
+    if cs_key == "" then return "" end
+    if G and G.STAGE == G.STAGES.RUN then
+        return Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key") or cs_key
+    end
+    return cs_key
 end
 -- Make 2x
 local function ensure_2x_assets(sub_dir)

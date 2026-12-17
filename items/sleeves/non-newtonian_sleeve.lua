@@ -9,11 +9,11 @@ if CardSleeves then
         unlocked = false,
         unlock_condition = { deck = "b_krp_non_newton", stake = "stake_white" },
         loc_vars = function(self)
-            local key = self.get_current_deck_key() == "b_krp_non_newton" and (self.key .. "_alt") or self.key
+            local key = Krp.get_sleeve_deck(self) == "b_krp_non_newton" and (self.key .. "_alt") or self.key
             return { key = key, vars = {} }
         end,
         apply = function (self, sleeve)
-            if self.get_current_deck_key() == "b_krp_non_newton" then
+            if Krp.get_sleeve_deck(self) == "b_krp_non_newton" then
                 sleeve.config.ante_scaling = 1.5
             else
                 sleeve.config.ante_scaling = 0.5
@@ -22,7 +22,7 @@ if CardSleeves then
             CardSleeves.Sleeve.apply(self)
         end,
         calculate = function(self, sleeve, context)
-            if self.get_current_deck_key() ~= "b_krp_non_newton" then
+            if Krp.get_sleeve_deck(self) ~= "b_krp_non_newton" then
                 return G.P_CENTERS.b_krp_non_newton:calculate(sleeve, context)
             end
         end,
