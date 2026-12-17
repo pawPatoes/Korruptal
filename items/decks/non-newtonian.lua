@@ -96,6 +96,58 @@ SMODS.Back{
                 if oa ~= ob then return oa < ob end
                 return a.idx < b.idx
             end)
+            local is_alt_sleeve = CardSleeves
+                and Krp.recursive(G, "GAME", "selected_back", "effect", "center", "key") == "b_krp_non_newton"
+                and G.GAME.selected_sleeve == "sleeve_krp_nonnewton_sleeve"
+            if is_alt_sleeve and #queue > 0 then
+                local sums, counts = {}, {}
+                for _, v in ipairs(queue) do
+                    if sums[v.key] == nil then
+                        sums[v.key] = v.amount
+                        counts[v.key] = 1
+                    else
+                        sums[v.key] = Krp.local_add(sums[v.key], v.amount, "+")
+                        counts[v.key] = Krp.local_add(counts[v.key], 1, "+")
+                    end
+                end
+                for _, v in ipairs(queue) do
+                    v.amount = sums[v.key] / counts[v.key]
+                end
+                local score_ui = G.HUD and G.HUD:get_UIE_by_ID("chip_UI_count")
+                G.E_MANAGER:add_event(Event({
+                    func = function()
+                        play_sound("gong", 0.94, 0.3)
+                        play_sound("gong", 0.94 * 1.5, 0.2)
+                        play_sound("tarot1", 1.5)
+                        attention_text({
+                            scale = 1.4,
+                            text = localize("k_balanced"),
+                            hold = 2,
+                            align = "cm",
+                            offset = { x = 0, y = -2.7 },
+                            major = G.play,
+                        })
+                        if score_ui then
+                            if score_ui.config.colour == G.C.WHITE then
+                                score_ui.config.colour = copy_table(G.C.WHITE)
+                            end
+                            local colour = score_ui.config.colour
+                            ease_colour(colour, { 0.64, 0.82, 0.72, 1 })
+                            G.E_MANAGER:add_event(Event({
+                                trigger = "after",
+                                blockable = false,
+                                blocking = false,
+                                delay = 4.3,
+                                func = function()
+                                    ease_colour(colour, G.C.WHITE, 2)
+                                    return true
+                                end
+                            }))
+                        end
+                        return true
+                    end
+                }))
+            end
             if not Krp.config.non_newtonian_queue_messages then
                 G.E_MANAGER:add_event(Event({
                     trigger = "immediate",

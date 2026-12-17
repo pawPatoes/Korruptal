@@ -30,10 +30,10 @@ return {
             sleeve_krp_nonnewton_sleeve_alt = {
                 name = "Non-Newtonian Sleeve",
                 text = {
-                    "{C:purple}Balance{} hand score with",
-                    "{C:chips}Chips{} and {C:mult}Mult{}.",
-                    "{C:attention}Blind Size{} scales 3X as fast.",
-                    "{C:inactive,s:0.8}Operation: Hand Score = ((hand score + chips+mult)/2)^1.5"
+                    "{C:purple}Balance{} each {C:attention}Additive{},",
+                    "{C:mult}Multiplicative{}, and {C:emult}Exponential{}",
+                    "score effect separately.",
+                    "{C:attention}Blind Size{} scales 3X as fast."
                 }
             },
             sleeve_krp_prime_sleeve = {
