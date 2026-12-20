@@ -92,12 +92,6 @@ mod.credits_tab = function()
                 {n = G.UIT.T, config = {text = "\"Absolute\" Spectral - The hit show by the hit production", colour = G.C.UI.TEXT_LIGHT, scale = 0.4}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "King joker - Owl house I think", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
-            }},
-            {n = G.UIT.R, config = {align = "cm"}, nodes = {
-                {n = G.UIT.T, config = {text = "Gangnam style - Singer PSY", colour = G.C.UI.TEXT_LIGHT, scale = 0.5}},
-            }},
-            {n = G.UIT.R, config = {align = "cm"}, nodes = {
                 {n = G.UIT.T, config = {text = "Electric Railcannon - The hit game developed by the hit developer published by the hit publisher", colour = G.C.UI.TEXT_LIGHT, scale = 0.3}},
             }},
             {n = G.UIT.R, config = {align = "cm"}, nodes = {
@@ -138,16 +132,6 @@ end
 mod.config_tab = function()
     return {n = G.UIT.ROOT, config = {align = "cm", padding = 0.05, r = 0.1, colour = G.C.BLACK}, nodes = {
         {n = G.UIT.C, config = {align = "cm", padding = 0.1}, nodes = {
-            {n = G.UIT.R, config = {align = "cm", padding = 0.05}, nodes = {
-                create_toggle({
-                    label = "Play gangnam style",
-                    ref_table = Krp.config,
-                    ref_value = "play_gangnam_style",
-                    info = {
-                        "Plays gangnam style when holding king joker (copyrighted)"
-                    } -- deeeeff not copied v2
-                })
-            }},
             {n = G.UIT.R, config = {align = "cm", padding = 0.08}, nodes = {
                 UIBox_button({
                     label = { "Reset Achievements" },
@@ -248,8 +232,6 @@ function SMODS.create_mod_badges(obj, badges)
             badges[#badges + 1] = create_badge("Reference: ULTRAKILL", G.C.emult, G.C.WHITE, 0.8)
         elseif key == "c_krp_solver" then
             badges[#badges + 1] = create_badge("Reference: The Hit Show", G.C.emult, G.C.WHITE, 0.8)
-        elseif key == "j_krp_king" then
-            badges[#badges + 1] = create_badge("Reference: The Owl House", G.C.emult, G.C.WHITE, 0.8)
         elseif Krp.recursive(obj, "rarity") == "krp_goober" or key == "j_krp_gbr_pog" then
             badges[#badges + 1] = create_badge({"Reference: Korruptal", "(The Streamer)"}, G.C.krp_alt_purple, G.C.WHITE, 0.8)
         elseif key == "j_krp_la_peace" then                                                                                                                                                      -- dont be in the files  
@@ -419,15 +401,6 @@ SMODS.Atlas{
     frames = 68,
     fps = 30,
 }
-SMODS.Atlas{
-    key = "krp_dancing",
-    path = "vro dancing.png",
-    px = 69,
-    py = 93,
-    atlas_table = "ANIMATION_ATLAS",
-    frames = 187,
-    fps = 30,
-}
 if CardSleeves then
     SMODS.Atlas{
     key = "krp_sleeves",
@@ -444,7 +417,7 @@ if dir_info and dir_info.type == "directory" then
     table.sort(files)
     for _, file in ipairs(files) do
         local info = NFS.getInfo(full_dir .. "/" .. file)
-        if info and info.type == "file" and file ~= "gangnam.ogg" then -- bruh have to do this
+        if info and info.type == "file" then
             to_load[#to_load + 1] = file
         end
     end
@@ -455,15 +428,6 @@ for _, v in ipairs(to_load) do
         path = v
     }
 end
-SMODS.Sound{
-    key = "music_gangnam",
-    path = "gangnam.ogg",
-    sync = false,
-    select_music_track = function(self)
-        ---@diagnostic disable-next-line: need-check-nil
-        return (Krp.recursive(G, "jokers", "cards") and (next(SMODS.find_card("j_krp_king", true)) and mod.config.play_gangnam_style)) and 100
-    end,
-}
 SMODS.Font({
     key = "math",
     path = "FairfaxBold.ttf",

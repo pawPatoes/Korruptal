@@ -82,33 +82,6 @@ SMODS.Achievement{
     end
 }
 SMODS.Achievement{
-    key = "gangnam",
-    order = 1,
-    bypass_all_unlocked = true,
-    atlas = "krp_achievements",
-    pos = { x = 1, y = 0 },
-    hidden_pos = { x = 0, y = 0 },
-    loc_txt = {
-        name = "Gangnam Style",
-        description = {
-            "Obtain King"
-        },
-    },
-    hidden_loc_txt = {
-        name = "???",
-        description = {
-            "Obtain a special joker"
-        },
-    },
-    unlock_condition = function(self, args)
-        if args.type == "modify_jokers" then
-            if next(SMODS.find_card("j_krp_king", true)) or false then
-                return true
-            end
-        end
-    end,
-}
-SMODS.Achievement{
     key = "math",
     order = 1,
     bypass_all_unlocked = true,
@@ -211,7 +184,7 @@ SMODS.Achievement{
     loc_txt = {
         name = "The Avengers",
         description = {
-            "Hold King, Pog Goober,",
+            "Hold Heart Goober, Pog Goober,",
             "Dreamachine, Distraught Goober",
             "o7 Goober, and Crying Goober",
             "at one time",
@@ -221,7 +194,7 @@ SMODS.Achievement{
     hidden_loc_txt = {
         name = "The Avengers",
         description = {
-            "Hold King, Pog Goober,",
+            "Hold Heart Goober, Pog Goober,",
             "Dreamachine, Distraught Goober",
             "o7 Goober, and Crying Goober",
             "at one time",
@@ -231,7 +204,7 @@ SMODS.Achievement{
     unlock_condition = function(self, args)
         if args.type == "modify_jokers" then
             if
-            next(SMODS.find_card("j_krp_king", true)) and -- first time in my life i actually do lines for if (too long LOL)
+            next(SMODS.find_card("j_krp_gbr_heart", true)) and -- first time in my life i actually do lines for if (too long LOL)
             next(SMODS.find_card("j_krp_gbr_pog", true)) and
             next(SMODS.find_card("j_krp_dreamachine", true)) and
             next(SMODS.find_card("j_krp_gbr_o7", true)) and
