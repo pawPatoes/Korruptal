@@ -92,7 +92,6 @@ SMODS.Joker{
                         ref_value = "i_emult",
                         scalar_table = extra,
                         scalar_value = "gain",
-                        no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                         scaling_message = {
                             message = "^" .. immutable.i_emult + extra.gain,
                             colour = G.C.emult,

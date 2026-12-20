@@ -55,7 +55,7 @@ SMODS.Joker{
                 ref_value = "i_xchips",
                 scalar_table = card.ability.extra,
                 scalar_value = "gain",
-                no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
+                no_message = (context.goober_scale == true and not context.discard) or nil, -- factory-forced scales stay silent
                 scaling_message = {
                     delay = 0.2,
                     colour = G.C.CHIPS,

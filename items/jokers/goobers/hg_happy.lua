@@ -58,7 +58,6 @@ SMODS.Joker{
                 ref_table = card.ability.extra,
                 ref_value = "gain",
                 scalar_value = "gain_gain",
-                no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                 scaling_message = {
                     message = "Upgrade, streak = " .. card.ability.immutable.i_streak,
                     delay = 0.7,

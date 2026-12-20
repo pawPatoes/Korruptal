@@ -141,7 +141,6 @@ SMODS.Joker{
                     ref_table = card.ability.extra,
                     ref_value = "mult",
                     scalar_value = "gain",
-                    no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                     goober_scale = true,
                     goober = card
                 })

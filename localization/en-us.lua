@@ -1,5 +1,14 @@
 return {
     descriptions = {
+        Other = {
+            krp_brainfugd = {
+                name = "{X:dark_edition,E:1}BrainFuck",
+                text = {
+                    "Esoteric programming language;",
+                    "If you don't know it, find it online"
+                },
+            },
+        },
         Tarot = {
             c_krp_U1F928_alt = {
                 name = "Sir Frederick Fitzgerald Fazbear",

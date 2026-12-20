@@ -161,6 +161,15 @@ SMODS.Sticker{
         }
     end,
     calculate = function(self, card, context)
+        if G.STAGE == G.STAGES.RUN and G.jokers and not next(SMODS.find_card("j_krp_screw_railcannon", true)) then
+            card:remove_sticker(self.key)
+            card:juice_up()
+            SMODS.calculate_effect({
+                message = "Un" .. string.lower(localize("k_screwed_ex")), -- unnecessary
+                colour = G.C.GREEN,
+                Krp_not_a_trigger = true
+            }, card)
+        end
         if context.end_of_round and context.main_eval and not context.blueprint then
             local og = G.P_CENTERS.j_krp_screw_railcannon.config.extra
             local sucked = math.max(1, math.floor((card.sell_cost or 0) * og.sucks))

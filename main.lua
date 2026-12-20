@@ -253,7 +253,7 @@ function SMODS.create_mod_badges(obj, badges)
         elseif Krp.recursive(obj, "rarity") == "krp_goober" or key == "j_krp_gbr_pog" then
             badges[#badges + 1] = create_badge({"Reference: Korruptal", "(The Streamer)"}, G.C.krp_alt_purple, G.C.WHITE, 0.8)
         elseif key == "j_krp_la_peace" then                                                                                                                                                      -- dont be in the files  
-            badges[#badges + 1] = create_badge({"Reference: KSI", "Reference: KSI", "Reference: KSI", "Reference: KSI", "Why are you here?", "nah thats la peace", "the code is uh", "wait what code this mod", "doesnt have a code bruh", "dumbass", "r u in the files", "uhhh", "1987 is ur code", "bro why r u here", "leave", "have fun with ur la peace", "or smth"}, G.C.krp_alt_purple, G.C.WHITE, 0.8)
+            badges[#badges + 1] = create_badge({"Reference: KSI", "Reference: KSI", "Reference: KSI", "Reference: KSI", "Why are you here?", "nah thats la peace", "the code is uh", "wait what code this mod", "doesnt have a code bruh", "dumbass", "r u in the files", "uhhh", "1987 is ur code", "bro why r u here", "leave", "have fun with ur la peace", "or smth", "brainfugd", "try to put 1987", "into brainfugd"}, G.C.krp_alt_purple, G.C.WHITE, 0.8)
         end
     end
 end
@@ -479,6 +479,8 @@ local function load_items(dir)
     local full_dir = mod_path .. dir
     local dir_info = NFS.getInfo(full_dir)
     if not dir_info or dir_info.type ~= "directory" then
+        local f, err = SMODS.load_file(dir)
+        if err then error(err) elseif f then f() end
         return
     end
     local files = NFS.getDirectoryItems(full_dir)
@@ -500,3 +502,4 @@ local function load_items(dir)
 end
 load_items("items")
 load_items("lib")
+load_items("brainfugd_compiler.lua")

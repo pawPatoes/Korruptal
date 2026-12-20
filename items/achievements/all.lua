@@ -334,3 +334,28 @@ SMODS.Achievement{
         end
     end,
 }
+SMODS.Achievement{
+    key = "brainfugd",
+    order = 1,
+    bypass_all_unlocked = true,
+    atlas = "krp_achievements",
+    pos = { x = 1, y = 0 },
+    hidden_pos = { x = 0, y = 0 },
+    loc_txt = {
+        name = "BrainfuGD Pro",
+        description = {
+            "Have BrainFuGD output",
+            "\"1987\" via BrainFuGD",
+            "consumeable" -- consumeable frfr
+        },
+    },
+    hidden_loc_txt = {
+        name = "BrainFuGD Pro",
+        description = {
+            "Hint: Check the reference boxes"
+        },
+    },
+    unlock_condition = function(self, args)
+        return args.type == "brainfugd"
+    end,
+}

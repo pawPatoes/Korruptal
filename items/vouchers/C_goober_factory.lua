@@ -16,7 +16,7 @@ SMODS.Voucher{
             },
             {
                 "For your own sanity, scaling messages",
-                "will {C:red}No Longer Appear{}"
+                "will {C:red}Not Appear{} for {C:attention}Forced Upgrades{}"
             },
         },
         unlock = {
