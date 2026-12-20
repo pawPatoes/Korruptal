@@ -99,7 +99,7 @@ SMODS.Joker{
     perishable_compat = true,
     config = {
         extra = {
-            gain = 2.0, -- 200% (double)
+            gain = 2.5, -- 200% (double)
             sucks = 0.25 -- 25% sell rate sucked
         }
     },
@@ -135,7 +135,7 @@ SMODS.Sticker{
     end,
     config = {
         extra = {
-            gain = 2.0,
+            gain = 2.5,
             sucks = 0.25
         },
     },
