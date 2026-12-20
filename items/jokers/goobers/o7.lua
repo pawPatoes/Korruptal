@@ -39,6 +39,14 @@ SMODS.Joker{
             gain = 0.1,
         },
     },
+    score = function (self, card, context)
+        if card.ability.immutable.i_xchips ~= 1 then
+            return {
+                xchips = card.ability.immutable.i_xchips,
+                colour = G.C.CHIPS
+            }
+        end
+    end,
     calculate = function(self, card, context)
         if (context.discard and not context.blueprint) or (Krp.recursive(G, "GAME", "Krp", "goober", "factory") and context.goober_scale == true and context.goober ~= card and not context.blueprint) then
             Krp.round(card.ability.immutable, "i_xchips", 1)
@@ -47,6 +55,7 @@ SMODS.Joker{
                 ref_value = "i_xchips",
                 scalar_table = card.ability.extra,
                 scalar_value = "gain",
+                no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                 scaling_message = {
                     delay = 0.2,
                     colour = G.C.CHIPS,
@@ -55,14 +64,6 @@ SMODS.Joker{
                 goober = card
             })
             Krp.round(card.ability.immutable, "i_xchips", 1)
-        end
-        if context.joker_main then
-            if card.ability.immutable.i_xchips ~= 1 then
-                return {
-                    xchips = card.ability.immutable.i_xchips,
-                    colour = G.C.CHIPS
-                }
-            end
         end
         if context.end_of_round and context.main_eval and not context.blueprint then
             SMODS.reset_card(card, {

@@ -71,20 +71,18 @@ SMODS.Joker{
             end
         end
     end,
-    calculate = function(self, card, context)
-        if context.joker_main then
-            if card.ability.immutable.emult ~= 1 then
-                return {
-                    emult = card.ability.immutable.emult,
-                    remove_default_message = true,
-                    message = "^" .. krp_format_this_please(card.ability.immutable.emult) .. " Mult",
-                    colour = G.C.emult,
-                    sound = "talisman_emult",
-                    function ()
-                        play_sound("krp_la peace.mp3")
-                    end
-                }
-            end
+    score = function(self, card, context)
+        if card.ability.immutable.emult ~= 1 then
+            return {
+                emult = card.ability.immutable.emult,
+                remove_default_message = true,
+                message = "^" .. krp_format_this_please(card.ability.immutable.emult) .. " Mult",
+                colour = G.C.emult,
+                sound = "talisman_emult",
+                func = function ()
+                    play_sound("krp_la peace.mp3")
+                end
+            }
         end
-    end,
+    end
 }

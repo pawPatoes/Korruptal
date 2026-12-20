@@ -45,6 +45,13 @@ SMODS.Joker{
             }
         }
     end,
+    score = function(self, card, context)
+        if card.ability.immutable.i_chips ~= 1 then
+            return {
+                xchips = card.ability.immutable.i_chips
+            }
+        end
+    end,
     calculate = function (self, card, context)
         if context.pseudorandom_result and context.result == false and not context.blueprint then
             Krp.add(card.ability.immutable, "i_streak", 1, "+")
@@ -54,9 +61,10 @@ SMODS.Joker{
                 ref_table = card.ability.extra,
                 ref_value = "gain",
                 scalar_value = "gain_gain",
+                no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                 scaling_message = {
                     message = "Upgrade, streak = " .. card.ability.immutable.i_streak,
-                    delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or 0.7,
+                    delay = 0.7,
                     colour = G.C.GREEN,
                 }
             })
@@ -79,7 +87,7 @@ SMODS.Joker{
                 ref_value = "i_chips",
                 scalar_table = card.ability.extra,
                 scalar_value = "gain",
-                message_delay = 0.2,
+                no_message = true,
                 goober_scale = false,
                 goober = card
             })
@@ -110,13 +118,6 @@ SMODS.Joker{
                 end
             })
             Krp.round(card.ability.immutable, "i_chips", 2)
-        end
-        if context.joker_main then
-            if card.ability.immutable.i_chips ~= 1 then
-                return {
-                    xchips = card.ability.immutable.i_chips
-                }
-            end
         end
     end,
 }

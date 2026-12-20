@@ -16,7 +16,7 @@ SMODS.Voucher{
             },
             {
                 "For your own sanity, scaling messages",
-                "will only appear for {C:attention}0.2 Seconds{}"
+                "will {C:red}No Longer Appear{}"
             },
         },
         unlock = {

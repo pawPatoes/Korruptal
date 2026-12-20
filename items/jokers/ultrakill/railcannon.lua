@@ -375,7 +375,12 @@ function Krp.OBLITERATE_CARD(card, targets, use_coin, amount, opts)
     end
 
     if use_coin then
-        local saved_paused = (G and G.SETTINGS and G.SETTINGS.paused) or false
+        local saved_paused
+        if G and G.KRP_RAIL and G.KRP_RAIL.saved_paused ~= nil then
+            saved_paused = G.KRP_RAIL.saved_paused
+        else
+            saved_paused = (G and G.SETTINGS and G.SETTINGS.paused) or false
+        end
         if G and G.SETTINGS then
             G.SETTINGS.paused = true
         end

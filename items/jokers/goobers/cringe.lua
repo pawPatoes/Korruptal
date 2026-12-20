@@ -61,6 +61,18 @@ SMODS.Joker{
             card.ability.extra.gain = card.ability.extra.initial_gain
         end
     end,
+    score = function(self, card, context)
+        local immutable = card.ability.immutable
+        if immutable.i_emult ~= 1 then
+            return {
+                message = "^" .. immutable.i_emult,
+                emult = immutable.i_emult,
+                remove_default_message = true,
+                colour = G.C.emult,
+                sound = "talisman_emult"
+            }
+        end
+    end,
     calculate = function (self, card, context)
         local extra = card.ability.extra
         local immutable = card.ability.immutable
@@ -72,6 +84,7 @@ SMODS.Joker{
             end
         end
         if context.goober_scale and context.card.config.center.key ~= self.key and not context.blueprint and extra.gain ~= 0 then
+            local delay_time = (Krp.recursive(context, "goober", "config", "center", "key") == "j_krp_gbr_o7" and 0.2) or nil
             return {
             func = function()
                     SMODS.scale_card(card, {
@@ -79,10 +92,11 @@ SMODS.Joker{
                         ref_value = "i_emult",
                         scalar_table = extra,
                         scalar_value = "gain",
+                        no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                         scaling_message = {
                             message = "^" .. immutable.i_emult + extra.gain,
                             colour = G.C.emult,
-                            delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or nil
+                            delay = delay_time
                         },
                         goober_scale = not context.goober_scale,
                         goober = card
@@ -92,17 +106,6 @@ SMODS.Joker{
                     Krp.round(immutable, "i_gain_loss", 4)
                 end
             }
-        end
-        if context.joker_main then
-            if immutable.i_emult ~= 1 then
-                return {
-                    message = "^" .. immutable.i_emult,
-                    emult = immutable.i_emult,
-                    remove_default_message = true,
-                    colour = G.C.emult,
-                    sound = "talisman_emult"
-                }
-            end
         end
     end,
 }

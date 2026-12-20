@@ -1,5 +1,20 @@
 return {
     descriptions = {
+        Tarot = {
+            c_krp_U1F928_alt = {
+                name = "Sir Frederick Fitzgerald Fazbear",
+                text = {
+                    {
+                        "Enhances {C:attention}#1#{}",
+                        "selected cards to be",
+                        "{C:attention}#2#",
+                    },
+                    {
+                        "Very Suspicious"
+                    },
+                },
+            },
+        },
         Sleeve = {
             sleeve_krp_goober_sleeve = {
                 name = "{C:krp_purple}Goober{} Sleeve",

@@ -43,6 +43,20 @@ SMODS.current_mod.calculate = function(self, context)
         }
     end
 end
+local old_calc_joker = Card.calculate_joker -- score = function()
+function Card:calculate_joker(context)
+    local ret = old_calc_joker(self, context)
+    if context.joker_main and not self.debuff then
+        local center = Krp.recursive(self, "config", "center")
+        if center and type(center.score) == "function" then
+            local s_ret = center:score(self, context)
+            if s_ret then
+                return ret and SMODS.merge_effects({ ret, s_ret }) or s_ret
+            end
+        end
+    end
+    return ret
+end
 SMODS.Gradient({
     key = "alt_purple",
     colours = {
@@ -382,6 +396,30 @@ SMODS.Atlas{
     py = 66,
 }
 SMODS.Atlas{
+    key = "krp_enhancements",
+    path = "enhancements.png",
+    px = 71,
+    py = 95,
+}
+SMODS.Atlas{
+    key = "krp_rock",
+    path = "rock.png",
+    px = 69,
+    py = 93,
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 30,
+    fps = 30,
+}
+SMODS.Atlas{
+    key = "krp_rock_rare",
+    path = "rock_rare.png",
+    px = 69,
+    py = 93,
+    atlas_table = "ANIMATION_ATLAS",
+    frames = 68,
+    fps = 30,
+}
+SMODS.Atlas{
     key = "krp_dancing",
     path = "vro dancing.png",
     px = 69,
@@ -398,10 +436,19 @@ if CardSleeves then
     py = 95,
 }
 end
-local to_load = {                -- doors wiki why are they all different file extensions bro
-    "popup.ogg", "popup2.wav", "laugh.wav", "jump.ogg", "congrat.mp3", "explosion.mp3", "coin.ogg", "parry.ogg", "railcannon_parry_charge.ogg",
-    "railcannon_shot.ogg", "screwdriver_shot.ogg", "screwdriver_drill.ogg", "screwdriver_motor.ogg", "malicious_shot.ogg"
-}
+local to_load = {}
+local full_dir = mod_path .. "assets/sounds"
+local dir_info = NFS.getInfo(full_dir)
+if dir_info and dir_info.type == "directory" then
+    local files = NFS.getDirectoryItems(full_dir)
+    table.sort(files)
+    for _, file in ipairs(files) do
+        local info = NFS.getInfo(full_dir .. "/" .. file)
+        if info and info.type == "file" and file ~= "gangnam.ogg" then -- bruh have to do this
+            to_load[#to_load + 1] = file
+        end
+    end
+end
 for _, v in ipairs(to_load) do
     SMODS.Sound{
         key = v,
@@ -451,6 +498,5 @@ local function load_items(dir)
         end
     end
 end
-
 load_items("items")
 load_items("lib")

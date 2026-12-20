@@ -75,7 +75,7 @@ SMODS.Joker{
                     ref_value = "i_xscore",
                     scalar_table = card.ability.extra,
                     scalar_value = "gain",
-                    message_delay = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and 0.2 or nil,
+                    no_message = Krp.recursive(G, "GAME", "Krp", "goober", "factory") and true or nil,
                     goober_scale = true,
                     goober = card
                 })
@@ -96,7 +96,7 @@ SMODS.Joker{
                 ref_value = "i_xscore",
                 scalar_table = card.ability.extra,
                 scalar_value = "gain",
-                message_delay = 0.2,
+                no_message = true,
                 goober_scale = false,
                 goober = card
             })
