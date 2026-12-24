@@ -63,8 +63,8 @@ SMODS.Joker{
         ---@diagnostic disable-next-line: param-type-mismatch
         if card.area == G.jokers and not card.debuff and Krp.recursive(G, "GAME", "modifiers") then
             local old_Uplus0024 = G.GAME.modifiers.money_per_hand
-            if old_Uplus0024 ~= nil and old_Uplus0024 ~= 0 then
-                card.ability.immutable.old_hand_dolla_dolla = old_Uplus0024
+            if old_Uplus0024 ~= 0 then
+                card.ability.immutable.old_hand_dolla_dolla = old_Uplus0024 or 1
                 G.GAME.modifiers.money_per_hand = 0
             end
         end
