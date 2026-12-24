@@ -38,7 +38,7 @@ G.FUNCS.krp_solver_correct = function(e) -- EEEEEEEEEEEEE
                     })
                 end
             else
-                sendErrorMessage("Bro HOW did u use this consumeable without having joker slots")
+                sendErrorMessage("[Korruptal]: Bro HOW did u use this consumeable without having joker slots")
             end
             G.E_MANAGER:add_event(Event({
                 trigger = "after",

@@ -115,9 +115,8 @@ if not Krp._rail_hooks_installed then
             return old_em_update(self, dt, forced)
         end
     end
-
     local old_modulate = modulate_sound
-    function modulate_sound(dt)
+    function _G.modulate_sound(dt)
         local st = Krp.recursive(G, "KRP_RAIL")
         if st and (st.phase == "drop" or st.phase == "parry_freeze" or (st.phase == "shoot" and (st.phase_t or 0) < 0.5)) and G.SETTINGS and G.SETTINGS.SOUND then
             local saved = G.SETTINGS.SOUND.music_volume
@@ -128,7 +127,6 @@ if not Krp._rail_hooks_installed then
             old_modulate(dt)
         end
     end
-
     local old_main_menu = Game.main_menu
     function Game:main_menu(change_context)
         clear_rail_state()
@@ -499,7 +497,7 @@ SMODS.Joker{
         }
     end,
     check_for_unlock = function(self, args)
-        if args.type == "destroy_card" then
+        if args.type == "krp_destroy_card" then
             if Krp.recursive(G, "GAME", "Krp", "destroyed_cards") then
                 Krp.add(G.GAME.Krp, "destroyed_cards", args.amount or 1, "+")
                 if G.GAME.Krp.destroyed_cards >= 10 then
