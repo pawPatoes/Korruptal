@@ -81,7 +81,16 @@ SMODS.Joker{
         end
     end,
     calculate = function(self, card, context)
-        if G.GAME.current_round.hands_left == 1 and not context.end_of_round and card.ability.immutable.ready then
+        if context.setting_blind then
+            card.ability.immutable.ready = true
+            return
+        end
+        if G.GAME.current_round.hands_left == 1
+            and G.GAME.blind and G.GAME.blind.in_blind
+            and (G.STATE == G.STATES.SELECTING_HAND or G.STATE == G.STATES.HAND_PLAYED)
+            and not context.end_of_round
+            and card.ability.immutable.ready
+        then
             card.ability.immutable.ready = false
             Krp.OBLITERATE_CARD(card, G.GAME.blind, true, 1, {
                 colour = G.C.MULT,
@@ -95,9 +104,6 @@ SMODS.Joker{
                     end
                 end
             })
-        end
-        if context.end_of_round and context.main_eval then
-            card.ability.immutable.ready = true
         end
     end
 }
